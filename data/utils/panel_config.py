@@ -16,8 +16,8 @@ panels = [
     {
         "name": "Thông tin số 1",
         "hide_elements": ["symdrome_frame", "symdrome_label_frame", "CM_frame"],
-        "lesson": "TTS2",
-        "max_test_question": 10
+        "lesson": "TTS1",
+        "max_test_question": 20
     },
 
     {

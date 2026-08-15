@@ -4,8 +4,14 @@ __pycache__/
 
 .ipynb_checkpoints/
 .venv/
+.venv_broken_path/
 venv/
 env/
+
+# Generated build artifacts
+build/
+output/
+BTN-302.zip
 
 .DS_Store
 Thumbs.db
