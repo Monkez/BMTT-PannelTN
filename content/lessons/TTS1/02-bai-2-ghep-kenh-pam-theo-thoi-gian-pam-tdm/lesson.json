@@ -1,0 +1,1222 @@
+{
+  "format": "bmtt-lesson",
+  "version": 2,
+  "title": "Bài 2. Ghép kênh PAM theo thời gian PAM - TDM",
+  "pages": [
+    {
+      "section": "2.1. Cơ sở lý thuyết chung về PAM - TDM",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "<b>CƠ SỞ LÝ THUYẾT CHUNG VỀ GHÉP KÊNH PAM - TDM</b>",
+          "align": "center"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "<b>I. MỤC ĐÍCH, YÊU CẦU</b>",
+          "align": "center"
+        },
+        {
+          "type": "text",
+          "text": "<b>1. Mục đích</b>\nBài thí nghiệm này giúp học viên hiểu được các tín hiệu có thể được ghép kênh theo thời gian như thế nào. Sử dụng khối mạch PAM-TDM trên bo mạch để ghép kênh và khôi phục hai tính hiệu PAM.\n<b>2. Yêu cầu</b>\n- Học viên đã được trang bị các kiến thức về mạch điện tử.\n- Học viên đã được trang bị các kiến thức về điều chế biên độ - xung PAM.\n- Học viên đã được trang bị các kiến thức an toàn khi làm việc với các thiết bị điện tử.",
+          "align": "left"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "<b>II. TÓM TẮT LÝ THUYẾT</b>",
+          "align": "center"
+        },
+        {
+          "type": "text",
+          "text": "<b>1. Lý thuyết chung về ghép kênh theo thời gian TDM</b>\nHệ thống ghép kênh theo thời gian TDM liên tục gửi nhiều tín hiệu mang tin khác nhau trên cùng một kênh.",
+          "align": "left"
+        },
+        {
+          "type": "image",
+          "src": "media/p004.png",
+          "width": 0.0,
+          "align": "center"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Máy phát, hay bộ ghép kênh, kết hợp các tín hiệu mang tin khác nhau thành một tín hiệu TDM điều chế biên độ-xung (PAM) duy nhất.\nMáy thu, hay bộ giải ghép kênh, tách tín hiệu PAM-TDM trở lại thành các tín hiệu mang tin.",
+          "align": "left"
+        },
+        {
+          "type": "image",
+          "src": "media/p005.png",
+          "width": 0.0,
+          "align": "center"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Kênh TDM được chia thành các chu kỳ thời gian được gọi là khe thời gian.\nCác khe thời gian có trật tự nhất định và lặp lại trong mỗi khung.\nMỗi tín hiệu mang tin được gán cho một trong những khe thời gian này.\nKhi các khung lặp lại, một mẫu tín hiệu PAM từ mỗi tín hiệu mang tin được đặt đúng vào khe thời gian đã gán cho nó.",
+          "align": "left"
+        },
+        {
+          "type": "image",
+          "src": "media/p006.png",
+          "width": 0.0,
+          "align": "center"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "1. Nếu một hệ thống PAM-TDM sử dụng khung 125 µs và khe thời gian 12.5 µs thì hệ thống này có thể xử lý được bao nhiêu tín hiệu mang tin 3 KHz",
+          "align": "left"
+        },
+        {
+          "type": "choice",
+          "options": [
+            {
+              "text": "10",
+              "correct": true
+            },
+            {
+              "text": "8000",
+              "correct": false
+            },
+            {
+              "text": "125",
+              "correct": false
+            },
+            {
+              "text": "2 lần tần số tín hiệu thông tin cao nhất.",
+              "correct": false
+            }
+          ],
+          "shuffle": true
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Khoảng trống giữa các xung PAM-TDM được gọi là khoảng bảo vệ.\nKhoảng bảo vệ ngăn nhiễu giữa các xung lân cận.",
+          "align": "left"
+        },
+        {
+          "type": "image",
+          "src": "media/p008.png",
+          "width": 0.0,
+          "align": "center"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Máy phát trộn các xung PAM vào trong kênh TDM và cung cấp thông tin định thời và đồng bộ khung cho máy thu.\nMáy thu sử dụng một đồng hồ định thời để phân biệt khi nào thì có các xung PAM.\nQuá trình đồng bộ sẽ điều chỉnh máy thu đúng với các khung TDM đã phát.",
+          "align": "left"
+        },
+        {
+          "type": "image",
+          "src": "media/p009.png",
+          "width": 0.0,
+          "align": "center"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Để có thể truyền TDM đi với khoảng cách xa, thông tin định thời và điều khiển thường được ghép cùng với các tín hiệu mang tin.\nMáy thu có các mạch cho phép khôi phục thông tin định thời và đồng bộ khung từ PAM-TDM.",
+          "align": "left"
+        },
+        {
+          "type": "image",
+          "src": "media/p010.png",
+          "width": 0.0,
+          "align": "center"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Xung định thời có thể được rút ra bằng cách sử dụng các xung PAM và các khoảng bảo vệ.",
+          "align": "left"
+        },
+        {
+          "type": "image",
+          "src": "media/p011.png",
+          "width": 0.0,
+          "align": "center"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Một xung PAM với độ cao tối thiểu, còn được gọi là xung nền, sẽ cung cấp tín hiệu định thời ổn định có thể được khôi phục khá dễ từ tín hiệu PAM-TDM.\n\nMáy thu sử dụng xung định thời để phân biệt khi nào thì có xung PAM.\n2. Định thời được lấy lại có tin cậy không khi không dùng xung nền?",
+          "align": "left"
+        },
+        {
+          "type": "image",
+          "src": "media/p012.png",
+          "width": 0.0,
+          "align": "center"
+        },
+        {
+          "type": "choice",
+          "options": [
+            {
+              "text": "không",
+              "correct": true
+            },
+            {
+              "text": "có",
+              "correct": false
+            }
+          ],
+          "shuffle": true
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Máy thu PAM-TDM cũng cần thông tin đồng bộ để xác định vị trí các khe thời gian.\nMáy phát gắn vào phần đầu của mỗi khung một tín hiệu đồng bộ.\nMáy thu sử dụng mẫu đồng bộ này và quy luật gán khe thời gian để phân biệt từng tín hiệu PAM.\n3.Việc cấp sai đồng bộ trong hệ thống PAM-TDM sẽ gây hậu quả gì?",
+          "align": "left"
+        },
+        {
+          "type": "image",
+          "src": "media/p013.png",
+          "width": 0.0,
+          "align": "center"
+        },
+        {
+          "type": "choice",
+          "options": [
+            {
+              "text": "Máy thu có thể không phân biệt chính xác các khe thời gian",
+              "correct": true
+            },
+            {
+              "text": "Máy phát sẽ không gửi các xung PAM",
+              "correct": false
+            },
+            {
+              "text": "Máy thu có thể lấy mẫu các khoảng bảo vệ thay vì các xung PAM",
+              "correct": false
+            },
+            {
+              "text": "Định thời khôi phục từ các xung PAM-TDM sẽ không ổn định",
+              "correct": false
+            }
+          ],
+          "shuffle": true
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Các khái niệm cơ bản về định thời và đồng bộ được áp dụng cho tất cả các hệ thống TDM.\nMỗi loại kênh TDM sử dụng giao thức riêng của nó, cho phép xác định khuôn dạng dữ liệu, định thời, và sự đồng bộ của kênh.\nKhuôn dạng cho một kênh TDM được gọi là giao thức lớp vật lý.",
+          "align": "left"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "<b>2. Các thuật ngữ mới</b>\n\n<b>Bộ ghép kênh</b>  mạch kết hợp nhiều tín hiệu thành một đầu ra duy nhất cho phép khôi phục lại sau đó (thiết bị này còn được gọi là máy phát).\n<b>Bộ giải ghép kênh</b> Thiết bị dùng để tách hai hay nhiều tín hiệu đã được kết hợp trước đó ở một bộ ghép kênh và phát trên một kênh duy nhất (thiết bị này cũng được gọi là máy thu).\n<b>Khung</b> khoảng thời gian lặp lại bằng với thời gian lấy mẫu và được chia thành các phần thời gian đều nhau nhỏ hơn gọi là khe thời gian.\n<b>Khoảng bảo vệ</b> khoảng thời gian giữa các xung để ngăn can nhiễu.\n<b>Ghép xen</b> thao tác trộn các phần tử từ một chuỗi có trật tự xác định sao cho chúng được xếp xen kẽ với các phần tử từ các chuỗi khác.\n<b>Xung nền</b> một xung có chiều cao cố định tối thiểu được chèn bên dưới các xung có biên độ thay đổi.\n<b>Giao thức </b> các thủ tục hay bộ các quy tắc được định sẵn.\n<b>Giao thức lớp vật lý</b> một khuôn dạng được sử dụng để gửi thông tin qua các môi trường truyền tin.\n<b>Mạch trạng thái </b> mạch logic sử dụng trạng thái hiện thời của nó để xác định trạng thái tiếp theo.\n<b>Đồng bộ </b> phương pháp tổ chức máy phát và máy thu để gửi và nhận dữ liệu tại các thời điểm phù hợp.\n<b>Ghép kênh theo thời gian TDM</b>  phương thức cho phép hai hay nhiều các tín hiệu mang tin được gửi và nhận trên cùng một đường truyền bằng cách sử dụng các khoảng thời gian khác nhau cho từng tín hiệu.\n<b>Khe thời gian</b> khoảng thời gian cố định được gán theo một trật tự xác định ở trong một khung lặp lại.",
+          "align": "left"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "<b>Bài thực hành 1</b>\n<b>TRUYỀN DẪN TÍN HIỆU PAM - TDM</b>",
+          "align": "center"
+        }
+      ]
+    },
+    {
+      "section": "2.2. Truyền dẫn tín hiệu PAM - TDM",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "<b>I. MỤC ĐÍCH, YÊU CẦU</b>",
+          "align": "center"
+        },
+        {
+          "type": "text",
+          "text": "<b>1. Mục đích</b>\nKhi hoàn thành bài thí nghiệm này, học viên có thể:\nMô tả cách các tín hiệu PAM có thể được ghép kênh theo thời gian như thế nào\nGiải thích quá trình đồng bộ được sử dụng trong mạch PAM-TDM\nGiải thích mối quan hệ định thời của các xung lấy mẫu S1 và S2.\nSử dụng ôxilô để quan sát và đo đạc.\n<b>2. Yêu cầu</b>\n- Học viên đã được trang bị các kiến thức về mạch điện tử.\n- Học viên đã được trang bị các kiến thức về ghép kênh PAM - TDM.\n- Học viên đã được trang bị các kiến thức an toàn khi làm việc với các thiết bị điện tử.",
+          "align": "left"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "<b>II. TÓM TẮT LÝ THUYẾT</b>",
+          "align": "center"
+        },
+        {
+          "type": "text",
+          "text": "Máy phát PAM-TDM kết hợp các tín hiệu mang tin vào một kênh duy nhất bằng cách ghép xen các mẫu PAM.\n\nQuá trình này được gọi là ghép kênh theo thời gian.",
+          "align": "left"
+        },
+        {
+          "type": "image",
+          "src": "media/p018.png",
+          "width": 0.0,
+          "align": "center"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Máy phát PAM gồm hai bộ lấy mẫu, một bộ đếm khe thời gian và một bộ cộng.",
+          "align": "left"
+        },
+        {
+          "type": "image",
+          "src": "media/p019.png",
+          "width": 0.0,
+          "align": "center"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Các tín hiệu mang tin được lấy mẫu trong các khe thời gian mà chúng được gán.",
+          "align": "left"
+        },
+        {
+          "type": "image",
+          "src": "media/p020.png",
+          "width": 0.0,
+          "align": "center"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "S1 lấy mẫu tín hiệu mang tin M1.\nS2 lấy mẫu tín hiệu mang tin M2.\nCác xung lấy mẫu S1 và S2 nằm trong các khe thời gian 1 và 2 tương ứng.",
+          "align": "left"
+        },
+        {
+          "type": "image",
+          "src": "media/p021.png",
+          "width": 0.0,
+          "align": "center"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Xung PAM, được tạo ra bởi S1, xuất hiện khi đầu ra của các bộ lấy mẫu khác là không.\nQuá trình xảy ra tương tự với S2.",
+          "align": "left"
+        },
+        {
+          "type": "image",
+          "src": "media/p022.png",
+          "width": 0.0,
+          "align": "center"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Bộ cộng cộng các đầu ra lấy mẫu 1, lấy mẫu 2 và SYNC.",
+          "align": "left"
+        },
+        {
+          "type": "image",
+          "src": "media/p023.png",
+          "width": 0.0,
+          "align": "center"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Mạch lấy mẫu 1 và lấy mẫu 2 đưa các xung PAM vào các khe thời gian 1 và 2 tương ứng.\nSYNC (khe 0) thông thường có mức điện bằng không, tạo ra một khe thời gian trống.\nĐồng hồ phát (CLKT) được trừ đi để tạo ra tín hiệu xung nền.\nBộ cộng nhận một xung tại mỗi thời điểm từ các đầu vào của nó, tính tổng và phát đi tức thời xung tổng này.",
+          "align": "left"
+        },
+        {
+          "type": "image",
+          "src": "media/p024.png",
+          "width": 0.0,
+          "align": "center"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "1.CLKT được trừ từ tín hiệu PAM-TDM để tạo ra một tín hiệu xung nền ở mức 0V đúng không?",
+          "align": "left"
+        },
+        {
+          "type": "image",
+          "src": "media/p025.png",
+          "width": 0.0,
+          "align": "center"
+        },
+        {
+          "type": "choice",
+          "options": [
+            {
+              "text": "Có",
+              "correct": true
+            },
+            {
+              "text": "Không",
+              "correct": false
+            }
+          ],
+          "shuffle": true
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Bộ đếm khe, hay máy trạng thái, tạo ra các xung S1, S2 và CLKT.\nNó chia khung phát thành ba khe thời gian và bảo đảm chỉ có một trong các đầu ra của nó ở mức cao tại mỗi thời điểm.\n2.Tại sao bộ đếm khe tạo ra 3 khe thời gian khi mà chỉ có 2 tín hiệu ghép kênh?",
+          "align": "left"
+        },
+        {
+          "type": "choice",
+          "options": [
+            {
+              "text": "Khe thời gian thứ ba được sử dụng để đồng bộ",
+              "correct": true
+            },
+            {
+              "text": "Hệ thống này hỗ trợ ba tín hiệu mang tin",
+              "correct": false
+            },
+            {
+              "text": "Khe thời gian thứ ba không được sử dụng và có thể loại bỏ",
+              "correct": false
+            },
+            {
+              "text": "Tất cả các khung phải có một số lẻ các khe thời gian",
+              "correct": false
+            }
+          ],
+          "shuffle": true
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "<b> III. TRÌNH TỰ THỰC HÀNH </b>",
+          "align": "center"
+        },
+        {
+          "type": "text",
+          "text": "Trong phần thí nghiệm này học viên sẽ:\n- Sử dụng một ôxilô để quan sát các tín hiệu PAM\n- Phân biệt các thành phần của dạng sóng PAM-TDM\n- Quan sát quan hệ định thời giữa S1 và S2\n- Tính toán dung lượng băng thông cho hệ thống",
+          "align": "left"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Máy phát lấy mẫu các tín hiệu mang tin để tạo ra các tín hiệu PAM.",
+          "align": "left"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "1.Lắp các cầu nối hai chân ở khối mạch PAM-TDM như hình vẽ.\n2.Nối đầu đo kênh 1 tới M1 và đầu đo kênh 2 tới đầu ra của khối lấy mẫu 1.",
+          "align": "left"
+        },
+        {
+          "type": "image",
+          "src": "media/p029.png",
+          "width": 0.0,
+          "align": "center"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "3.Tín hiệu ở kênh 2 có phải là một biểu diễn PAM của M1 hay không?",
+          "align": "left"
+        },
+        {
+          "type": "image",
+          "src": "media/p030.png",
+          "width": 0.0,
+          "align": "center"
+        },
+        {
+          "type": "choice",
+          "options": [
+            {
+              "text": "có",
+              "correct": true
+            },
+            {
+              "text": "không",
+              "correct": false
+            }
+          ],
+          "shuffle": true
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Ghép xoay chiều AC được sử dụng tại đầu vào của bộ lấy mẫu. Thiên áp một chiều DC nâng toàn bộ tín hiệu mang tin lên trên mức 0.\nQuan sát đầu ra của bộ lấy mẫu 1 ở kênh 2.\n4.Các xung PAM ở kênh 2 có luôn ở trên mức 0 không?",
+          "align": "left"
+        },
+        {
+          "type": "image",
+          "src": "media/p031.png",
+          "width": 0.0,
+          "align": "center"
+        },
+        {
+          "type": "choice",
+          "options": [
+            {
+              "text": "có",
+              "correct": true
+            },
+            {
+              "text": "Không",
+              "correct": false
+            }
+          ],
+          "shuffle": true
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "5.Bỏ cầu nối 2 chân đang cấp tín hiệu mang tin M1 cho khối lấy mẫu 1.\n6.Trigơ ở kênh 2.\n7.Giá trị hiệu thế thiên áp là bao nhiêu?",
+          "align": "left"
+        }
+      ]
+    }
+  ],
+  "test": {
+    "pick": 0,
+    "questions": [
+      {
+        "blocks": [
+          {
+            "type": "text",
+            "text": "1. Các thông số nào của tín hiệu PAM biến đổi cùng với tín hiệu thông tin.",
+            "align": "left"
+          },
+          {
+            "type": "choice",
+            "options": [
+              {
+                "text": "Biên độ xung",
+                "correct": true
+              },
+              {
+                "text": "Tần số xung",
+                "correct": false
+              },
+              {
+                "text": "Độ rộng xung",
+                "correct": false
+              },
+              {
+                "text": "Tất cả",
+                "correct": false
+              }
+            ],
+            "shuffle": true
+          }
+        ]
+      },
+      {
+        "blocks": [
+          {
+            "type": "text",
+            "text": "2. Phương trình nào dưới đây dùng để tính hiệu thế rms của một tín hiệu xung?",
+            "align": "left"
+          },
+          {
+            "type": "image",
+            "src": "media/t004.png",
+            "width": 0.0,
+            "align": "center"
+          },
+          {
+            "type": "choice",
+            "options": [
+              {
+                "text": "c",
+                "correct": true
+              },
+              {
+                "text": "a",
+                "correct": false
+              },
+              {
+                "text": "b",
+                "correct": false
+              },
+              {
+                "text": "d",
+                "correct": false
+              }
+            ],
+            "shuffle": true
+          }
+        ]
+      },
+      {
+        "blocks": [
+          {
+            "type": "text",
+            "text": "3. Với một tín hiệu PAM, để đặc trưng chính xác cho tín hiệu thông tin, tần số xung lấy mẫu (fs) và tần số tín hiệu thông tin (fm) phải có quan hệ như thế nào?",
+            "align": "left"
+          },
+          {
+            "type": "choice",
+            "options": [
+              {
+                "text": "fs > 2 x fm",
+                "correct": true
+              },
+              {
+                "text": "fs = fm",
+                "correct": false
+              },
+              {
+                "text": "fs = 0.5 x fm",
+                "correct": false
+              },
+              {
+                "text": "fs < 2 x fm",
+                "correct": false
+              }
+            ],
+            "shuffle": true
+          }
+        ]
+      },
+      {
+        "blocks": [
+          {
+            "type": "text",
+            "text": "4. Tần số tín hiệu thông tin cực đại là 4 kHz và tần số xung lấy mẫu là 12 kHz, các tần số nào có mặt trong bản lặp thứ nhất của tín hiệu PAM?",
+            "align": "left"
+          },
+          {
+            "type": "choice",
+            "options": [
+              {
+                "text": "8 kHz và 16 kHz",
+                "correct": true
+              },
+              {
+                "text": "12 kHz và 16 kHz",
+                "correct": false
+              },
+              {
+                "text": "4 kHz và 20 kHz",
+                "correct": false
+              },
+              {
+                "text": "8 kHz và 12 kHz",
+                "correct": false
+              }
+            ],
+            "shuffle": true
+          }
+        ]
+      },
+      {
+        "blocks": [
+          {
+            "type": "text",
+            "text": "5. Một tín hiệu PAM được tạo thành từ một tín hiệu thông tin tương tự với hiệu thế rms Vrms(s) là 5Vrms. Xung lấy mẫu có độ chứa xung (Ps/T) là 0,1.\n\nNăng lượng (Ps) tổn thất khi tín hiệu PAM đi qua một trở kháng (Z) 2.5kΩ là bao nhiêu?",
+            "align": "left"
+          },
+          {
+            "type": "image",
+            "src": "media/t007.png",
+            "width": 0.0,
+            "align": "center"
+          },
+          {
+            "type": "choice",
+            "options": [
+              {
+                "text": "1 mW",
+                "correct": true
+              },
+              {
+                "text": "0,1 mW",
+                "correct": false
+              },
+              {
+                "text": "2.5 mW",
+                "correct": false
+              },
+              {
+                "text": "10.0mW",
+                "correct": false
+              }
+            ],
+            "shuffle": true
+          }
+        ]
+      },
+      {
+        "blocks": [
+          {
+            "type": "text",
+            "text": "6. Mạch nào giải điều chế tín hiệu PAM?",
+            "align": "left"
+          },
+          {
+            "type": "image",
+            "src": "media/t008.png",
+            "width": 0.0,
+            "align": "center"
+          },
+          {
+            "type": "choice",
+            "options": [
+              {
+                "text": "bộ lọc thông thấp",
+                "correct": true
+              },
+              {
+                "text": "Lấy mẫu",
+                "correct": false
+              },
+              {
+                "text": "Lấy/ giữ mẫu",
+                "correct": false
+              },
+              {
+                "text": "bộ lọc thông cao",
+                "correct": false
+              }
+            ],
+            "shuffle": true
+          }
+        ]
+      },
+      {
+        "blocks": [
+          {
+            "type": "text",
+            "text": "7. Với fm là 2.2 kHz và fs là 4 kHz, điều kiện nào trong tín hiệu PAM cản trở khả năng khôi phục của tín hiệu thông tin rõ ràng?",
+            "align": "left"
+          },
+          {
+            "type": "image",
+            "src": "media/t009.png",
+            "width": 0.0,
+            "align": "center"
+          },
+          {
+            "type": "choice",
+            "options": [
+              {
+                "text": "Sự chồng phổ",
+                "correct": true
+              },
+              {
+                "text": "Các phổ hài",
+                "correct": false
+              },
+              {
+                "text": "Sóng hài",
+                "correct": false
+              },
+              {
+                "text": "Các tần số xung",
+                "correct": false
+              }
+            ],
+            "shuffle": true
+          }
+        ]
+      },
+      {
+        "blocks": [
+          {
+            "type": "text",
+            "text": "8. Với fm là 3 kHz và fs là 9 kHz, tần số cắt của bộ lọc thông thấp phải bằng bao nhiêu để giải điều chế được một tín hiệu PAM?",
+            "align": "left"
+          },
+          {
+            "type": "image",
+            "src": "media/t010.png",
+            "width": 0.0,
+            "align": "center"
+          },
+          {
+            "type": "choice",
+            "options": [
+              {
+                "text": "4 kHz",
+                "correct": true
+              },
+              {
+                "text": "3 kHz",
+                "correct": false
+              },
+              {
+                "text": "6 kHz",
+                "correct": false
+              },
+              {
+                "text": "9 kHz",
+                "correct": false
+              }
+            ],
+            "shuffle": true
+          }
+        ]
+      },
+      {
+        "blocks": [
+          {
+            "type": "text",
+            "text": "9. Một tín hiệu thông tin với fm bằng 3 kHz sẽ được giải điều chế bằng một bộ lọc thông thấp có đáp ứng tần số như hình vẽ. Để khôi phục một tín hiệu thông tin rõ ràng, tần số SP phải là bao nhiêu để biên (fs - fm) bị suy hao khoảng -30 dB?",
+            "align": "left"
+          },
+          {
+            "type": "image",
+            "src": "media/t011.png",
+            "width": 0.0,
+            "align": "center"
+          },
+          {
+            "type": "choice",
+            "options": [
+              {
+                "text": "12kHz",
+                "correct": true
+              },
+              {
+                "text": "6kHz",
+                "correct": false
+              },
+              {
+                "text": "9kHz",
+                "correct": false
+              },
+              {
+                "text": "15kHz",
+                "correct": false
+              }
+            ],
+            "shuffle": true
+          }
+        ]
+      },
+      {
+        "blocks": [
+          {
+            "type": "text",
+            "text": "10. Khi đặt một mạch lấy/giữ mẫu ở trước bộ lọc ở máy thu PAM sẽ có lợi gì?",
+            "align": "left"
+          },
+          {
+            "type": "image",
+            "src": "media/t012.png",
+            "width": 0.0,
+            "align": "center"
+          },
+          {
+            "type": "choice",
+            "options": [
+              {
+                "text": "Biên độ của tín hiệu thông tin tái tạo được tăng lên",
+                "correct": true
+              },
+              {
+                "text": "Có thể sử dụng fs có giá trị thấp hơn",
+                "correct": false
+              },
+              {
+                "text": "Bộ lọc có tần số cắt thấp hơn",
+                "correct": false
+              },
+              {
+                "text": "Tốc độ Nyquist được giảm xuống",
+                "correct": false
+              }
+            ],
+            "shuffle": true
+          }
+        ]
+      },
+      {
+        "blocks": [
+          {
+            "type": "text",
+            "text": " 11. Khi một xung lấy mẫu một tín hiệu tương tự từ các tín hiệu PAM, các hiệu điện thế tín hiệu tương tự ở các điểm lấy mẫu lần lượt là: 1V, 3V, 2V, -2V. Đâu là biên độ của các tín hiệu PAM?",
+            "align": "left"
+          },
+          {
+            "type": "choice",
+            "options": [
+              {
+                "text": "1V, 3V, 2V, -2V",
+                "correct": true
+              },
+              {
+                "text": "-2V, 2V, 3V, 1V",
+                "correct": false
+              },
+              {
+                "text": "2V, 4V, 3V, -3V",
+                "correct": false
+              },
+              {
+                "text": "Do lấy mẫu ngẫu nhiên, các biên độ PAM không thể xác định được",
+                "correct": false
+              }
+            ],
+            "shuffle": true
+          }
+        ]
+      },
+      {
+        "blocks": [
+          {
+            "type": "text",
+            "text": "12. Tốc độ Nyquist của một tín hiệu thông tin là 6kHz, fm là bao nhiêu?",
+            "align": "left"
+          },
+          {
+            "type": "choice",
+            "options": [
+              {
+                "text": "3 kHz",
+                "correct": true
+              },
+              {
+                "text": "4 kHz",
+                "correct": false
+              },
+              {
+                "text": "6 kHz",
+                "correct": false
+              },
+              {
+                "text": "2 kHz",
+                "correct": false
+              }
+            ],
+            "shuffle": true
+          }
+        ]
+      },
+      {
+        "blocks": [
+          {
+            "type": "text",
+            "text": "13. Một tín hiệu xung có tần số là 10kHz và độ đầy xung là 0,1. Tần số của hài thứ nhất của xung có tần số là bao nhiêu?",
+            "align": "left"
+          },
+          {
+            "type": "choice",
+            "options": [
+              {
+                "text": "20 kHz",
+                "correct": true
+              },
+              {
+                "text": "15 kHz",
+                "correct": false
+              },
+              {
+                "text": "1 kHz",
+                "correct": false
+              },
+              {
+                "text": "10 kHz",
+                "correct": false
+              }
+            ],
+            "shuffle": true
+          }
+        ]
+      },
+      {
+        "blocks": [
+          {
+            "type": "text",
+            "text": "14. Một tín hiệu xung 8kHz (fs) lấy mẫu một tín hiệu tương tự 3kHz (fm). Tần số thấp nhất của bản lặp trong tín hiệu PAM là bao nhiêu?",
+            "align": "left"
+          },
+          {
+            "type": "choice",
+            "options": [
+              {
+                "text": "5 kHz",
+                "correct": true
+              },
+              {
+                "text": "6 kHz",
+                "correct": false
+              },
+              {
+                "text": "11 kHz",
+                "correct": false
+              },
+              {
+                "text": "16 kHz",
+                "correct": false
+              }
+            ],
+            "shuffle": true
+          }
+        ]
+      },
+      {
+        "blocks": [
+          {
+            "type": "text",
+            "text": "15. Một tín hiệu nhạc tương tự có tần số cực đại fm là 15kHz. Tần số xung lấy mẫu thực nghiệm tối thiểu fs cần thiết để tạo nên một tín hiệu PAM đặc trưng cho nhạc đó là bao nhiêu?",
+            "align": "left"
+          },
+          {
+            "type": "choice",
+            "options": [
+              {
+                "text": "35 kHz",
+                "correct": true
+              },
+              {
+                "text": "30 kHz",
+                "correct": false
+              },
+              {
+                "text": "40 kHz",
+                "correct": false
+              },
+              {
+                "text": "45 kHz",
+                "correct": false
+              }
+            ],
+            "shuffle": true
+          }
+        ]
+      },
+      {
+        "blocks": [
+          {
+            "type": "text",
+            "text": "16. Năng lượng mất mát bởi một tín hiệu PAM tỷ lệ trực tiếp với giá trị của thông số nào?",
+            "align": "left"
+          },
+          {
+            "type": "choice",
+            "options": [
+              {
+                "text": "Độ đầy xung tín hiệu PAM",
+                "correct": true
+              },
+              {
+                "text": "Trở kháng đầu ra Z",
+                "correct": false
+              },
+              {
+                "text": "Tần số tín hiệu thông tin cực đại fm",
+                "correct": false
+              },
+              {
+                "text": "Chu kỳ xung lấy mẫu T",
+                "correct": false
+              }
+            ],
+            "shuffle": true
+          }
+        ]
+      },
+      {
+        "blocks": [
+          {
+            "type": "text",
+            "text": "17. Điều kiện nào nhất thiết phải có để khôi phục lại một tín hiệu thông tin một cách rõ ràng từ một tín hiệu PAM?",
+            "align": "left"
+          },
+          {
+            "type": "choice",
+            "options": [
+              {
+                "text": "Tất cả các ý trên",
+                "correct": true
+              },
+              {
+                "text": "Tín hiệu thông tin được giới hạn tới một giá trị cực dại fm",
+                "correct": false
+              },
+              {
+                "text": "fs gấp 2 lần fm ( tốc độ Nyquist",
+                "correct": false
+              },
+              {
+                "text": "Tần số cắt của bộ lọc thông thấp nằm ở giữa fm và tần số thấp nhất (fs-fm) ở bản lặp đầu tiên",
+                "correct": false
+              }
+            ],
+            "shuffle": true
+          }
+        ]
+      },
+      {
+        "blocks": [
+          {
+            "type": "text",
+            "text": "18. Điều kiện nào tác động đến sự chồng phổ trong một tín hiệu PAM?",
+            "align": "left"
+          },
+          {
+            "type": "choice",
+            "options": [
+              {
+                "text": "Tần số của bản lặp đầu tiên (fs-fm) nhỏ hơn fm",
+                "correct": true
+              },
+              {
+                "text": "Biên độ của từng xung PAM thay đổi",
+                "correct": false
+              },
+              {
+                "text": "Biên độ của từng xung PAM không đổi",
+                "correct": false
+              },
+              {
+                "text": "fs bằng 3 lần fm",
+                "correct": false
+              }
+            ],
+            "shuffle": true
+          }
+        ]
+      },
+      {
+        "blocks": [
+          {
+            "type": "text",
+            "text": "19. Một tín hiệu xung lấy mẫu có hiệu thế xung Vp là 5V, tần số là 8kHz, độ đầy xung PW/T là 0.16. Hiệu thế rms  Vrms(p) của tín hiệu xung là bao nhiêu?",
+            "align": "left"
+          },
+          {
+            "type": "choice",
+            "options": [
+              {
+                "text": "2 Vrms",
+                "correct": true
+              },
+              {
+                "text": "4 Vrms",
+                "correct": false
+              },
+              {
+                "text": "0.8 Vrms",
+                "correct": false
+              },
+              {
+                "text": "0.13 Vrms",
+                "correct": false
+              }
+            ],
+            "shuffle": true
+          }
+        ]
+      },
+      {
+        "blocks": [
+          {
+            "type": "text",
+            "text": "20. Mạch nào khi đặt trước bộ lọc thông thấp sẽ tăng biên độ của tín hiệu thông tin tái tạo?",
+            "align": "left"
+          },
+          {
+            "type": "choice",
+            "options": [
+              {
+                "text": "Bộ lấy/giữ mẫu",
+                "correct": true
+              },
+              {
+                "text": "Bộ lấy mẫu",
+                "correct": false
+              },
+              {
+                "text": "Bộ lọc thông cao",
+                "correct": false
+              },
+              {
+                "text": "Bộ tạo tín hiệu",
+                "correct": false
+              }
+            ],
+            "shuffle": true
+          }
+        ]
+      }
+    ]
+  }
+}

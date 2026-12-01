@@ -1,0 +1,800 @@
+{
+  "format": "bmtt-lesson",
+  "version": 2,
+  "title": "Bài 1. Điều khiển lỗi bằng mã Hamming",
+  "pages": [
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Mạch thí nghiệm Điều khiển lỗi được sử dụng để thực hành một số mã kênh điều khiển lỗi thống dụng. Cụ thể, người học có thể thực hành mã hóa và giải mã với mã Hamming mở rộng (8, 4) mã Cyclic (7, 4) và mã CRC 16 bit. Pannel thí nghiệm được chia thành 3 khu vực chức năng như hình minh họa bên dưới.",
+          "align": "left"
+        },
+        {
+          "type": "image",
+          "src": "media/p002.png",
+          "width": 0.0,
+          "align": "center"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Sơ đồ khối đơn giản của hệ thống truyền tin số được đưa ra trên Hình 1. Nguồn tin tạo ra bản tin, ở dạng tổng quát nó là một tín hiệu điện nào đó. Tín hiệu tương tự được biến đổi thành dạng số, thuận tiện cho việc xử lý tiếp theo.\nLưu ý rằng, biến đổi tương tự - số, về nguyên tắc, làm hạn chế dải phổ của tín hiệu. Tiếp đến, tiến hành nén thông tin (mã hóa nguồn, xem phần I). Mã hóa nguồn loại bỏ thông tin không quan trọng và tối thiểu hóa, đôi khi còn loại bỏ hoàn toàn, độ dư của tin tức. Như vậy, mã hóa nguồn làm giảm chi phí dành cho việc lưu trữ và truyền thông tin.\nTiếp theo, bản tin cần được truyền theo kênh, nó thường bị tác động của nhiễu. Để sao cho bản tin có thể truyền được đến người sử dụng trong tình trạng không bị méo, thì trước khi truyền vào kênh, thông tin phải trải qua công đoạn mã hóa chống nhiễu (mã hóa kênh). Ở đầu thu, thông tin, đưa đến từ kênh, phải trải qua quá trình biến đổi ngược lại. Bộ giải mã kênh sửa các lỗi trong từ mã thu được, còn bộ giải mã nguồn biến đổi từ mã đã được sửa thành dạng thuận tiện cho người sử dụng.",
+          "align": "left"
+        },
+        {
+          "type": "image",
+          "src": "media/p003.png",
+          "width": 0.0,
+          "align": "center"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "<b>I. LÝ THUYẾT CHUNG VỀ MÃ HAMMING</b>",
+          "align": "center"
+        },
+        {
+          "type": "text",
+          "text": "Trong viễn thông (telecommunication), mã Hamming là một mã sửa lỗi tuyến tính (linear error-correcting code), được đặt tên theo tên của người phát minh ra nó, Richard_Hamming Richard Hamming. Mã Hamming có thể phát hiện một bit hoặc hai bit bị lỗi (single and double-bit errors). Mã Hamming còn có thể sửa các lỗi do một bit bị sai gây ra. Ngược lại với mã của ông, mã chẵn lẻ (parity code) đơn giản vừa không có khả năng phát hiện các lỗi khi 2 bit cùng một lúc bị hoán vị (0 thành 1 và ngược lại), vừa không thể giúp để sửa được các lỗi mà nó phát hiện được.",
+          "align": "left"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "<b>Lịch sử:</b> Trong những năm của thập niên kỷ 1940, Hamming làm việc tại Bell Labs trên máy tính Bell Model V, một máy điện cơ (electromechanical) dùng rơ-le (relay-based), với tốc độ rất chậm, mấy giây đồng hồ một chu kỳ máy. Nhập liệu được cho vào máy bằng những cái thẻ đục lỗ (punch cards), và hầu như máy luôn luôn gây lỗi trong khi đọc. Trong những ngày làm việc trong tuần, những mã đặc biệt được dùng để tìm ra lỗi và mỗi khi tìm được, nó nhấp nháy đèn báo hiệu, báo cho người điều khiển biết để họ sửa, điều chỉnh máy lại. Trong thời gian ngoài giờ làm việc hoặc trong những ngày cuối tuần, khi người điều khiển máy không có mặt, mỗi khi có lỗi xảy ra, máy tính tự động bỏ qua chương trình đương chạy và chuyển sang công việc khác.\nHamming thường làm việc trong những ngày cuối tuần và ông càng ngày càng trở nên bực tức mỗi khi ông phải khởi động lại các chương trình ứng dụng từ đầu, do chất lượng kém, không đáng tin cậy (unreliability) của bộ máy đọc các thẻ đục lỗ. Mấy năm tiếp theo đó, ông dồn tâm lực vào việc xây dựng hằng loạt các thuật toán có hiệu quả cao để giải quyết vấn đề sửa lỗi. Năm 1950, ông đã công bố một phương pháp mà hiện nay được biết là Mã Hamming. Một số chương trình ứng dụng hiện thời vẫn còn sử dụng mã này của ông.",
+          "align": "left"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "- <b>Lý thuyết:</b> Giả sử đầu ra của một nguồn tin là một dãy các bit nhị phân 0 và 1. Dãy thông tin nhị phân được chia thành dãy các thông tin có chiều dài cố định, thường được gọi là thông điệp (message). Mỗi thông điệp gồm có k bit thông tin ký hiệu là u, vậy tổng cộng có 2<sup>k</sup> thông điệp khác nhau và chúng có thể được thể hiện là các bộ vector k thành phần, trong đó mỗi thành phần vector là 0 hoặc 1. Thiết bị mã hóa theo một quy luật nào đó sẽ ánh xạ thông điệp u thành một vector n thành phần v, v được gọi là từ mã của thông điệp u. Ứng với 2<sup>k</sup> thông điệp sẽ có 2<sup>k</sup> từ mã khác nhau. Tập 2<sup>k</sup> từ mã này gọi là một mã khối.",
+          "align": "left"
+        },
+        {
+          "type": "image",
+          "src": "media/p006.png",
+          "width": 0.0,
+          "align": "center"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Để mã hóa hiệu quả, 2<sup>k</sup> từ mã luôn là các từ mã phân biệt. Do đó sẽ có ánh xạ 1:1 giữa một thông điệp u và một từ mã v. Một mã khối có chiều dài n gồm q<sup>k</sup> từ mã được gọi là mã tuyến tính (n, k) nếu và chỉ nếu q<sup>k</sup> từ mã hình thành một không gian vector con k chiều của không gian vector gồm tất cả các vector n thành phần GF(q).",
+          "align": "left"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "<b>Ma trận sinh:</b>\nKý hiệu C mã tuyến tính (n, k). C là một không gian vector k chiều. Do vậy có thể tìm được k từ mã độc lập tuyến tính (g<sub>0</sub>, g<sub>1</sub>, …, g<sub>k-1</sub>) trong C. Mỗi từ mã trong C là một tổ hợp tuyến tính của k từ mã độc lập tuyến\ntính này:",
+          "align": "left"
+        },
+        {
+          "type": "image",
+          "src": "media/p008.png",
+          "width": 0.0,
+          "align": "center"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Cho u = (u<sub>0</sub>, u<sub>1</sub>, …, u<sub>k-1</sub>) là thông tin được mã hóa và v là từ mã tương ứng được tính như sau:  v = u.G. Trong đó:\nG được gọi là ma trận sinh của C(n, k).",
+          "align": "left"
+        },
+        {
+          "type": "image",
+          "src": "media/p009.png",
+          "width": 0.0,
+          "align": "center"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Trong mã khối nhị phân, kết quả cộng module 2 của hai từ mã cũng là một từ mã thuộc bộ mã đó là đúng hay sai.",
+          "align": "left"
+        },
+        {
+          "type": "choice",
+          "options": [
+            {
+              "text": "Đúng",
+              "correct": true
+            },
+            {
+              "text": "Sai",
+              "correct": false
+            }
+          ],
+          "shuffle": true
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Phía thu phát hiện từ mã nhận được bị lỗi là do:",
+          "align": "left"
+        },
+        {
+          "type": "choice",
+          "options": [
+            {
+              "text": "Từ mã thu được là từ mã cấm",
+              "correct": true
+            },
+            {
+              "text": "Bít đánh dấu bị sai",
+              "correct": false
+            }
+          ],
+          "shuffle": true
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Có hai dạng: mã hệ thống và mã không hệ thống.\nVới mã hệ thống một từ mã chia làm hai phần riêng biệt là phần thông tin và phần kiểm tra. Một mã khối tuyến tính hệ thống (n, k) được biểu diễn\nbởi ma trận:",
+          "align": "left"
+        },
+        {
+          "type": "image",
+          "src": "media/p012.png",
+          "width": 0.0,
+          "align": "center"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "<b>Ma trận kiểm tra:</b> Bất kỳ ma trận G(k, n) với k hàng độc lập tuyến tính, luôn luôn tồn tại ma trận H((n – k), n) với n – k hàng độc lập tuyến tính.\nC là không gian vector k chiều, C<sub>d</sub> là không gian đối ngẫu (n – k) chiều, được tạo ra bởi các hàng của ma trận H, được gọi là ma trận kiểm tra, như vậy G.H<sup>T</sup> = 0, ở đây H<sup>T</sup> ký hiệu chuyển vị của H. Trong đó, lưu ý rằng bất kỳ từ mã v ϵ C, ta có: v*H<sup>T</sup> = 0.",
+          "align": "left"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Mã tuyến tính C<sub>d</sub> được tạo ra bởi H là mã tuyến tính nhị phân (n, n – k), được gọi là  mã đối ngẫu của C.\nVới mã hệ thống, ma trận kiểm tra liên hệ với ma trận sinh như sau:",
+          "align": "left"
+        },
+        {
+          "type": "image",
+          "src": "media/p014.png",
+          "width": 0.0,
+          "align": "center"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "<b>Trọng lượng từ mã:</b>\n Là số lượng vị trí khác không trong từ mã.\n<b>Câu hỏi:</b> Từ mã c = [1 0 1 1 1 0 1 0] có trọng lượng là bao nhiêu:",
+          "align": "left"
+        },
+        {
+          "type": "choice",
+          "options": [
+            {
+              "text": "5",
+              "correct": true
+            },
+            {
+              "text": "8",
+              "correct": false
+            },
+            {
+              "text": "3",
+              "correct": false
+            },
+            {
+              "text": "2",
+              "correct": false
+            }
+          ],
+          "shuffle": true
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "<b>Khoảng cách Hamming:</b>\nKhoảng cách Hamming của hai vector u, v có cùng chiều dài được định nghĩa là số vị trí mà chúng khác nhau, kí hiệu d(u, v). Ví dụ: u  = 1001011; v = 1101010;  d(u, v) = 2.\nVới mã tuyến tính khoảng cách Hamming của u và v bằng trọng lượng Hamming của tổng u và v: d(u, v)  =  w(u + v).",
+          "align": "left"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Khoảng cách Hamming của c<sub>1</sub> = [1 0 1 0 1 1 0] và c<sub>2</sub> = [1 1 1 0 1 0 0] là bao nhiêu.",
+          "align": "left"
+        },
+        {
+          "type": "choice",
+          "options": [
+            {
+              "text": "2",
+              "correct": true
+            },
+            {
+              "text": "3",
+              "correct": false
+            },
+            {
+              "text": "4",
+              "correct": false
+            },
+            {
+              "text": "5",
+              "correct": false
+            }
+          ],
+          "shuffle": true
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "<b>Khoảng cách Hamming tối thiểu của một bộ mã:</b>\nKhoảng cách Hamming tối thiểu của C là khoảng cách Hamming nhỏ nhất trong tập khoảng cách Hamming giữa hai từ mã bất kỳ của C. Kí hiệu d<sub>min</sub>",
+          "align": "left"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "<b>Phương pháp giải mã theo syndrome</b>\nPhương pháp giải mã theo syndrome dựa trên sự tương ứng 1 - 1 giữa lỗi và syndrome. Khi xác định được S thì theo giá trị của S được so sánh với tất cả các giá trị của syndrome trong bảng các lớp kề để tìm vector lỗi tương ứng. Khi n, k lớn phương pháp giải mã này sẽ tốn nhiều không gian lưu trữ và tốn nhiều thời gian tính toán đi tìm trưởng lớp kề có syndrome phù hợp với syndrome nhận được.\n* Bước 1: Tính syndrome S  =  r.H<sup>T</sup> của từ mã nhận được.\n* Bước 2: Dựa vào syndrome vừa tính được so sánh với S trong bảng để xác định vector lỗi.\n* Bước 3: Sửa lỗi xác định từ mã đúng v =  r + e.",
+          "align": "left"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "<b>II. TRÌNH TỰ THỰC HÀNH</b>",
+          "align": "center"
+        },
+        {
+          "type": "text",
+          "text": "<b>Chuẩn bị thực hành</b>\n    - Phòng thí nghiệm (PTN) đảm bảo về nguồn điện, ánh sáng.\n    - Đảm bảo panel Điều khiển lỗi hoạt động tốt.\n    - Đảm bảo đầy đủ đồng bộ phụ kiện đi kèm với panel thí nghiệm.",
+          "align": "left"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "<b>1. Mã hóa </b>\n<b>Sơ đồ mạch mã hóa</b>\nMã Hamming mở rộng (8, 4) được bổ xung thêm một bit kiểm tra chẵn lẻ (Out4), điều này giúp làm tăng khoảng cách Hamming cực tiểu của bộ mã lên d<sub>min</sub> = 4.\nSơ đồ của mạch mã hóa trên Pannel được biểu diễn trong hình bên",
+          "align": "left"
+        },
+        {
+          "type": "image",
+          "src": "media/p021.png",
+          "width": 0.0,
+          "align": "center"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "<b>Mã hóa bản tin</b>\nMạch mã hóa Hamming mở rộng (8, 4) (1) được triển khai dựa theo sơ đồ trong Hình. 2. Giá trị logic của các bít tin đầu vào u = [u1, u2, u3, u4] được điều khiển thông qua các switch bên trái (2).",
+          "align": "left"
+        },
+        {
+          "type": "image",
+          "src": "media/p022.png",
+          "width": 0.0,
+          "align": "center"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "fill",
+          "text": "Tiến hành mã hoá bản tin u = 1010. Kết quả thu được là {{1}}.",
+          "blanks": [
+            {
+              "answer": "10101010",
+              "kind": "text",
+              "tolerance": 0.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Giá trị bit thứ 8 (P) của từ mã có ý nghĩa gì",
+          "align": "left"
+        },
+        {
+          "type": "choice",
+          "options": [
+            {
+              "text": "Là bit kiểm tra chẵn lẻ của 4 bít bản tin",
+              "correct": true
+            },
+            {
+              "text": "Là bit kiểm tra chẵn lẻ của 7 bít từ mã Hamming",
+              "correct": false
+            }
+          ],
+          "shuffle": true
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "<b>2. Cộng lỗi vào từ mã</b>\nĐể mô phỏng lỗi xuất hiện khi truyền từ mã trên kênh truyền, sử dụng các switch trên Pannel để đảo các bit đầu ra của bộ mã hóa trước khi đưa vào bộ giải mã. Các switch từ 1-8 khi được kích hoạt sẽ đảo các bit tương ứng từ 1-8 của từ mã truyền đi.",
+          "align": "left"
+        },
+        {
+          "type": "image",
+          "src": "media/p025.png",
+          "width": 0.0,
+          "align": "center"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Thay đổi vị trí các switch chọn lỗi, có thể cộng tối đa bao nhiêu lỗi vào từ mã.",
+          "align": "left"
+        },
+        {
+          "type": "choice",
+          "options": [
+            {
+              "text": "8",
+              "correct": true
+            },
+            {
+              "text": "4",
+              "correct": false
+            },
+            {
+              "text": "7",
+              "correct": false
+            },
+            {
+              "text": "1",
+              "correct": false
+            }
+          ],
+          "shuffle": true
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Kết quả thu được khi xuất hiện lỗi trên kênh truyền tại bít thứ 3 của từ mã c = 10101010 là",
+          "align": "left"
+        },
+        {
+          "type": "choice",
+          "options": [
+            {
+              "text": "10001010",
+              "correct": true
+            },
+            {
+              "text": "10111010",
+              "correct": false
+            },
+            {
+              "text": "10001110",
+              "correct": false
+            },
+            {
+              "text": "11001010",
+              "correct": false
+            }
+          ],
+          "shuffle": true
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "<b>3. Giải mã</b>\n<b>Sơ đồ giải mã </b>\nTừ 8 bít thu được sau kênh truyền, mạch giải mã thực hiện giải mã song song và thu được 4 bít tin sau giải mã. Bit d5 sẽ sáng trong trường hợp có 2 bit bị truyền sai, khi đó, bộ mã phát hiện được sai nhưng không sửa được.",
+          "align": "left"
+        },
+        {
+          "type": "image",
+          "src": "media/p028.png",
+          "width": 0.0,
+          "align": "center"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Mã Hamming (7, 4) có khoảng cách Hamming cực tiểu là bao nhiêu.",
+          "align": "left"
+        },
+        {
+          "type": "choice",
+          "options": [
+            {
+              "text": "3",
+              "correct": true
+            },
+            {
+              "text": "4",
+              "correct": false
+            },
+            {
+              "text": "2",
+              "correct": false
+            },
+            {
+              "text": "1",
+              "correct": false
+            }
+          ],
+          "shuffle": true
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Thực hành trên Panel thí nghiệm, tiến hành mã hoá bản tin u = 1011. Cộng thêm lỗi vào bít thứ 1. Kết quả của 4 bít tin thu được sau khi giải mã là.",
+          "align": "left"
+        },
+        {
+          "type": "choice",
+          "options": [
+            {
+              "text": "1011",
+              "correct": true
+            },
+            {
+              "text": "0010",
+              "correct": false
+            },
+            {
+              "text": "0000",
+              "correct": false
+            },
+            {
+              "text": "1111",
+              "correct": false
+            }
+          ],
+          "shuffle": true
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Thực hành trên Panel thí nghiệm, tiến hành mã hoá bản tin u = 1011. Cộng thêm lỗi vào bít thứ 1 và thứ 2. Kết quả của 4 bít tin thu được sau khi giải mã là.",
+          "align": "left"
+        },
+        {
+          "type": "choice",
+          "options": [
+            {
+              "text": "0101",
+              "correct": true
+            },
+            {
+              "text": "0010",
+              "correct": false
+            },
+            {
+              "text": "0000",
+              "correct": false
+            },
+            {
+              "text": "1111",
+              "correct": false
+            }
+          ],
+          "shuffle": true
+        }
+      ]
+    }
+  ],
+  "test": {
+    "pick": 0,
+    "questions": [
+      {
+        "blocks": [
+          {
+            "type": "text",
+            "text": "Mã hóa kênh làm tăng hay giảm tốc độ chuỗi bit:",
+            "align": "left"
+          },
+          {
+            "type": "choice",
+            "options": [
+              {
+                "text": "Tăng",
+                "correct": true
+              },
+              {
+                "text": "Giảm",
+                "correct": false
+              },
+              {
+                "text": "Không thay đổi",
+                "correct": false
+              },
+              {
+                "text": "Tùy từng loại mã kênh",
+                "correct": false
+              }
+            ],
+            "shuffle": true
+          }
+        ]
+      },
+      {
+        "blocks": [
+          {
+            "type": "text",
+            "text": "Sắp xếp yêu cầu tăng dần về chất lượng của các loại thông tin: 1.Thông tin văn bản (text), 2. Thông tin đa phương tiện (hình ảnh, video), 3.Thông tin dữ liệu, 4. Thông tin thoại.",
+            "align": "left"
+          },
+          {
+            "type": "choice",
+            "options": [
+              {
+                "text": "4, 2, 1, 3",
+                "correct": true
+              },
+              {
+                "text": "1, 2, 3, 4",
+                "correct": false
+              },
+              {
+                "text": "3, 1, 2, 4",
+                "correct": false
+              },
+              {
+                "text": "4, 2, 3, 1",
+                "correct": false
+              }
+            ],
+            "shuffle": true
+          }
+        ]
+      },
+      {
+        "blocks": [
+          {
+            "type": "text",
+            "text": "Trong mã khối nhị phân, kết quả cộng module 2 của hai từ mã cũng là một từ mã thuộc bộ mã đó là đúng hay sai.",
+            "align": "left"
+          },
+          {
+            "type": "choice",
+            "options": [
+              {
+                "text": "Đúng",
+                "correct": true
+              },
+              {
+                "text": "Sai",
+                "correct": false
+              }
+            ],
+            "shuffle": true
+          }
+        ]
+      },
+      {
+        "blocks": [
+          {
+            "type": "text",
+            "text": "Từ mã c = [1 0 1 1 1 0 1 0] có trọng lượng là bao nhiêu:",
+            "align": "left"
+          },
+          {
+            "type": "choice",
+            "options": [
+              {
+                "text": "5",
+                "correct": true
+              },
+              {
+                "text": "8",
+                "correct": false
+              },
+              {
+                "text": "3",
+                "correct": false
+              },
+              {
+                "text": "2",
+                "correct": false
+              }
+            ],
+            "shuffle": true
+          }
+        ]
+      },
+      {
+        "blocks": [
+          {
+            "type": "text",
+            "text": "Khoảng cách Hamming của c1 = [1 0 1 0 1 1 0] và c2 = [1 1 1 0 1 0 0] là bao nhiêu",
+            "align": "left"
+          },
+          {
+            "type": "choice",
+            "options": [
+              {
+                "text": "2",
+                "correct": true
+              },
+              {
+                "text": "3",
+                "correct": false
+              },
+              {
+                "text": "4",
+                "correct": false
+              },
+              {
+                "text": "5",
+                "correct": false
+              }
+            ],
+            "shuffle": true
+          }
+        ]
+      },
+      {
+        "blocks": [
+          {
+            "type": "text",
+            "text": "Khoảng cách Hamming của c1 = [1 0 1 0 1 1 0] và c2 = [1 1 1 0 1 0 0] là bao nhiêu.",
+            "align": "left"
+          },
+          {
+            "type": "choice",
+            "options": [
+              {
+                "text": "2",
+                "correct": true
+              },
+              {
+                "text": "3",
+                "correct": false
+              },
+              {
+                "text": "4",
+                "correct": false
+              },
+              {
+                "text": "5",
+                "correct": false
+              }
+            ],
+            "shuffle": true
+          }
+        ]
+      },
+      {
+        "blocks": [
+          {
+            "type": "text",
+            "text": "Khoảng cách hamming cực tiểu của mã Hamming (7, 4) là bao nhiêu:",
+            "align": "left"
+          },
+          {
+            "type": "choice",
+            "options": [
+              {
+                "text": "3",
+                "correct": true
+              },
+              {
+                "text": "2",
+                "correct": false
+              },
+              {
+                "text": "4",
+                "correct": false
+              },
+              {
+                "text": "5",
+                "correct": false
+              }
+            ],
+            "shuffle": true
+          }
+        ]
+      },
+      {
+        "blocks": [
+          {
+            "type": "text",
+            "text": "Cho u = [1 0 1 0]. v = u.G bằng bao nhiêu",
+            "align": "left"
+          },
+          {
+            "type": "choice",
+            "options": [
+              {
+                "text": "1010101",
+                "correct": true
+              },
+              {
+                "text": "1010110",
+                "correct": false
+              },
+              {
+                "text": "1000100",
+                "correct": false
+              },
+              {
+                "text": "1010001",
+                "correct": false
+              }
+            ],
+            "shuffle": true
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,526 @@
+{
+  "format": "bmtt-panels",
+  "version": 2,
+  "organization": {
+    "footer": "BỘ MÔN THÔNG TIN - KHOA VÔ TUYẾN ĐIỆN TỬ",
+    "app_title": "Phần mềm Pannel thí nghiệm - BMTT"
+  },
+  "serial": {
+    "baudrate": 2400,
+    "name_prefixes": [
+      "Prolific",
+      "USB"
+    ],
+    "port": ""
+  },
+  "panels": [
+    {
+      "id": "DKL",
+      "name": "Điều khiển lỗi",
+      "max_test_questions": 10,
+      "controls": [
+        {
+          "type": "header",
+          "text": "Điều khiển khóa"
+        },
+        {
+          "type": "switches",
+          "items": [
+            {
+              "id": "K1",
+              "label": "K1",
+              "on": "c",
+              "off": "C"
+            },
+            {
+              "id": "K2",
+              "label": "K2",
+              "on": "b",
+              "off": "B"
+            },
+            {
+              "id": "K3",
+              "label": "K3",
+              "on": "a",
+              "off": "A"
+            }
+          ]
+        },
+        {
+          "type": "header",
+          "text": "Bảng Syndrome mã Cyclic"
+        },
+        {
+          "type": "grid",
+          "corner": "",
+          "col_titles": [
+            "State 1",
+            "State 2",
+            "State 3"
+          ],
+          "row_titles": [
+            "e1",
+            "e2",
+            "e3",
+            "e4",
+            "e5",
+            "e6",
+            "e7"
+          ],
+          "cells": [
+            [
+              {
+                "id": "S11",
+                "label": "e1 - State 1",
+                "on": "z",
+                "off": "Z"
+              },
+              {
+                "id": "S12",
+                "label": "e1 - State 2",
+                "on": "y",
+                "off": "Y"
+              },
+              {
+                "id": "S13",
+                "label": "e1 - State 3",
+                "on": "x",
+                "off": "X"
+              }
+            ],
+            [
+              {
+                "id": "S21",
+                "label": "e2 - State 1",
+                "on": "v",
+                "off": "V"
+              },
+              {
+                "id": "S22",
+                "label": "e2 - State 2",
+                "on": "u",
+                "off": "U"
+              },
+              {
+                "id": "S23",
+                "label": "e2 - State 3",
+                "on": "t",
+                "off": "T"
+              }
+            ],
+            [
+              {
+                "id": "S31",
+                "label": "e3 - State 1",
+                "on": "s",
+                "off": "S"
+              },
+              {
+                "id": "S32",
+                "label": "e3 - State 2",
+                "on": "r",
+                "off": "R"
+              },
+              {
+                "id": "S33",
+                "label": "e3 - State 3",
+                "on": "q",
+                "off": "Q"
+              }
+            ],
+            [
+              {
+                "id": "S41",
+                "label": "e4 - State 1",
+                "on": "p",
+                "off": "P"
+              },
+              {
+                "id": "S42",
+                "label": "e4 - State 2",
+                "on": "o",
+                "off": "O"
+              },
+              {
+                "id": "S43",
+                "label": "e4 - State 3",
+                "on": "n",
+                "off": "N"
+              }
+            ],
+            [
+              {
+                "id": "S51",
+                "label": "e5 - State 1",
+                "on": "d",
+                "off": "D"
+              },
+              {
+                "id": "S52",
+                "label": "e5 - State 2",
+                "on": "e",
+                "off": "E"
+              },
+              {
+                "id": "S53",
+                "label": "e5 - State 3",
+                "on": "f",
+                "off": "F"
+              }
+            ],
+            [
+              {
+                "id": "S61",
+                "label": "e6 - State 1",
+                "on": "g",
+                "off": "G"
+              },
+              {
+                "id": "S62",
+                "label": "e6 - State 2",
+                "on": "h",
+                "off": "H"
+              },
+              {
+                "id": "S63",
+                "label": "e6 - State 3",
+                "on": "i",
+                "off": "I"
+              }
+            ],
+            [
+              {
+                "id": "S71",
+                "label": "e7 - State 1",
+                "on": "k",
+                "off": "K"
+              },
+              {
+                "id": "S72",
+                "label": "e7 - State 2",
+                "on": "l",
+                "off": "L"
+              },
+              {
+                "id": "S73",
+                "label": "e7 - State 3",
+                "on": "m",
+                "off": "M"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "DLDK",
+      "name": "Đo lường điều khiển",
+      "max_test_questions": 10,
+      "controls": [
+        {
+          "type": "header",
+          "text": "Điều khiển khóa"
+        },
+        {
+          "type": "switches",
+          "items": [
+            {
+              "id": "K1",
+              "label": "K1",
+              "on": "c",
+              "off": "C"
+            },
+            {
+              "id": "K2",
+              "label": "K2",
+              "on": "b",
+              "off": "B"
+            },
+            {
+              "id": "K3",
+              "label": "K3",
+              "on": "a",
+              "off": "A"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "TTS1",
+      "name": "Thông tin số 1",
+      "max_test_questions": 20,
+      "controls": [
+        {
+          "type": "header",
+          "text": "Điều khiển khóa"
+        },
+        {
+          "type": "sub_header",
+          "text": "Mạch tương tự"
+        },
+        {
+          "type": "buttons",
+          "rows": [
+            [
+              {
+                "id": "CM6",
+                "label": "CM6",
+                "on": "c",
+                "off": "C"
+              },
+              {
+                "id": "CM7",
+                "label": "CM7",
+                "on": "b",
+                "off": "B"
+              },
+              {
+                "id": "VCC_AMP",
+                "label": "VCC_AMP",
+                "on": "a",
+                "off": "A"
+              },
+              {
+                "id": "CM10",
+                "label": "CM10",
+                "on": "d",
+                "off": "D"
+              }
+            ],
+            [
+              {
+                "id": "VCC_PLL",
+                "label": "VCC_PLL",
+                "on": "e",
+                "off": "E"
+              },
+              {
+                "id": "TRANS_MAT",
+                "label": "TRANS_MAT",
+                "on": "i",
+                "off": "I"
+              },
+              {
+                "id": "REC_AM1",
+                "label": "REC_AM1",
+                "on": "k",
+                "off": "K"
+              }
+            ],
+            [
+              {
+                "id": "REC_AM2",
+                "label": "REC_AM2",
+                "on": "l",
+                "off": "L"
+              },
+              {
+                "id": "LCC_CAP",
+                "label": "LCC_CAP",
+                "on": "m",
+                "off": "M"
+              },
+              {
+                "id": "REC_SSB",
+                "label": "REC_SSB",
+                "on": "n",
+                "off": "N"
+              }
+            ]
+          ]
+        },
+        {
+          "type": "sub_header",
+          "text": "Mạch số"
+        },
+        {
+          "type": "radio",
+          "title": "Sampling rates",
+          "items": [
+            {
+              "id": "fs0",
+              "label": "0kHz",
+              "send": "u"
+            },
+            {
+              "id": "fs2",
+              "label": "2kHz",
+              "send": "c"
+            },
+            {
+              "id": "fs4",
+              "label": "4kHz",
+              "send": "a"
+            },
+            {
+              "id": "fs8",
+              "label": "8kHz",
+              "send": "A"
+            },
+            {
+              "id": "fs16",
+              "label": "16kHz",
+              "send": "b"
+            }
+          ]
+        },
+        {
+          "type": "buttons",
+          "rows": [
+            [
+              {
+                "id": "S5",
+                "label": "S5",
+                "on": "d",
+                "off": "D"
+              },
+              {
+                "id": "PCM13",
+                "label": "PCM13",
+                "on": "f",
+                "off": "F"
+              },
+              {
+                "id": "PCM17",
+                "label": "PCM17",
+                "on": "h",
+                "off": "H"
+              },
+              {
+                "id": "PCM18",
+                "label": "PCM18",
+                "on": "e",
+                "off": "E"
+              },
+              {
+                "id": "PCM19",
+                "label": "PCM19",
+                "on": "g",
+                "off": "G"
+              }
+            ],
+            [
+              {
+                "id": "PTM",
+                "label": "PTM",
+                "on": "i",
+                "off": "I"
+              },
+              {
+                "id": "PTM14",
+                "label": "PTM14",
+                "on": "k",
+                "off": "K"
+              },
+              {
+                "id": "PTM15",
+                "label": "PTM15",
+                "on": "l",
+                "off": "L"
+              },
+              {
+                "id": "PTM24",
+                "label": "PTM24",
+                "on": "m",
+                "off": "M"
+              },
+              {
+                "id": "PTM32",
+                "label": "PTM32",
+                "on": "n",
+                "off": "N"
+              }
+            ],
+            [
+              {
+                "id": "PAM_PTM9",
+                "label": "PAM_PTM9",
+                "on": "p",
+                "off": "P"
+              },
+              {
+                "id": "PAM_PTM10",
+                "label": "PAM_PTM10",
+                "on": "q",
+                "off": "Q"
+              },
+              {
+                "id": "PAM_PTM22",
+                "label": "PAM_PTM22",
+                "on": "r",
+                "off": "R"
+              },
+              {
+                "id": "PAM_PTM23",
+                "label": "PAM_PTM23",
+                "on": "s",
+                "off": "S"
+              }
+            ],
+            [
+              {
+                "id": "CHANNEL6",
+                "label": "CHANNEL6",
+                "on": "t",
+                "off": "T"
+              },
+              {
+                "id": "CHANNEL7",
+                "label": "CHANNEL7",
+                "on": "x",
+                "off": "X"
+              },
+              {
+                "id": "CHANNEL8",
+                "label": "CHANNEL8",
+                "on": "y",
+                "off": "Y"
+              },
+              {
+                "id": "CHANNEL30",
+                "label": "CHANNEL30",
+                "on": "z",
+                "off": "Z"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "TTS2",
+      "name": "Thông tin số 2",
+      "max_test_questions": 10,
+      "controls": [
+        {
+          "type": "header",
+          "text": "Điều khiển khóa"
+        },
+        {
+          "type": "switches",
+          "items": [
+            {
+              "id": "K1",
+              "label": "K1",
+              "on": "c",
+              "off": "C"
+            },
+            {
+              "id": "K2",
+              "label": "K2",
+              "on": "b",
+              "off": "B"
+            },
+            {
+              "id": "K3",
+              "label": "K3",
+              "on": "a",
+              "off": "A"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

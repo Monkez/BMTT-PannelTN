@@ -1,0 +1,92 @@
+{
+  "records": [
+    {
+      "name": "No Name",
+      "lesson": "Đo lường điều khiển-Bài 1. ĐK Động cơ.",
+      "start": "02/27/2024, 21:50:28",
+      "stop": "02/27/2024, 21:50:39",
+      "score": 0,
+      "total": 10
+    },
+    {
+      "name": "No Name",
+      "lesson": "Điều khiển lỗi-Bài 2. Điều khiển lỗi bằng mã Cyclic.",
+      "start": "02/25/2024, 18:56:36",
+      "stop": "02/25/2024, 18:56:49",
+      "score": 0,
+      "total": 10
+    },
+    {
+      "name": "No Name",
+      "lesson": "Điều khiển lỗi-Bài 3. Điều khiển lỗi bằng mã CRC.",
+      "start": "02/25/2024, 09:52:04",
+      "stop": "02/25/2024, 09:52:08",
+      "score": 0,
+      "total": 9
+    },
+    {
+      "name": "No Name",
+      "lesson": "Điều khiển lỗi-Bài 4. Khảo sát khả năng phát hiện và sửa lỗi của mã kênh.",
+      "start": "02/25/2024, 09:49:31",
+      "stop": "02/25/2024, 09:49:47",
+      "score": 0,
+      "total": 9
+    },
+    {
+      "name": "No Name",
+      "lesson": "Điều khiển lỗi-Bài 3. Điều khiển lỗi bằng mã CRC.",
+      "start": "02/25/2024, 09:49:31",
+      "stop": "02/25/2024, 09:49:39",
+      "score": 0,
+      "total": 9
+    },
+    {
+      "name": "No Name",
+      "lesson": "Điều khiển lỗi-Bài 2. Điều khiển lỗi bằng mã Hamming.",
+      "start": "02/25/2024, 09:44:51",
+      "stop": "02/25/2024, 09:45:50",
+      "score": 6,
+      "total": 8
+    },
+    {
+      "name": "No Name",
+      "lesson": "Điều khiển lỗi-Bài 3. Điều khiển lỗi bằng mã Cyclic.",
+      "start": "01/19/2024, 16:52:28",
+      "stop": "01/19/2024, 16:52:34",
+      "score": 0,
+      "total": 10
+    },
+    {
+      "name": "No Name",
+      "lesson": "Điều khiển lỗi-Bài 3. Điều khiển lỗi bằng mã Cyclic.",
+      "start": "01/19/2024, 09:50:14",
+      "stop": "01/19/2024, 09:50:39",
+      "score": 0,
+      "total": 10
+    },
+    {
+      "name": "No Name",
+      "lesson": "Điều khiển lỗi-Bài 4. Điều khiển lỗi bằng mã CRC.",
+      "start": "01/19/2024, 09:39:44",
+      "stop": "01/19/2024, 09:39:49",
+      "score": 0,
+      "total": 9
+    },
+    {
+      "name": "No Name",
+      "lesson": "Điều khiển lỗi-Bài 3. Điều khiển lỗi bằng mã Cyclic.",
+      "start": "01/19/2024, 09:38:43",
+      "stop": "01/19/2024, 09:38:47",
+      "score": 0,
+      "total": 10
+    },
+    {
+      "name": "No Name",
+      "lesson": "Bài 2. Điều khiển lỗi bằng mã Hamming.",
+      "start": "12/29/2023, 09:13:23",
+      "stop": "12/29/2023, 09:13:52",
+      "score": 5,
+      "total": 8
+    }
+  ]
+}

@@ -1,0 +1,739 @@
+{
+  "format": "bmtt-lesson",
+  "version": 2,
+  "title": "Bài 2. ĐK xa hữu tuyến",
+  "pages": [
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "<b>I. MỤC ĐÍCH, YÊU CẦU</b>",
+          "align": "center"
+        },
+        {
+          "type": "text",
+          "text": "<b>1. Mục đích</b>\n- Bài thực hành giúp học viên hiểu về nguyên lý điều khiển xa qua đường hữu tuyến, mô-đun hỗ trợ cho điều khiển xa hữu tuyến.\n- Thành thạo trong lập trình điều khiển xa hữu tuyến sử dụng ATMEGA32 và Arduino-nano.\n- Nâng cao được kỹ năng kết hợp giữa thiết kế phần cứng và phần mềm trong bài toán điều khiển.\n<b>2. Yêu cầu</b>\n- Học viên đã được trang bị các kiến thức về mạch điện tử.\n- Học viên đã được trang bị các kiến thức và kỹ năng về lập trình cho vi điều khiển ATMEGA32 và Arduino-Nano.\n- Học viên đã được trang bị các kiến thức an toàn khi làm việc với các thiết bị điện tử.",
+          "align": "left"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "<b>II. TÓM TẮT LÝ THUYẾT</b>",
+          "align": "center"
+        },
+        {
+          "type": "text",
+          "text": "<b>1. Cơ sở lý thuyết chung</b>\n<b>1.1. Tổng quan về chuẩn RS232, RS422 và RS485</b>\nRS232, RS422 và RS485 là các tiêu chuẩn truyền thông giao tiếp nối tiếp được phát triển và phát hành bởi hiệp hội các ngành công nghiệp điện tử (EIA). RS232 được phát hành vào năm 1962 và đặt tên EIA-232-E là một tiêu chuẩn công nghiệp nhằm đảm bảo khả năng kết nối tương thích giữa các sản phẩm của các nhà sản xuất khác nhau.\nRS422 được phát triển từ RS232. Để cải thiện những hạn chế của giao tiếp RS232 là khoảng cách ngắn và tốc độ thấp, RS422 được cải tiến với tín hiệu giao tiếp truyền thông cân bằng giúp tăng tốc độ truyền lên 10 Mb/giây và khoảng cách truyền lên đến 4000 ft (ở tốc độ dưới 100 kb/s). Nó cũng cho phép tối đa 10 máy thu được kết nối trên một bus cân bằng. RS422 là một đặc trưng truyền dẫn cân bằng một chiều cho truyền một máy và nhận nhiều máy. Nó được đặt tên theo tiêu chuẩn TIA/EIA-422-A.\nĐể mở rộng phạm vi ứng dụng, EIA đã phát triển tiêu chuẩn RS485 dựa trên RS422 vào năm 1983 đặt tên là TIA/EIA-485-A, bổ sung khả năng giao tiếp hai điểm, đa điểm, nghĩa là cho phép nhiều máy phát kết nối với cùng một bus và thêm máy phát.\nTruyền song công khắc phục được hạn chế của truyền đơn công bằng việc cho phép các thiết bị hoạt động như các bộ thu phát. Dữ liệu truyền trên cả 2 hướng do đó cho phép chứng thực và điều khiển việc truyền nhận dữ liệu. Các thiết bị song công hoàn toàn có thể phát và thu dữ liệu tại cùng một thời điểm. RS232 là một ví dụ điển hình của truyền song công hoàn toàn. Có 2 đường dây tín hiệu thu và phát độc lập nhau cho phép dữ liệu truyền trên cả 2 hướng một cách đồng thời. Các thiết bị RS422 cũng hoạt động song công hoàn toàn.\nCác thiết bị bán song công cho phép thu và phát trên cả 2 hướng, nhưng không cùng một thời điểm. Về bản chất, tại một thời điểm chỉ có một thiết bị có thể phát trong khi tất cả các thiết bị bán song công thu. Các thiết bị hoạt động như những bộ thu phát, nhưng việc thu và phát không đồng thời. RS485 hoạt động theo kiểu bán song công.",
+          "align": "left"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "<b>Đặc điểm của RS232</b>\n- Khả năng chống nhiễu của các cổng nối tiếp cao.\n- Thiết bị ngoại vi có thể được tháo lắp ngay cả khi máy tính đang được cấp điện.\n- Các mạch điện đơn giản có thể nhận được điện áp nguồn nuôi qua cổng nối tiếp.\nTrong chuẩn RS232 có mức điện áp giới hạn trên và dưới (logic 0 và 1) là +-12V. Hiện nay đang được cố định trở kháng tải trong khoảng từ 3000 ôm – 7000 ôm.\nMức logic 1 có điện áp nằm trong khoảng -3V đến -12V, mức logic 0 từ +3V đến +12V.\nTốc độ truyền nhận dữ liệu cực đại là 100 kbps.\nCác đầu vào phải có điện dung nhỏ hơn 2500 pF.\nTrở kháng tải phải lớn hơn 3000 ôm nhưng phải nhỏ hơn 7000 ôm\nĐộ dài của cáp nối giữa máy tính và thiết bị ngoại vi ghép nối qua cổng nối tiếp RS232 không vượt qua 15 m.\nCác giá trị tốc độ truyền dữ liệu chuẩn hay dùng: 9600, 19200, 38400…. 56600, 115200 bps.",
+          "align": "left"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "<i>Sơ đồ chức năng các chân trên cổng DB9 của chuẩn RS232, cụ thể như sau</i>",
+          "align": "center"
+        },
+        {
+          "type": "image",
+          "src": "media/p005.png",
+          "width": 0.0,
+          "align": "center"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "<b>Chân 1:</b> Data Carrier Detect (DCD): Phát tín hiệu mang dữ liệu\n<b>Chân 2:</b> Receive Data (RxD): Nhận dữ liệu\n<b>Chân 3:</b> Transmit Data (TxD): Truyền dữ liệu\n<b>Chân 4:</b> Data Termial Ready (DTR): Đầu cuối dữ liệu sẵn sàng được kích hoạt bởi bộ phận khi muốn truyền dữ liệu\n<b>Chân 5:</b> Singal Ground ( SG): Mass của tín hiệu\n<b>Chân 6:</b> Data Set Ready (DSR): Dữ liệu sẵn sàng, được kích hoạt bởi bộ truyền khi nó sẵn sàng nhận dữ liệu\n<b>Chân 7:</b> Request to Send: yêu cầu gửi, bộ truyền đặt đường này lên mức hoạt động khi sẵn sàng truyền dữ liệu\n<b>Chân 8:</b> Clear To Send (CTS): Xóa để gửi, bộ nhận đặt đường này lên mức kích hoạt động để thông báo cho bộ truyền là nó sẵn sàng nhận tín hiệu\n<b>Chân 9:</b> Ring Indicate (RI): Báo chuông cho biết là bộ nhận đang nhận tín hiệu rung chuông\nRS232 sử dụng phương thức truyền thông không đối xứng, tức là sử dụng tín hiệu điện áp chênh lệch giữa một dây dẫn và đất. Các hệ thống logic hiện nay chủ yếu sử dụng các chuẩn logic TTL hay CMOS, do đó khi cần giao tiếp bằng chuẩn RS-232 sẽ phải dùng các mạch điều khiển và thu (RS-232 driver và receiver, hay RS-232 transceiver) để chuyển đổi giữa TTL/CMOS và RS-232 vật lý.",
+          "align": "left"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "<b>Quá trình truyền dữ liệu</b>\nTruyền dữ liệu qua cổng nối tiếp RS232 được thực hiện không đồng bộ. Do vậy nên tại một thời điểm chỉ có một bit được truyền (1 kí tự). Bộ truyền gửi một bit bắt đầu (bit start) để thông báo cho bộ nhận biết một kí tự sẽ được gửi đến trong lần truyền bit tiếp theo. Bit này luôn bắt đầu bằng mức 0. Tiếp theo đó là các bit dữ liệu (bits data) được gửi dưới dạng mã ASCII (có thể là 5, 6, 7 hay 8 bit dữ liệu). Sau đó là một Parity bit (Kiểm tra bit chẵn, lẻ hay không) và cuối cùng là bit dừng - bit stop có thể là 1, 1,5 hay 2 bit dừng.",
+          "align": "left"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "<b>Chuẩn RS422</b>\nRS422 là một chuẩn truyền thông cũng được phát triển bởi “Electronic Industry Association” và “Telecommunications Industry Association” (EIA/ TIA); thường được gọi tắt là RS422 hay RS-422 thay vì EIA/TIA-422. Chuẩn này chỉ đề cập đến việc truyền dữ liệu nối tiếp giữa một host (DTE-Data Terminal Equipment) và một ngoại vi (DCE-Data Circuit-Terminating Equipment).",
+          "align": "left"
+        },
+        {
+          "type": "image",
+          "src": "media/p008.png",
+          "width": 0.0,
+          "align": "center"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "<b>Thông số kỹ thuật của chuẩn RS422:</b>\n- Tiêu chuẩn: TIA/DTE-422\n- Phương tiện vật lý: Cáp xoắn đôi\n- Cấu trúc mạng: liên kết điểm – điểm , liên kết điểm đa – đa điểm\n- Khoảng cách truyền tối đa: 1200m (4000 ft)\n- Tốc độ truyền tối đa: 100kbps -10Mbps\n- Mức điện áp: -6V đến + 6V (điện áp chênh lệch cực)\n- Tín hiệu khả dụng : TX +, TX-, RX +, RX- (song công)\n<b>Chiều dài đường truyền và tốc độ tối đa:</b>\n+ 40 Feet = 12m 10 Mbits/sec\n+ 400 Feet = 122m 1 Mbits/sec\n+ 4000 Feet = 1219m 100 kbits/sec\nChuẩn truyền thông RS-422 là một chuẩn truyền thông nối tiếp (serial). RS-422 hỗ trợ truyền thông tốc độ cao và khoảng cách truyền dữ liệu dài. Mỗi tín hiệu được truyền trên một cặp dây (2 dây).\nVới khoảng cách 40 feet (tương đương 12m) thì tốc độ truyền dữ liệu tối đa là 100 kbps. Một điện trở 120 Ohm được mắc nối tiếp ở cuối đường truyền để ngăn chặn tín hiệu phản xạ và giao thoa. RS422 thường được sử dụng giữa một cặp thu phát này và một cặp thu phát khác.\nKhoảng cách truyền dài hơn so với RS232 – Thường được hỗ trợ lên đến 500 feet và với các bộ lặp, thậm chí có thể đạt được khoảng cách xa hơn.\nChống tạp âm – Vì nó sử dụng cặp truyền và nhận FLOATING riêng biệt (bốn dây), nó cung cấp khả năng chống ồn tốt hơn so với RS232.\nTruyền thông đa điểm: có thể kết nối tối đa 32 thiết bị trên mỗi cổng và thậm chí nhiều hơn bằng cách sử dụng các bộ lặp. Các thiết bị được phân biệt bởi các địa chỉ duy nhất được gán cho từng thiết bị.",
+          "align": "left"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "<b>Chuẩn RS485</b>\nRS485 là một chuẩn truyền thông được xây dựng trên nền tảng chuẩn RS422. Điểm khác biệt chính là RS485 cho phép tối đa 32 cặp thu phát có mặt trên đường truyền cùng lúc. Tương tự, RS485 cũng cần một trở kháng 120 Ohm ở cuối đường truyền để ngăn chặn tín hiệu phản xạ và giao thoa. Nếu có nhiều hơn một thiết bị cần truyền dữ liệu thì đường RTS được sử dụng như một đường điều khiển để cho phép truyền dữ liệu.",
+          "align": "left"
+        },
+        {
+          "type": "image",
+          "src": "media/p010.png",
+          "width": 0.0,
+          "align": "center"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "RS485 là hệ thống truyền dẫn cân bằng gồm có hai dây tín hiệu A,B nhưng không có dây mass. Sở dĩ đây được gọi là cân bằng là do tín hiệu trên dây này ngược với tín hiệu trên dây kia. Nghĩa là dây này đang phát mức cao thì dây kia phải đang phát mức thấp và ngược lại.\nKhi mạng RS485 ở trạng thái rảnh thì tất cả các khối thu đều ở trạng thái lắng nghe đường truyền và tất cả khối phát đều ở trạng thái tổng trở cao cách li với đường truyền. Lúc này trạng thái của đường truyền được xem là bất định.\nNếu -200mV ≤ VAB ≤ 200mV thì trạng thái logic tại ngõ ra khối thu sẽ  mang giá trị của bit cuối cùng nhận được. Điều này không đảm bảo vì đường truyền rảnh trong truyền dữ liệu nối tiếp đòi hỏi phải ở mức cao để khối thu không hiểu nhầm là có dữ liệu xuất hiện trên đường truyền.\nĐể duy trì trạng thái mức cao khi đường truyền rảnh thì việc phân cực đường truyền phải được thực hiện. Một điện trở R kéo lên nguồn ở đường A và một điện trở R kéo xuống mass ở đường B sao cho VAB ≥ 200mV sẽ làm cho đường truyền lên mức cao.\nNguyên nhân mà RS485 có thể tăng tốc độ và khoảng cách truyền thông là do RS485 sử dụng phương pháp truyền 2 dây vi sai (vì 2 dây có đặc tính giống nhau, tín hiệu truyền đi là hiệu số điện áp giữa 2 dây do đó loại trừ được nhiễu chung). Mặt khác do chuẩn truyền thông RS232 không cho phép có hơn 2 thiết bị truyền nhận tin trên đường dây trong khi đó với chuẩn RS485 có thể nối 32 thiết bị thu phát trên 2 dây để cho phép tạo thành 1 mạng cục bộ.",
+          "align": "left"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "<i>Tóm tắt sự khác biệt giữa các chuẩn RS232, RS422 và RS485</i>",
+          "align": "center"
+        },
+        {
+          "type": "image",
+          "src": "media/p012.png",
+          "width": 0.0,
+          "align": "center"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "<b>1.2. Tổng quan về mô-đun RS-485</b>\nMô-đun RS-485 là mạch giao tiếp TTL - RS485 được dùng để chuyển đổi tín hiệu nối tiếp UART sang giao tiếp RS485 sử dụng IC MAX485. Mạch được thiết kế nhỏ gọn nhưng vẫn đảm bảo được khả năng truyền tín hiệu đi xa khi sử dụng với cặp dây cáp xoắn với nhau.\n<b>Thông số kỹ thuật của mô-đun:</b>\n- IC MAX 485 được tích hợp sẵn trên board.\n- Truyền nhận với năng lượng thấp theo chuẩn RS-485.\n- Các chân của IC đã được đưa ra thích hợp cho việc sử dụng giao tiếp với vi điều khiển.\n- Điện áp hoạt động: 5V.\n- Kích thước: 44 x 14mm.",
+          "align": "left"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Sơ đồ chân của mô-đun RS485 như hình bên dưới.\n<b>Chức năng các chân như sau:</b>\n- <b>VCC:</b> 5V\n- <b>GND:</b> 0V\n- <b>A:</b> Đầu vào thu không đảo và đầu ra truyền không đảo.\n- <b>B:</b> Đầu vào thu đảo và đầu ra truyền đảo.\n- <b>RE:</b>  Cho phép thu (mức tích cực thấp).\n- <b>R0:</b> Đầu ra thu (nối với chân RX của vi xử lý).\n- <b>DE:</b> Cho phép đầu ra truyền (mức tích cực cao).\n- <b>DI:</b> Đầu vào truyền (nối với chân TX của vi xử lý).",
+          "align": "left"
+        },
+        {
+          "type": "image",
+          "src": "media/p014.png",
+          "width": 0.0,
+          "align": "center"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "<b>1.3. Tổng quan về vi điều khiển ATMEGA32 và mô-đun Arduino-nano</b>\n<b>1.3.1. Tổng quan về vi điều khiển ATMEGA32</b>\nAVR Atmega32 là một họ vi điều khiển do hãng Atmel sản xuất (Atmel cũng là nhà sản xuất dòng vi điều khiển 89C51). AVR là chip vi điều khiển 8 bits với cấu trúc tập lệnh đơn giản hóa-RISC (Reduced Instruction Set Computer), một kiểu cấu trúc đang thể hiện ưu thế trong các bộ xử lí.",
+          "align": "left"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "<i>Sơ đồ chân của ATMEGA32</i>",
+          "align": "center"
+        },
+        {
+          "type": "image",
+          "src": "media/p016.jpg",
+          "width": 0.0,
+          "align": "center"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "<b>Atmega32 có những tính năng sau:</b>\nCó thể sử dụng xung clock lên đến 16MHz, hoặc sử dụng xung clock nội lên đến 8 MHz (sai số 3%).\nBộ nhớ chương trình Flash có thể lập trình lại rất nhiều lần và dung lượng lớn, có SRAM (Ram tĩnh) lớn, và đặc biệt có bộ nhớ lưu trữ lập trình được EEPROM.\nNhiều ngõ vào ra (I/O PORT) 2 hướng (bi-directional).\n8 bits, 16 bits timer/counter tích hợp PWM.\nCác bộ chuyển đổi từ tương tự sang số với độ phân giải 10 bits, nhiều kênh.\nCó chức năng bộ so sánh tín hiệu tương tự.\nGiao diện nối tiếp USART (tương thích chuẩn nối tiếp RS-232).\nGiao diện nối tiếp hai dây (Two –Wire –Serial) (tương thích chuẩn I2C) Master và Slaver.\nGiao diện nối tiếp Serial Peripheral Interface (SPI).\n<b>Mô tả chức năng các chân của Atmega32:</b>\nVCC và GND 2 chân cấp nguồn cho vi điều khiển hoạt động.\nReset đây là chân reset cứng khởi động lại mọi hoạt động của hệ thống.\n2 chân XTAL1, XTAL2 các chân tạo bộ dao động ngoài cho vi điều khiển, các chân này được nối với thạch anh (hay sử dụng loại 8MHz), tụ gốm (22pF/33pF).\nChân  Vref  thường  nối  lên  5V(Vcc),  nhưng  khi  sử  dụng  bộ  ADC  thì  chân này được sử dụng làm điện thế so sánh, khi đó chân này phải cấp cho nó điện áp cố định, có thể sử dụng đi-ốt zener.\nChân Avcc thường được nối lên Vcc nhưng khi sử dụng bộ ADC thì chân này được nối qua 1 cuộn cảm lên Vcc với mục đích ổn định điện áp cho bộ biến đổi.",
+          "align": "left"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "<b>1.3.2. Tổng quan về mô-đun Arduino-nano</b>\nArduino-nano USB Mini là board mạch sử dụng vi điều khiển ATmega328P hoặc ATmega168 tích hợp các chân I/O đơn giản nhỏ gọn dựa trên mã nguồn mở được phát triển bởi Arduino.com, có lợi thế lớn về kích thước nhỏ gọn so với phiên bản Arduino Uno và Arduino Mega. Arduino-nano có thể hoạt động độc lập và tương tác hiệu quả với các thiết bị điện tử, cũng có thể giúp những người mới tìm hiểu về Arduino có thể kết nối với PC, phối hợp làm việc với với Flash, xử lý, Max / Msp, PD, và các phần mềm khác một cách dễ dàng. Điều này giúp Arduino-nano là sự lựa chọn ưa thích khi muốn thực hiện một dự án mà yêu cầu kết nối với các thiết bị ngoại vi ít và đơn giản.\nArduino-nano hoạt động với điện áp +5V. Tuy nhiên nguồn cấp điện áp đầu vào có thể thay đổi từ +7 đến +12V.\nArduino-nano bao gồm tất cả 14 chân số (Digital), 8 chân tương tự (Analog), 2 chân Reset và 6 chân Nguồn\nMỗi chân Digital và Analog có thể thực hiện với nhiều chức năng khác nhau nhưng chức năng chính vẫn là được mặc định cấu hình làm đầu vào (Input) hoặc đầu ra (Output). Khi giao tiếp với cảm biến các chân số/tương tự đóng vai trò chân Input, và khi sử dụng để điều khiển động cơ, tạo xung, kích dẫn relay, thiết bị chuyển mạch thì các chân số/tương tự đóng vai trò là Output.\nCác chân Analog có độ phân giải là 10 bit, giá trị thay đổi từ 0V đến 5V. Điện áp tham chiếu cho ADC có thể được lấy từ chân Vref hoặc được thiết lập trong chương trình.\nArduino-nano tích hợp thạch anh dao động với tần số 16 MHz.\nBoard mạch Arduino-nano không sử dụng cổng USB chuẩn thường dùng để kết nối với máy tính, thay vào đó Arduino-nano chỉ hỗ trở cổng USB Mini để kết nối. Với kích thước nhỏ gọn và các tính năng giống với phiên bản Arduino Uno nên Arduino-nano trở thành một lựa chọn lý tưởng cho hầu hết các ứng dụng thực hiện các dự án trong đó kích thước của các thành phần điện tử được tối ưu.\nBộ nhớ flash là 32kB. Bộ nhớ flash được sử dụng để lưu trữ mã hóa dữ liệu. Bộ nhớ 2kB trong tổng số bộ nhớ flash được sử dụng cho chương trình khởi động gọi là Bootloader. Bộ nhớ SRAM có thể thay đổi từ 1kB hoặc 2kB và EEPROM là 1kB đối với Atmega168 và Atmega328.\nSử dụng phần mềm Arduino IDE để lập trình với cáp USB Mini giao tiếp với máy tính.",
+          "align": "left"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "<i>Sơ đồ chân của Arduino-nano</i>",
+          "align": "center"
+        },
+        {
+          "type": "image",
+          "src": "media/p019.png",
+          "width": 0.0,
+          "align": "center"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "<b>2. Quy trình, phương pháp thực hành</b>\nGiáo viên giới thiệu về Panel thí nghiệm Đo lường điều khiển: thành phần đồng bộ, chức năng của Panel.\nGiáo viên giới thiệu vị trí và cấu tạo phần cứng của mạch điều khiển xa hữu tuyến.\nHọc viên xác định cách thức điều khiển xa hữu tuyến thông qua kết nối phần cứng giữa vi điều khiển và mạch điều khiển xa hữu tuyến.\nHọc viên tiến hành lập trình điều khiển xa hữu tuyến trên vi điều khiển AT32 và thử nghiệm kết quả. Học viên tiến hành lập trình điều khiển xa hữu tuyến trên Arduino-nano và thử nghiệm kết quả\nGiáo viên nhận xét về buổi thực hành và hướng dẫn viết báo cáo thực hành cho các học viên.",
+          "align": "left"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "<b>III. NỘI DUNG THỰC HÀNH</b>",
+          "align": "center"
+        },
+        {
+          "type": "text",
+          "text": "- Kết nối panel thí nghiệm, giới thiệu mạch điều khiển xa hữu tuyến trên panel thí nghiệm.\n- Thực hành lập trình điều khiển xa hữu tuyến trên phần mềm CodeVision cho vi điều khiển ATMEGA 32.\n- Thực hành lập trình điều khiển xa hữu tuyến trên phần mềm Arduino IDE cho bo mạch Arduino-nano.",
+          "align": "left"
+        },
+        {
+          "type": "text",
+          "text": "<b>IV. TRÌNH TỰ THỰC HÀNH</b>",
+          "align": "center"
+        },
+        {
+          "type": "text",
+          "text": "<b>1. Chuẩn bị thực hành</b>\n- Phòng thí nghiệm (PTN) đảm bảo về nguồn điện, ánh sáng.\n- Đảm bảo panel Đo lường điều khiển hoạt động tốt.\n- Đảm bảo đầy đủ đồng bộ phụ kiện đi kèm với panel thí nghiệm.\n- Đảm bảo đồng hồ vạn năng hoạt động tốt.",
+          "align": "left"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "<b>2. Tiến hành thực hành</b>\n<b>2.1. Giới thiệu về panel thí nghiệm</b>\nPanel thí nghiệm Đo lường điều khiển  bao gồm các bài khảo sát tương ứng như sau:\n<b>Bài 1: Điều khiển động cơ DC</b>\n+ Lập trình điều khiển động cơ DC bằng ATMEGA32.\n+ Lập trình điều khiển động cơ DC bằng Arduino-Nano.\n<b>Bài 2: Điều khiển xa vô tuyến</b>\n+ Khảo sát điều khiển xa vô tuyến sử dụng Bluetooth HC-05.\n+ Khảo sát điều khiển xa vô tuyến sử dụng ESP8266.\n+ Khảo sát điều khiển xa vô tuyến sử dụng công nghệ LORA.\n<b>Bài 3: Điều khiển xa hữu tuyến</b>\n+ Lập trình điều khiển xa hữu tuyến bằng ATMEGA32.\n+ Lập trình điều khiển xa hữu tuyến bằng Arduino-Nano.\n<b>Bài 4: Đo lường cảm biến chất lượng môi trường</b>\n+ Lập trình đo lường các cảm biến bằng ATMEGA32.\n+ Lập trình đo lường các cảm biến bằng Arduino-nano.",
+          "align": "left"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "<i>Panel mạch thí nghiệm thực tế</i>",
+          "align": "center"
+        },
+        {
+          "type": "image",
+          "src": "media/p023.jpg",
+          "width": 0.0,
+          "align": "center"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "<b>2.2. Tiến hành thực hành</b>\nSơ đồ liên kết Panel thí nghiệm với các thiết bị đo lường và ngoại vi được thể hiện như hình bên dưới. Trong đó, nguồn một chiều ổn định được lấy từ đế của Panel thí nghiệm, có nhiệm vụ cấp nguồn làm đầu vào cho Panel thí nghiệm làm việc, cụ thể cấp nguồn +5V và +12V cho mạch.\nMáy tính sẽ gửi các lệnh điều khiển từ giao diện màn hình máy tính xuống mạch điện để thực hiện đóng/ngắt các chuyển mạch nhằm thay đổi các tham số/chế độ làm việc của mạch thí nghiệm.\nĐồng hồ vạn năng được sử dụng để đo điện áp nguồn cung cấp và mức điện áp của các tín hiệu logic điều khiển.\nMàn hình hiển thị được sử dụng để hiển thị các dữ liệu truyền và nhận. Led được sử dụng để chỉ cho biết dữ liệu thu được tốt.\nLưu ý: Trước khi lắp nối các bộ phận với panel cần đảm bảo không bật nguồn cấp cho panel.",
+          "align": "left"
+        },
+        {
+          "type": "image",
+          "src": "media/p024.png",
+          "width": 0.0,
+          "align": "center"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "<b>2.2.1. Lập trình điều khiển xa hữu tuyến trên CodeVision</b>\nSơ đồ mạch thực tế trên panel của mạch điều khiển xa hữu tuyến được thể hiện trên hình. Mạch gồm các mô-đun RS-485 và các jack kết nối tới mạch xử lý trung tâm.",
+          "align": "left"
+        },
+        {
+          "type": "image",
+          "src": "media/p025.png",
+          "width": 0.0,
+          "align": "center"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Hình bên dưới thể hiện vị trí của vi mạch xử lý trung tâm sử dụng ATMEGA32 trên panel thí nghiệm. Mạch bao gồm vi xử lý ATMEGA32, cổng nạp chương trình, các cổng giao tiếp vào ra số, tương tự và màn hình hiển thị LCD 20x4.",
+          "align": "left"
+        },
+        {
+          "type": "image",
+          "src": "media/p026.png",
+          "width": 0.0,
+          "align": "center"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "<b>Quy trình thực hành</b>\n<b>Bước 1:</b> Học viên tìm hiểu kỹ về mô-đun RS-485.\n<b>Bước 2:</b> Kết nối các tín hiệu điều khiển từ mạch xử lý trung tâm tới mạch điều khiển xa sử dụng mô-đun RS485 như sau:\n- Nối 1 chân phím trên Jack DK-DC1 (trên mạch điều khiển động cơ) với 1 chân I/O trên Jack OUT/OUT1.\n- Nối 1 chân I/O trên Jack OUT/OUT1 với jack DK-LED.",
+          "align": "left"
+        },
+        {
+          "type": "image",
+          "src": "media/p027.png",
+          "width": 0.0,
+          "align": "center"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "<b>Bước 3:</b> Kết nối các chân AB của 2 mô-đun RS485 với nhau.\n<b>Bước 4:</b> Lập trình trên CodeVision cho ATMEGA32:\n- Khai báo các tham số cho truyền nhận theo chuẩn UART.\n- Lập trình phím bấm.\n- Lập trình truyền dữ liệu.\n- Lập trình nhận dữ liệu trong hàm ngắt.\n- Lập trình hiển thị dữ liệu truyền và nhận lên LCD 20x4.\n- Lập trình điều khiển led đơn khi dữ liệu nhận được giống với dữ liệu đã được truyền.\n<b>Bước 5:</b> Bật công tắc nguồn trên panel; Điều khiển đóng chuyển mạch 1 từ phần mềm trên máy tính để cấp nguồn cho mạch xử lý trung tâm làm việc.\n<b>Bước 6:</b> Nạp chương trình cho ATMEGA32, kiểm tra hoạt động của mạch điều khiển xa hữu tuyến, nếu mạch hoạt động theo các chức năng sau đây thì chương trình điều khiển làm việc tốt, nếu không thì cần chỉnh sửa chương trình điều khiển và thử lại:\n- Dữ liệu truyền và nhận giống nhau, biểu thị trên màn hình hiển thị LCD.\n- Led sáng khi dữ liệu truyền và nhận giống nhau.\n<b>Bước 7:</b> Tắt công tắc nguồn, tháo các kết nối giữa mạch xử lý trung tâm và mạch điều khiển xa hữu tuyến.",
+          "align": "left"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "<b>2.2.2. Lập trình điều khiển xa hữu tuyến trên Arduino-nano</b>\nHình bên dưới thể hiện vị trí của vi mạch xử lý trung tâm sử dụng Arduino-nano trên panel thí nghiệm. Mạch bao gồm mô-đun Arduino-nano, cổng nạp chương trình, các cổng giao tiếp vào ra số, tương tự và màn hình hiển thị LCD 16x2.",
+          "align": "left"
+        },
+        {
+          "type": "image",
+          "src": "media/p029.png",
+          "width": 0.0,
+          "align": "center"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "<b>* Quy trình thực hành</b>\n<b>Bước 1:</b> Học viên tìm hiểu kỹ về mô-đun RS-485.\n<b>Bước 2:</b> Kết nối các tín hiệu điều khiển từ mạch xử lý trung tâm tới mạch điều khiển xa sử dụng mô-đun RS485:\n- Nối 1 chân phím trên Jack DK-DC1 (trên mạch điều khiển động cơ) với 1 chân I/O trên Jack OUT2.\n- Nối 1 chân I/O trên Jack OUT2 với jack DK-LED.",
+          "align": "left"
+        },
+        {
+          "type": "image",
+          "src": "media/p030.png",
+          "width": 0.0,
+          "align": "center"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "<b>Bước 3:</b> Kết nối các chân AB của 2 mô-đun RS485 với nhau.\n<b>Bước 4:</b> Lập trình trên Arduino IDE cho Arduino-nano:\n- Khai báo các tham số cho truyền nhận nối tiếp (serial).\n- Lập trình phím bấm.\n- Lập trình truyền dữ liệu.\n- Lập trình nhận dữ liệu.\n- Lập trình hiển thị dữ liệu truyền và nhận lên LCD 16x2.\n- Lập trình điều khiển led đơn khi dữ liệu nhận được giống với dữ liệu đã được truyền.\n<b>Bước 5:</b> Bật công tắc nguồn trên panel; Điều khiển đóng chuyển mạch 2 từ phần mềm trên máy tính để cấp nguồn cho mạch xử lý trung tâm làm việc.\n<b>Bước 6:</b> Nạp chương trình cho Arduino-nano, kiểm tra hoạt động của mạch điều khiển xa hữu tuyến, nếu mạch hoạt động theo các chức năng sau đây thì chương trình điều khiển làm việc tốt, nếu không thì cần chỉnh sửa chương trình điều khiển và thử lại:\n- Dữ liệu truyền và nhận giống nhau, biểu thị trên màn hình hiển thị LCD.\n- Led sáng khi dữ liệu truyền và nhận giống nhau.\n<b>Bước 7:</b> Tắt công tắc nguồn, tháo các kết nối giữa mạch xử lý trung tâm và mạch điều khiển xa hữu tuyến.",
+          "align": "left"
+        }
+      ]
+    }
+  ],
+  "test": {
+    "pick": 0,
+    "questions": [
+      {
+        "blocks": [
+          {
+            "type": "text",
+            "text": "Câu 1: Tần số làm việc của mô-đun Bluetooth HC-05 là:",
+            "align": "left"
+          },
+          {
+            "type": "choice",
+            "options": [
+              {
+                "text": "2,4 GHz",
+                "correct": true
+              },
+              {
+                "text": "5 GHz",
+                "correct": false
+              },
+              {
+                "text": "Cả 2,4 GHz và 5 GHz",
+                "correct": false
+              },
+              {
+                "text": "900 MHz",
+                "correct": false
+              }
+            ],
+            "shuffle": true
+          }
+        ]
+      },
+      {
+        "blocks": [
+          {
+            "type": "text",
+            "text": "Câu 2: Khoảng cách giao tiếp của mô-đun Bluetooth HC-05 là:",
+            "align": "left"
+          },
+          {
+            "type": "choice",
+            "options": [
+              {
+                "text": "100m",
+                "correct": true
+              },
+              {
+                "text": "10m",
+                "correct": false
+              },
+              {
+                "text": "1m",
+                "correct": false
+              },
+              {
+                "text": "0,1m",
+                "correct": false
+              }
+            ],
+            "shuffle": true
+          }
+        ]
+      },
+      {
+        "blocks": [
+          {
+            "type": "text",
+            "text": "Câu 3: Phương thức làm việc của mô-đun Bluetooth HC-05:",
+            "align": "left"
+          },
+          {
+            "type": "choice",
+            "options": [
+              {
+                "text": "Kết nối bluetooth với mô-đun HC-05 khác",
+                "correct": true
+              },
+              {
+                "text": "Kết nối bluetooth với điện thoại",
+                "correct": false
+              },
+              {
+                "text": "Giao tiếp theo chuẩn UART với vi điều khiển",
+                "correct": false
+              },
+              {
+                "text": "Tất cả các đáp án",
+                "correct": false
+              }
+            ],
+            "shuffle": true
+          }
+        ]
+      },
+      {
+        "blocks": [
+          {
+            "type": "text",
+            "text": "Câu 4: Tốc độ giao tiếp dữ liệu mặc định của mô-đun Bluetooth HC-05 là:",
+            "align": "left"
+          },
+          {
+            "type": "choice",
+            "options": [
+              {
+                "text": "4800",
+                "correct": true
+              },
+              {
+                "text": "9600",
+                "correct": false
+              },
+              {
+                "text": "19200",
+                "correct": false
+              },
+              {
+                "text": "38400",
+                "correct": false
+              }
+            ],
+            "shuffle": true
+          }
+        ]
+      },
+      {
+        "blocks": [
+          {
+            "type": "text",
+            "text": "Câu 5: Vai trò chân KEY/EN của mô-đun Bluetooth HC-05 là:",
+            "align": "left"
+          },
+          {
+            "type": "choice",
+            "options": [
+              {
+                "text": "Thiết lập mô-đun HC-05 giao tiếp dữ liệu qua bluetooth",
+                "correct": true
+              },
+              {
+                "text": "Thiết lập mô-đun HC-05 giao tiếp dữ liệu qua cổng nối tiếp",
+                "correct": false
+              },
+              {
+                "text": "Lựa chọn chế độ giao tiếp dữ liệu cho mô-đun HC-05",
+                "correct": false
+              },
+              {
+                "text": "Tất cả đáp án",
+                "correct": false
+              }
+            ],
+            "shuffle": true
+          }
+        ]
+      },
+      {
+        "blocks": [
+          {
+            "type": "text",
+            "text": "Câu 6: Tần số làm việc của mô-đun ESP8266 là:",
+            "align": "left"
+          },
+          {
+            "type": "choice",
+            "options": [
+              {
+                "text": "2,4 GHz",
+                "correct": true
+              },
+              {
+                "text": "5 GHz",
+                "correct": false
+              },
+              {
+                "text": "Cả 2,4 GHz và 5 GHz",
+                "correct": false
+              },
+              {
+                "text": "900 MHz",
+                "correct": false
+              }
+            ],
+            "shuffle": true
+          }
+        ]
+      },
+      {
+        "blocks": [
+          {
+            "type": "text",
+            "text": "Câu 7: Chế độ làm việc nào không phải của mô-đun ESP8266:",
+            "align": "left"
+          },
+          {
+            "type": "choice",
+            "options": [
+              {
+                "text": "Server",
+                "correct": true
+              },
+              {
+                "text": "Client",
+                "correct": false
+              },
+              {
+                "text": "Access Point",
+                "correct": false
+              },
+              {
+                "text": "Không có chế độ nào",
+                "correct": false
+              }
+            ],
+            "shuffle": true
+          }
+        ]
+      },
+      {
+        "blocks": [
+          {
+            "type": "text",
+            "text": "Câu 8: Tần số làm việc của LORA SX-1278 cố định ở 433 MHz đúng hay sai:",
+            "align": "left"
+          },
+          {
+            "type": "choice",
+            "options": [
+              {
+                "text": "Sai",
+                "correct": true
+              },
+              {
+                "text": "Đúng",
+                "correct": false
+              }
+            ],
+            "shuffle": true
+          }
+        ]
+      },
+      {
+        "blocks": [
+          {
+            "type": "text",
+            "text": "Câu 9: Khoảng cách truyền của LORA tỷ lệ như thế nào với tốc độ truyền:",
+            "align": "left"
+          },
+          {
+            "type": "choice",
+            "options": [
+              {
+                "text": "Nghịch",
+                "correct": true
+              },
+              {
+                "text": "Thuận",
+                "correct": false
+              }
+            ],
+            "shuffle": true
+          }
+        ]
+      },
+      {
+        "blocks": [
+          {
+            "type": "text",
+            "text": "Câu 10: Chân M0, M1 của LORA SX-1278 phải được nối GND:",
+            "align": "left"
+          },
+          {
+            "type": "choice",
+            "options": [
+              {
+                "text": "Sai",
+                "correct": true
+              },
+              {
+                "text": "Đúng",
+                "correct": false
+              }
+            ],
+            "shuffle": true
+          }
+        ]
+      },
+      {
+        "blocks": [
+          {
+            "type": "text",
+            "text": "Câu 11: Giao thức truyền nhận của LORA SX-1278 là:",
+            "align": "left"
+          },
+          {
+            "type": "choice",
+            "options": [
+              {
+                "text": "UART",
+                "correct": true
+              },
+              {
+                "text": "SPI",
+                "correct": false
+              },
+              {
+                "text": "I2C",
+                "correct": false
+              },
+              {
+                "text": "Không đáp án nào đúng",
+                "correct": false
+              }
+            ],
+            "shuffle": true
+          }
+        ]
+      },
+      {
+        "blocks": [
+          {
+            "type": "text",
+            "text": "Câu 12: Giao thức truyền nhận của LORA RA-01 là:",
+            "align": "left"
+          },
+          {
+            "type": "choice",
+            "options": [
+              {
+                "text": "SPI",
+                "correct": true
+              },
+              {
+                "text": "I2C",
+                "correct": false
+              },
+              {
+                "text": "UART",
+                "correct": false
+              },
+              {
+                "text": "Không đáp án nào đúng",
+                "correct": false
+              }
+            ],
+            "shuffle": true
+          }
+        ]
+      }
+    ]
+  }
+}

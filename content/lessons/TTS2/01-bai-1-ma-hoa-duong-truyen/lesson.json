@@ -1,0 +1,2734 @@
+{
+  "format": "bmtt-lesson",
+  "version": 2,
+  "title": "Bài 1. Mã hóa đường truyền",
+  "pages": [
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "<b>I. MỤC ĐÍCH, YÊU CẦU</b>",
+          "align": "center"
+        },
+        {
+          "type": "text",
+          "text": "<b>1. Mục đích</b>\nSau khi hoàn thành bài thí nghiệm này, học viên sẽ có thể:\n- Mô tả ba ba kỹ thuật mã hoá chung, được dùng trong việc truyền thông tin số, và giải thích lợi ích của mỗi kỹ thuật đó. Học viên sẽ kiểm tra các kết quả bằng cách sử dụng các biểu đồ thời gian và một máy đo hiện sóng (oscilloscope).\n- Mô tả ba phương pháp chung để giải mã RZ và Manchester sang mã NRZ. Học viên sẽ kiểm tra các kết quả bằng cách dùng các biểu đồ thời gian và máy đo hiện sóng.\n<b>2. Yêu cầu</b>\n- Học viên đã được trang bị các kiến thức về mạch điện tử.\n- Học viên đã được trang bị các kiến thức về mã hóa đường truyền.\n- Học<sub>viên</sub> đã được trang bị các kiến thức an toàn khi làm việc với các thiết bị điện tử",
+          "align": "left"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "<b>II. TÓM TẮT LÝ THUYẾT</b>",
+          "align": "center"
+        },
+        {
+          "type": "text",
+          "text": "<b>1. Lý thuyết chung</b>\n<b>1.1. Lý thuyết chung về mã hóa</b>\nTrong kỹ thuật truyền băng cơ sở, tín hiệu thông tin được phát trực tiếp thông qua kênh truyền mà không dùng tín hiệu sóng mang.",
+          "align": "left"
+        },
+        {
+          "type": "image",
+          "src": "media/p003.png",
+          "width": 0.0,
+          "align": "center"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Khi truyền dữ liệu băng cơ sở, các đặc tính của tín hiệu thông tin cần phải phù hợp với kênh truyền.\nCác đặc tính  của tín hiệu bao gồm:\n- Thông tin về thời gian\n- Thành phần gây ra bởi chuỗi dài các bit 1 hoặc 0\n- Phổ tần số của tín hiệu\nViệc mã hoá làm thay đổi cách thức biểu diễn dữ liệu trên kênh truyền.\nCác kỹ thuật mã hoá mang lại sự cân bằng giữa đáp ứng tần số, độ rộng băng thông, lượng thông tin đồng hồ và thành phần một chiều (DC).",
+          "align": "left"
+        },
+        {
+          "type": "image",
+          "src": "media/p004.png",
+          "width": 0.0,
+          "align": "center"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Kỹ thuật mã hoá dữ liệu  không cung cấp việc truyền xung cho chuỗi dữ liệu dài gồm trạng thái 0 hay 1 có chứa tín hiệu clock?",
+          "align": "left"
+        },
+        {
+          "type": "image",
+          "src": "media/p005.png",
+          "width": 0.0,
+          "align": "center"
+        },
+        {
+          "type": "choice",
+          "options": [
+            {
+              "text": "Không",
+              "correct": true,
+              "feedback": "Dữ liệu chứa 1 khoảng tín hiệu thời gian ngắn, thậm chí những chuỗi dài 0 hoặc 1"
+            },
+            {
+              "text": "Có",
+              "correct": false,
+              "feedback": "Trong suốt chuỗi 0 hoặc 1 không có thông tin clock hiện hữu"
+            }
+          ],
+          "shuffle": true
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Ba dạng mã sẽ được kiểm tra là:\n- Non-Return-Zero (NRZ)\n- Return-to-Zero (RZ)\n- Manchester (MAN)",
+          "align": "left"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Mỗi loại mã được phân biệt bằng cách thức trình bày một bit 1 hoặc bit 0 trong khoảng thời gian của bit. Các mức nhị phân của dữ liệu NRZ vẫn cố định trong suốt khoảng thời gian của một bit. Trong mã RZ, mức nhị phân được thể hiện trong nửa đầu thời gian của bit, còn nửa sau luôn trở về 0.",
+          "align": "left"
+        },
+        {
+          "type": "image",
+          "src": "media/p007.png",
+          "width": 0.0,
+          "align": "center"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Bit 1 và 0 trong mã Manchester được thể hiện trong nửa đầu thời gian của bit. nửa sau của bit luôn luôn ở mức ngược lại.",
+          "align": "left"
+        },
+        {
+          "type": "image",
+          "src": "media/p008.png",
+          "width": 0.0,
+          "align": "center"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Loại mã nào mà vẫn cố định trong suốt thời gian của bit?",
+          "align": "left"
+        },
+        {
+          "type": "image",
+          "src": "media/p009.png",
+          "width": 0.0,
+          "align": "center"
+        },
+        {
+          "type": "choice",
+          "options": [
+            {
+              "text": "NRZ",
+              "correct": true,
+              "feedback": "Dữ liệu NRZ được cố định toàn bộ thời gian bit"
+            },
+            {
+              "text": "Manchester",
+              "correct": false,
+              "feedback": "Dữ liệu Manchester luôn thay đổi ở giữa mỗi thời gian bit"
+            },
+            {
+              "text": "RZ",
+              "correct": false,
+              "feedback": "Dữ liệu RZ không cố định toàn bộ thời gian bit nếu dữ liệu ở mức logic 1"
+            },
+            {
+              "text": "Tín hiệu clock",
+              "correct": false,
+              "feedback": "Tín hiệu clock ko chứa thông tin dữ liệu"
+            }
+          ],
+          "shuffle": true
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Ba đặc điểm quan trọng cần phải quan tâm  khi lựa chọn một kỹ thuật mã hoá đó là:\n- Thời gian mang nội dung thông tin\n- Phổ tần số\n- Khả năng cho qua chuỗi các bit 1 và các bit 0.\nNhững đặc điểm này được chọn để đảm bảo rằng tín hiệu mã hoá đáp ứng tương xứng với kênh truyền có sự đồng bộ chính xác giữa đầu phát và đầu thu.\nCác mã được thiết kế để mang thông tin clock cùng với dữ liệu, trong khi đối với những loại mã khác, tín hiệu clock phải truyền tách biệt với dữ liệu. Khi có một sự chuyển đổi trạng thái sau mỗi khoảng thời gian của bit thì đầu thu có thể dựa vào những chuyển đổi đó mà tái tạo lại tín hiệu clock. Nếu tín hiệu mà không có sự chuyển đỏi trạng thái trong thời gian các bit truyền thì không mang thông tin clock tương ứng và cần phải có một tín hiệu clock tách biệt",
+          "align": "left"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Loại mã đường truyền nào mang thông tin clock bằng cách cung cấp ít nhất một chuyển đổi trạng thái cho mỗi khoảng thời gian bit?",
+          "align": "left"
+        },
+        {
+          "type": "image",
+          "src": "media/p011.png",
+          "width": 0.0,
+          "align": "center"
+        },
+        {
+          "type": "choice",
+          "options": [
+            {
+              "text": "Manchester",
+              "correct": true,
+              "feedback": "Sự truyền xảy ra tại giữa mỗi bit thời gian"
+            },
+            {
+              "text": "NRZ",
+              "correct": false,
+              "feedback": "Một chuỗi 1 hoặc 0 không truyền"
+            },
+            {
+              "text": "RZ",
+              "correct": false,
+              "feedback": "Một chuỗi 0 không truyền"
+            },
+            {
+              "text": "Tất cả các đáp án",
+              "correct": false,
+              "feedback": "Chỉ có 1 lựa chọn đúng"
+            }
+          ],
+          "shuffle": true
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Hai dạng sóng nhị phân sẽ được khảo sát, đó là tín hiệu đơn cực và tín hiệu  lưỡng cực.",
+          "align": "left"
+        },
+        {
+          "type": "image",
+          "src": "media/p012.png",
+          "width": 0.0,
+          "align": "center"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Tín hiệu đơn cực thay đổi giữ hai trạng thái 0V (điện áp tham chiếu) và một giá trị điện áp dương thường là +5 V. Sở dĩ gọi là đơn cực bởi vì nó không đối xứng qua đường tham chiếu (0 V).",
+          "align": "left"
+        },
+        {
+          "type": "image",
+          "src": "media/p013.png",
+          "width": 0.0,
+          "align": "center"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Đối với tín hiệu lưỡng cực, mức tham chiếu (0V) nằm ở mức giữa của tín hiệu.",
+          "align": "left"
+        },
+        {
+          "type": "image",
+          "src": "media/p014.png",
+          "width": 0.0,
+          "align": "center"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Như ta thấy, tín hiệu lưỡng cực thay đổi giữa hai trạng thái tương ứng với mức dương là +5V và mức âm là -5V.\nGiao tiếp đường truyền có thể sử dụng kiểu mắc AC hay mắc trực tiếp.",
+          "align": "left"
+        },
+        {
+          "type": "image",
+          "src": "media/p015.png",
+          "width": 0.0,
+          "align": "center"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Trong giao tiếp AC, thành phần điện áp DC được ngăn cách, còn thành phần tần số thấp thì được lọc bỏ. Việc giới hạn độ rộng băng tần cao luôn được thực hiện trong tất cả các loại kênh truyền. Các kênh truyền giao tiếp AC có những đặc tính tần số của bộ lọc thông băng.\nLoại kênh này chỉ truyền hay cho qua một dải băng tần số, bởi vì một bộ lọc thông dải chỉ cho qua các tần số giữa hai điểm cắt, những tần số thấp hơn f<sub>c1</sub> và cao hơn f<sub>c2</sub> sẽ bị lọc bỏ.",
+          "align": "left"
+        },
+        {
+          "type": "image",
+          "src": "media/p016.png",
+          "width": 0.0,
+          "align": "center"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Có thể thấy phổ năng lượng của tín hiệu với hai kỹ thuật mã hóa NRZ và Manchester.\nVới NRZ, điều bất lợi đó là năng lượng tín hiệu tập trung phần lớn xung quanh tần số 0 (tức là có chứa thành phần DC) .",
+          "align": "left"
+        },
+        {
+          "type": "image",
+          "src": "media/p017.png",
+          "width": 0.0,
+          "align": "center"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Việc có chứa nhiều thành phần năng lượng gần DC có nghĩa là tín hiệu NRZ không thoả mãn để truyền qua giao tiếp AC?",
+          "align": "left"
+        },
+        {
+          "type": "choice",
+          "options": [
+            {
+              "text": "Đúng",
+              "correct": true,
+              "feedback": "Những tín hiệu mà có thành phần năng lượng mạnh gần hoặc ngay tại DC là không thỏa mãn việc truyền trên kênh mắc AC"
+            },
+            {
+              "text": "Sai",
+              "correct": false,
+              "feedback": "Kênh truyền mắc ac không truyền tốt những tần số thấp"
+            }
+          ],
+          "shuffle": true
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Mã Manchester dịch năng lượng tín hiệu lên tần số cao hơn một chút. Kết quả là mã Manchester thoả mãn cho việc truyền qua kênh AC với đáp ứng giới hạn DC. Lợi điểm đó của mã Manchester đi kèm với một vấn đề là độ rộng băng tần tín hiệu tăng gấp đôi so với tín hiệu NRZ. Việc tăng độ rộng băng tần có thể gây lỗi khi độ rộng băng thông kênh truyền có giới hạn. Một chuỗi dài các bít 1 làm tăng thành phần một chiều dương của tín hiệu. Một chuỗi dài các bit 0 làm tăng thành phần một chiều âm của tín hiệu.",
+          "align": "left"
+        },
+        {
+          "type": "image",
+          "src": "media/p019.png",
+          "width": 0.0,
+          "align": "center"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Trong giao tiếp kênh AC, việc hạn chế băng tần cao làm thay đổi hình dạng của tín hiệu. Thêm vào đó, chuỗi dài các bit 1 hoặc 0 có thể làm trôi tín hiệu. Hậu quả là có thể tăng lỗi trong mạch tái tạo tín hiệu.",
+          "align": "left"
+        },
+        {
+          "type": "image",
+          "src": "media/p020.png",
+          "width": 0.0,
+          "align": "center"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Mã Manchester làm thay đổi chuỗi 1 hoặc chuỗi 0 cố định bằng một loạt các thay đổi. Những thay đổi này ngăn cản sự thay đổi hoặc hình thành của  thành phần một chiều.",
+          "align": "left"
+        },
+        {
+          "type": "image",
+          "src": "media/p021.png",
+          "width": 0.0,
+          "align": "center"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "<b>1.2. Lý thuyết chung về giải mã</b>\nDữ liệu mã hoá không  thể truyền từ đầu phát tới đầu thu khi mà không có sự đồng bộ giữa hai đầu phát và thu. Khi thực hành, các tín hiệu dữ liệu và clock của đầu phát và đầu thu đôi khi được truyền trên những đường tách biệt.",
+          "align": "left"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Kiểu mã hoá dữ liệu nào có thể sử dụng  khi dữ liệu và xung clock truyền qua những đường truyền tách biệt?",
+          "align": "left"
+        },
+        {
+          "type": "choice",
+          "options": [
+            {
+              "text": "Tất cả các loại",
+              "correct": true,
+              "feedback": "Khi một tín hiệu clock tách biệt được gửi, nhiều loại dữ liệu mã hóa được dùng"
+            },
+            {
+              "text": "NRZ",
+              "correct": false
+            },
+            {
+              "text": "Manchester",
+              "correct": false
+            },
+            {
+              "text": "RZ",
+              "correct": false,
+              "feedback": "Những loại mã hóa dữ liệu khác cũng có thể được dùng"
+            }
+          ],
+          "shuffle": true
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Nhớ lại rằng tín hiệu RZ có thể được tạo thành tại đầu phát bằng cách dùng một cổng AND với một đầu vào là tín hiệu NRZ và đầu vào kia là tín hiệu clock.",
+          "align": "left"
+        },
+        {
+          "type": "image",
+          "src": "media/p024.png",
+          "width": 0.0,
+          "align": "center"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Một flip-flop loại D sẽ được sử dụng tại đầu thu để giải mã tín hiệu RZ về tín hiệu NRZ.",
+          "align": "left"
+        },
+        {
+          "type": "image",
+          "src": "media/p025.png",
+          "width": 0.0,
+          "align": "center"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Tín hiệu RZ được nối vào điểm D trong khi đó tín hiệu clock của đầu phát được nối trực tiếp vào điểm CLK.",
+          "align": "left"
+        },
+        {
+          "type": "image",
+          "src": "media/p026.png",
+          "width": 0.0,
+          "align": "center"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Một tín hiệu mã hoá Manchester có thể được tạo ra bằng cách dùng cổng nào sau đây?",
+          "align": "left"
+        },
+        {
+          "type": "choice",
+          "options": [
+            {
+              "text": "Cổng XOR",
+              "correct": true,
+              "feedback": "Một cổng loại trừ OR được dùng để phát ra tín hiệu MAN đã được mã hóa từ một tín hiệu NRZ"
+            },
+            {
+              "text": "Cổng OR",
+              "correct": false,
+              "feedback": "Không được dùng"
+            },
+            {
+              "text": "Cổng AND",
+              "correct": false,
+              "feedback": "Dùng để phát hiện một tín hiệu RZ đã đc mã hóa"
+            }
+          ],
+          "shuffle": true
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Một cổng XOR được sử dụng với một đầu vào là tín hiệu NRZ, còn đầu vào kia là tín hiệu clock. Đầu ra sẽ là tín hiệu  Manchester.",
+          "align": "left"
+        },
+        {
+          "type": "image",
+          "src": "media/p028.png",
+          "width": 0.0,
+          "align": "center"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Một cổng XOR cũng được dùng tại đầu thu để giải mã tín hiệu Manchester trở lại tín hiệu NRZ.",
+          "align": "left"
+        },
+        {
+          "type": "image",
+          "src": "media/p029.png",
+          "width": 0.0,
+          "align": "center"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Tín hiệu Manchester từ đầu phát được nối vào một đầu vào, trong khi tín hiệu clock của đầu phát được nối trực tiếp vào đầu vào kia.\nVới khoảng cách liên lạc lớn, việc kết nối trực tiếp giữa bộ mã hoá của đầu phát và bộ giải mã của đầu thu là không thể thực hiện được. Không có đường clock chung. Thêm nữa, dữ liệu cũng thường được điều chế ví dụ dùng kỹ thuật AM hay FM.\nMột bộ đồng bộ clock tại đầu thu cần phải có dùng để tái tạo tín hiệu clock từ dữ liệu truyền.",
+          "align": "left"
+        },
+        {
+          "type": "image",
+          "src": "media/p030.png",
+          "width": 0.0,
+          "align": "center"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Dữ liệu truyền cần phải chứa đựng thông tin clock để cho bộ đồng bộ clock hoạt động tốt. Kiểu mã hoá dữ liệu nào sau đây chứa đựng đầy đủ thông tin clock?",
+          "align": "left"
+        },
+        {
+          "type": "choice",
+          "options": [
+            {
+              "text": "Manchester",
+              "correct": true,
+              "feedback": "Dữ liệu Man chứa thông tin clock toàn phần"
+            },
+            {
+              "text": "RZ",
+              "correct": false,
+              "feedback": "Loại dữ liệu này chỉ chứa thông tin clock một phần"
+            },
+            {
+              "text": "NRZ",
+              "correct": false,
+              "feedback": "Loại dữ liệu này ko chứa thông tin clock"
+            }
+          ],
+          "shuffle": true
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "<b>2. Quy trình, phương pháp thực hành</b>\n- Giáo viên giới thiệu về Panel thí nghiệm Thông tin số 2: thành phần đồng bộ, chức năng của Panel.\n-  Giáo viên giới thiệu vị trí và cấu tạo của mạch mã hóa, giải mã đường truyền trên panel thí nghiệm.\n- Học viên tiến hành khảo sát chức năng mã hóa đường truyền trên panel thí nghiệm.\n- Học viên tiến hành khảo sát chức năng giải mã đường truyền trên panel thí nghiệm.\n- Giáo viên nhận xét về buổi thực hành và hướng dẫn viết báo cáo thực hành cho các học viên.",
+          "align": "left"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "<b>III. NỘI DUNG THỰC HÀNH</b>",
+          "align": "center"
+        },
+        {
+          "type": "text",
+          "text": "- Kết nối panel thí nghiệm.\n- Thực hành đo kiểm tra các tín hiệu mã hóa đường truyền NRZ, RZ và Manchester.\n- Thực hành đo kiểm tra quá trình thực hiện giải mã đường truyền theo hai cách là không đồng bộ và đồng bộ.",
+          "align": "left"
+        },
+        {
+          "type": "text",
+          "text": "<b>IV. TRÌNH TỰ THỰC HÀNH</b>",
+          "align": "center"
+        },
+        {
+          "type": "text",
+          "text": "<b>1. Chuẩn bị thực hành</b>\n- Phòng thí nghiệm (PTN) đảm bảo về nguồn điện, ánh sáng.\n- Đảm bảo panel Thông tin số 2 hoạt động tốt.\n- Đảm bảo đầy đủ đồng bộ phụ kiện đi kèm với panel thí nghiệm.\n- Đảm bảo đồng hồ vạn năng và máy hiện sóng ô-xi-lô hoạt động tốt.",
+          "align": "left"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "<b>2. Tiến hành thực hành</b>\n<b>2.1. Mã hóa</b>\n<b>2.1.1. Mã hóa NRZ</b>\nTrong phần này, học viên sẽ dùng một máy hiện sóng để quan sát các đặc điểm của mã NRZ.",
+          "align": "left"
+        },
+        {
+          "type": "image",
+          "src": "media/p034.png",
+          "width": 0.0,
+          "align": "center"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Việc phân biệt đặc điểm của mã NRZ là tín hiệu giữ nguyên mức cao hoặc thấp trong toàn bộ thời gian của bit.",
+          "align": "left"
+        },
+        {
+          "type": "image",
+          "src": "media/p035.png",
+          "width": 0.0,
+          "align": "center"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "1. Xác định vị trí khối mạch mã hoá ENCODING và nối dây đo CH1 của máy đo vào điểm CLK.\n2. Nối thanh đất của máy hiện sóng với điểm GND.\n3. Đặt kênh 1 và kênh 2 của máy đo về 5 V/DIV, và chỉnh về 0,5 ms/DIV. Điều chỉnh máy đo để có thể quan sát dạng sóng tín hiệu.",
+          "align": "left"
+        },
+        {
+          "type": "image",
+          "src": "media/p036.png",
+          "width": 0.0,
+          "align": "center"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "fill",
+          "text": "4. Đo chu kỳ của tín hiệu clock (CH1)\n         T = {{1}} ms",
+          "blanks": [
+            {
+              "answer": "0.8",
+              "kind": "number",
+              "tolerance": 0.1
+            }
+          ]
+        },
+        {
+          "type": "image",
+          "src": "media/p037.png",
+          "width": 0.0,
+          "align": "center"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "5. Điều chỉnh TIME/DIV để một chu kỳ đồng bộ bằng 8 chu kỳ clock.\nNhư vậy khoảng thời gian của mỗi bit sẽ bằng một DIV trên màn hiển thị của máy đo.",
+          "align": "left"
+        },
+        {
+          "type": "image",
+          "src": "media/p038.png",
+          "width": 0.0,
+          "align": "center"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "fill",
+          "text": "6. Bao nhiêu chu kỳ clock nhìn thấy trong một chu kỳ đồng bộ?\n                 Số chu kỳ = {{1}}",
+          "blanks": [
+            {
+              "answer": "8",
+              "kind": "number",
+              "tolerance": 0.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "7. Chuyển CH2 tới điểm NRZ. Không điều chỉnh gì trên máy hiện sóng.",
+          "align": "left"
+        },
+        {
+          "type": "image",
+          "src": "media/p040.png",
+          "width": 0.0,
+          "align": "center"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "8. Mỗi chu kỳ clock thể hiện một khoảng thời gian một bit. Số nhị phân (8 bit) nào thể hiện qua tín hiệu trên CH2?",
+          "align": "left"
+        },
+        {
+          "type": "choice",
+          "options": [
+            {
+              "text": "10110100",
+              "correct": true,
+              "feedback": "CH2 trình bày số nhị phân 10110100"
+            },
+            {
+              "text": "00110101",
+              "correct": false,
+              "feedback": "Bảo đảm mỗi đầu dò CH2 là trên cổng NRZ và tất cả những kết nối luôn đúng"
+            },
+            {
+              "text": "10001011",
+              "correct": false,
+              "feedback": "Mỗi thời gian bit chiếm một phần trên máy hiện sóng của bạn"
+            }
+          ],
+          "shuffle": true
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "9. Mỗi bit được thể hiện bằng mức cao hay thấp trong khoảng thời gian của bit.",
+          "align": "left"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "10. Quan sát dạng sóng này, ta thấy tín hiệu có mức cao hoặc thấp trong suốt khoảng thời gian bit đối với chu kỳ clock nào, điều đó dúng hay sai?",
+          "align": "left"
+        },
+        {
+          "type": "image",
+          "src": "media/p043.png",
+          "width": 0.0,
+          "align": "center"
+        },
+        {
+          "type": "choice",
+          "options": [
+            {
+              "text": "Đúng",
+              "correct": true,
+              "feedback": "Bit trong mã NRZ ở mức cao hay thấp cho toàn bộ thời gian bit"
+            },
+            {
+              "text": "Sai",
+              "correct": false,
+              "feedback": "Bit trong mã NRZ ở mức cao hay thấp cho toàn bộ thời gian bit"
+            }
+          ],
+          "shuffle": true
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Các bit 1 và 0 trong dữ liệu mã hoá dạng NRZ có mức cố định trong suốt khoảng thời gian của mỗi bit và không mang thông tin về clock. Điều đó có nghĩa là phải gửi tín hiệu clock tách biệt với tín hiệu dữ liệu NRZ.\nThông tin về thời gian là một nội dung rất quan trọng của tín hiệu mã hoá. Một đặc điểm quan trọng nữa là tốc độ truyền dữ liệu.",
+          "align": "left"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "11. Tốc độ Baud, hay tốc độ truyền, được định nghĩa là nghịch đảo độ rộng đơn vị tín hiệu.\n  Tốc độ Baud = 1/đơn vị tín hiệu.",
+          "align": "left"
+        },
+        {
+          "type": "image",
+          "src": "media/p045_1.png",
+          "width": 0.0,
+          "align": "center"
+        },
+        {
+          "type": "image",
+          "src": "media/p045_2.png",
+          "width": 0.0,
+          "align": "center"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "12. Bạn đã đo trước chu kỳ của đơn vị tín hiệu (CH1) là 0.8 ms.",
+          "align": "left"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "fill",
+          "text": "Tốc độ Baud của tín hiệu NRZ quan sát được trên CH2 là bao nhiêu?\nTốc độ Baud  = {{1}} Baud",
+          "blanks": [
+            {
+              "answer": "1250",
+              "kind": "number",
+              "tolerance": 0.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "13. Tốc độ truyền dữ liệu được xác định bằng số bit (0 hoặc 1) truyền  trong một giây, còn gọi là tốc độ bit.\nTốc độ Baud và tốc độ bit có thể bằng nhau hay khác nhau, tuỳ thuộc vào cách thức mã hoá và các đơn vị tín hiệu.\nQuan sát dạng sóng clock (CH1) và NRZ (CH2), lưu ý rằng mỗi bit đã chiếm cả từng chu lỳ clock (0,80 ms).",
+          "align": "left"
+        },
+        {
+          "type": "image",
+          "src": "media/p048.png",
+          "width": 0.0,
+          "align": "center"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "fill",
+          "text": "14. Tốc độ bit của tín hiệu NRZ này là bao nhiêu bps?\nTốc độ bit = {{1}} bps.",
+          "blanks": [
+            {
+              "answer": "1250",
+              "kind": "number",
+              "tolerance": 0.0
+            }
+          ]
+        },
+        {
+          "type": "image",
+          "src": "media/p049.png",
+          "width": 0.0,
+          "align": "center"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Tốc độ Baud và tốc độ bit của tín hiệu này là bằng nhau bởi vì?",
+          "align": "left"
+        },
+        {
+          "type": "choice",
+          "options": [
+            {
+              "text": "Thành phần tín hiệu ngắn nhất bằng độ rộng thời gian 1 bit.",
+              "correct": true
+            },
+            {
+              "text": "Thành phần tín hiệu dài nhất bằng độ rộng thời gian 1 bit",
+              "correct": false,
+              "feedback": "Thành phần tín hiệu ngắn nhất bằng một xung clock hoặc một thời gian bit"
+            }
+          ],
+          "shuffle": true
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "<b>2.1.2. Mã hóa RZ</b>\nTrong phần này, học viên sẽ dùng máy đo hiện sóng để quan sát các đặc điểm của tín hiệu mã đường truyền Return –to-Zero (RZ).",
+          "align": "left"
+        },
+        {
+          "type": "image",
+          "src": "media/p051.png",
+          "width": 0.0,
+          "align": "center"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Đặc điểm phân biệt của mã hoá đường truyền RZ là dữ liệu được trình bày trong nửa đầu của độ rộng thời gian bit. Nửa sau của bit luôn bằng 0.",
+          "align": "left"
+        },
+        {
+          "type": "image",
+          "src": "media/p052.png",
+          "width": 0.0,
+          "align": "center"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Dữ liệu RZ trong bài thực hành này được tạo ra từ tín hiệu NRZ đã dùng trong phần trên. Một cổng AND được sử dụng với một đầu vào là tín hiệu NRZ, đầu vào kia là tín hiệu clock. Đầu ra là tín hiệu RZ.",
+          "align": "left"
+        },
+        {
+          "type": "image",
+          "src": "media/p053.png",
+          "width": 0.0,
+          "align": "center"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "1. Kiểm tra khối ENCODER, và nối dây đo CH1 vào điểm CLK.\n2. Đặt kênh 1 và kênh 2 của máy đo về 5 V/DIV và 0,5 ms/DIV.\n3. Chuyển CH2 tới điểm RZ. Tín hiệu mã hoá RZ trình bày dữ liệu nhị phân trong nửa đầu  của bit time, trong khi nửa sau của bit time luôn bằng 0.",
+          "align": "left"
+        },
+        {
+          "type": "image",
+          "src": "media/p054.png",
+          "width": 0.0,
+          "align": "center"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "4. Byte dữ liệu (8 bit) nào được trình bày bởi tín hiệu trên CH2?",
+          "align": "left"
+        },
+        {
+          "type": "image",
+          "src": "media/p055.png",
+          "width": 0.0,
+          "align": "center"
+        },
+        {
+          "type": "choice",
+          "options": [
+            {
+              "text": "11110000",
+              "correct": true
+            },
+            {
+              "text": "10001010",
+              "correct": false,
+              "feedback": "Kiểm tra đầu dò CH2 được kết nối đến cổng RZ và tất cả các kết nối đều đúng"
+            },
+            {
+              "text": "10110100",
+              "correct": false,
+              "feedback": "Mã RZ dùng nửa độ rộng của xung dương cho số nhị phân 1 và xung 0 cho số nhị phân 0"
+            }
+          ],
+          "shuffle": true
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "5. Quan sát dạng sóng RZ (CH2). Tín hiệu RZ có chứa:",
+          "align": "left"
+        },
+        {
+          "type": "image",
+          "src": "media/p056.png",
+          "width": 0.0,
+          "align": "center"
+        },
+        {
+          "type": "choice",
+          "options": [
+            {
+              "text": "Chứa một phần thông tin đồng hồ.",
+              "correct": true
+            },
+            {
+              "text": "Không chứa thông tin đồng hồ",
+              "correct": false,
+              "feedback": "Mã đường truyền RZ trải qua một sự biến đổi chỉ khi dữ liệu ở mức 1"
+            },
+            {
+              "text": "Đầy đủ thông tin đồng hồ",
+              "correct": false,
+              "feedback": "Mã đường truyền RZ trải qua một sự biến đổi chỉ khi dữ liệu ở mức 1"
+            }
+          ],
+          "shuffle": true
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "fill",
+          "text": "Chu kỳ của tín hiệu clock là : {{1}} ms.",
+          "blanks": [
+            {
+              "answer": "0.8",
+              "kind": "number",
+              "tolerance": 0.1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "fill",
+          "text": "6. Quan sát dạng sóng clock (CH1) và RZ (CH2). Tốc độ Baud của tín hiệu RZ là bao nhiêu?\nTốc độ Baud = {{1}} Baud.",
+          "blanks": [
+            {
+              "answer": "2500",
+              "kind": "number",
+              "tolerance": 0.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "fill",
+          "text": "7. Tốc độ bit của tín hiệu RZ là bao nhiêu?\nR = {{1}} bps",
+          "blanks": [
+            {
+              "answer": "1250",
+              "kind": "number",
+              "tolerance": 0.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "<b>2.1.3. Mã hóa MAN</b>\nTrong phần này, học viên sẽ dùng máy đo hiện sóng để quan sát các đặc điểm của tín hiệu mã đường truyền Manchester (MAN).",
+          "align": "left"
+        },
+        {
+          "type": "image",
+          "src": "media/p060.png",
+          "width": 0.0,
+          "align": "center"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Đặc điểm phân biệt của mã MAN là dữ liệu được thể hiện ở nửa đầu của bit time. Nửa sau của bit time luôn có mức nghịch đảo với nửa đầu. Như hình vẽ ta thấy mức tín hiệu thứ hai thể hiện bit 1.",
+          "align": "left"
+        },
+        {
+          "type": "image",
+          "src": "media/p061.png",
+          "width": 0.0,
+          "align": "center"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Dữ liệu Manchester sử dụng ở phần này được tạo ra từ tín hiệu NRZ trong phần đầu. Một mạch XOR dùng đầu vào thứ nhất với tín hiệu NRZ, và đầu vào thứ hai với  tín hiệu clock. Đầu ra sẽ là tín hiệu Manchester.",
+          "align": "left"
+        },
+        {
+          "type": "image",
+          "src": "media/p062.png",
+          "width": 0.0,
+          "align": "center"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "1. Kiểm tra khối ENCODER, và nối dây đo CH1 vào điểm CLK.\n2. Đặt kênh 1 và kênh 2 của máy đo về 5 V/DIV và 0,5 ms/DIV.\n3. Chuyển CH2 tới điểm MAN. Tín hiệu mã hoá Manchester trình bày dữ liệu nhị phân trong nửa đầu của bit time, trong khi nửa sau của bit time luôn nghịch đảo với nửa đầu.",
+          "align": "left"
+        },
+        {
+          "type": "image",
+          "src": "media/p063.png",
+          "width": 0.0,
+          "align": "center"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Điểm giữa của bít nếu tín hiệu có sườn xuống thì là bit 1, nếu sườn lên thì là bit 0.",
+          "align": "left"
+        },
+        {
+          "type": "image",
+          "src": "media/p064.png",
+          "width": 0.0,
+          "align": "center"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "4. Byte dữ liệu (8 bit) nào được trình bày bởi tín hiệu trên CH2?",
+          "align": "left"
+        },
+        {
+          "type": "choice",
+          "options": [
+            {
+              "text": "11110000",
+              "correct": true
+            },
+            {
+              "text": "10001010",
+              "correct": false,
+              "feedback": "Mã đường truyền MAN trình bày dữ liệu nhị phân ở nửa đầu của bit thời gian"
+            },
+            {
+              "text": "10110100",
+              "correct": false,
+              "feedback": "Mã đường truyền MAN trình bày dữ liệu nhị phân ở nửa đầu của bit thời gian"
+            }
+          ],
+          "shuffle": true
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Với mã hoá Manchester, luôn đảm bảo có một chuyển đổi trạng thái ở giữa bit, như vậy nó chứa đựng cả thông tin dữ liệu và thông tin đồng hồ.",
+          "align": "left"
+        },
+        {
+          "type": "image",
+          "src": "media/p066.png",
+          "width": 0.0,
+          "align": "center"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "fill",
+          "text": "Chu kỳ của tín hiệu clock là : {{1}} ms.",
+          "blanks": [
+            {
+              "answer": "0.8",
+              "kind": "number",
+              "tolerance": 0.1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "fill",
+          "text": "5. Quan sát dạng sóng clock (CH1) và MAN (CH2). Tốc độ Baud của tín hiệu MAN là bao nhiêu?\n Tốc độ Baud = {{1}} Baud.",
+          "blanks": [
+            {
+              "answer": "2500",
+              "kind": "number",
+              "tolerance": 0.0
+            }
+          ]
+        },
+        {
+          "type": "image",
+          "src": "media/p068.png",
+          "width": 0.0,
+          "align": "center"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Một giá trị liên quan chặt chẽ với tốc độ Baud, đó là băng thông. Băng thông tín hiệu được xác định bởi độ rộng của xung tín hiệu.\nMột tín hiệu với độ rộng xung tương đối rộng (tần số thấp) sẽ có băng thông hẹp. Tín hiệu với độ rộng xung hẹp (tần số cao) sẽ có băng thông rộng hơn.",
+          "align": "left"
+        },
+        {
+          "type": "image",
+          "src": "media/p069.png",
+          "width": 0.0,
+          "align": "center"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Tín hiệu có tốc độ Baud như thế nào sẽ yêu cầu băng thông rộng hơn?",
+          "align": "left"
+        },
+        {
+          "type": "choice",
+          "options": [
+            {
+              "text": "Tốc độ Baud lớn",
+              "correct": true,
+              "feedback": "Tỷ lệ baud lớn có xugn ngắn và đòi hỏi một băng thông rộng"
+            },
+            {
+              "text": "Tốc dộ Baud nhỏ",
+              "correct": false
+            }
+          ],
+          "shuffle": true
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "6. Chuyển dây đo CH1 tới diểm NRZ. Quan sát sự sai khác trong tín các phần tử hiệu NRZ (CH1) và MAN (CH2) với dãy bit 10110100.",
+          "align": "left"
+        },
+        {
+          "type": "image",
+          "src": "media/p071.png",
+          "width": 0.0,
+          "align": "center"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "fill",
+          "text": "7.  Đo được một chu kỳ clock là:  {{1}} ms.",
+          "blanks": [
+            {
+              "answer": "0.8",
+              "kind": "number",
+              "tolerance": 0.1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "fill",
+          "text": "Tốc độ Baud  của tín hiệu NRZ quan sát được là bao nhiêu?\nTốc độ Baud = {{1}}  Baud",
+          "blanks": [
+            {
+              "answer": "1250",
+              "kind": "number",
+              "tolerance": 0.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "fill",
+          "text": "8. Tốc độ Baud của tín hiệu NRZ là: {{1}} Baud.",
+          "blanks": [
+            {
+              "answer": "1250",
+              "kind": "number",
+              "tolerance": 0.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "fill",
+          "text": "Tốc độ Baud của tín hiệu Manchester là: {{1}} Baud",
+          "blanks": [
+            {
+              "answer": "1250",
+              "kind": "number",
+              "tolerance": 0.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Mã nào yêu cầu độ rộng băng thông lớn hơn?",
+          "align": "left"
+        },
+        {
+          "type": "choice",
+          "options": [
+            {
+              "text": "Manchester",
+              "correct": true,
+              "feedback": "Mã MAN trích ra xung clock đơn giản nhưng đòi hỏi băng thông rộng hơn NRZ"
+            },
+            {
+              "text": "NRZ",
+              "correct": false,
+              "feedback": "Một tín hiệu với độ rộng xung lớn (tần số thấp) đòi hỏi băng thông thấp"
+            }
+          ],
+          "shuffle": true
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Như vậy:\n- Mã NRZ vẫn ở mức 1 hoặc 0 trong suốt độ rộng thời gian của bit.\n- Mã RZ  có mức 1 hoặc 0 trong nửa đầu của bit time và mức 0 trong nửa sau của bit time.\n- Mã Manchester có mức 1 hoặc 0 trong nửa đầu của bit time và có mức nghịch đảo trong nửa sau của bit time.\n- Mã Manchester cung cấp thông tin đồng hồ bằng việc có sự chuyển đổi trạng thái ở điểm giữa ở các bit.\n- Các tín hiệu đơn cực thay đổi giữa hai trạng thái và không đối xứng qua điểm 0.\n- Các tín hiệu lưỡng cực thay đổi giữa hai trạng thái với mức tham chiếu (0 V) tại điểm giữa của tín hiệu.\n- Mã Manchester yêu cầu một băng thông lớn hơn so với mã NRZ\n- Mã Manchester có xu hướng tối thiểu hoá thành phần DC bất chấp mẫu dữ liệu nhị phân như thế nào.\n- Tốc độ BAUD chính bằng nghịch đảo của đơn vị tín hiệu\n- Mã NRZ không mang thông tin đồng hồ và có chứa thành phần DC lớn\n- Mã RZ mang một phần thông tin đồng hồ.",
+          "align": "left"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "<b>2.2. Giải mã</b>\n<b>2.2.1. Giải mã tín hiệu RZ</b>\n Trong phần này, học viên sẽ dùng một D flip-flop để giải mã một tín hiệu RZ về tín hiệu NRZ.",
+          "align": "left"
+        },
+        {
+          "type": "image",
+          "src": "media/p078.png",
+          "width": 0.0,
+          "align": "center"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "1. Xác định khối mạch ENCODING, và nối CH1 của máy đo vào điểm CLK.\n2. Đặt máy đo ở chế độ 5 V/DIV và 0.5 ms/DIV.",
+          "align": "left"
+        },
+        {
+          "type": "image",
+          "src": "media/p079.png",
+          "width": 0.0,
+          "align": "center"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "3. Trên khối mạch ENCODING hãy đặt một cầu nối giữa RZ với đầu vào của khối D-FF.",
+          "align": "left"
+        },
+        {
+          "type": "image",
+          "src": "media/p080.png",
+          "width": 0.0,
+          "align": "center"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "4. Chuyển CH 2 về điểm RZ.\nMột D flip-flop có thể dùng để giải mã tín hiệu RZ về tín hiệu NRZ. Tín hiệu RZ đưa và điểm D, tín hiệu clock đưa vào điểm CLK. Đầu ra Q sẽ là dữ liệu giải mã NRZ.",
+          "align": "left"
+        },
+        {
+          "type": "image",
+          "src": "media/p081.png",
+          "width": 0.0,
+          "align": "center"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "5. Quan sát tín hiệu RZ (CH2) tại đầu vào D của flip-flop. Khi giải mã tín hiệu RZ về NRZ ta thấy tín hiệu clock:",
+          "align": "left"
+        },
+        {
+          "type": "image",
+          "src": "media/p082.png",
+          "width": 0.0,
+          "align": "center"
+        },
+        {
+          "type": "choice",
+          "options": [
+            {
+              "text": "Cần phải truyền tách biệt với dữ liệu",
+              "correct": true,
+              "feedback": "Mã đường truyền RZ chứa chỉ một phần thông tin clock"
+            },
+            {
+              "text": "Được khôi phục từ tín hiệu RZ",
+              "correct": false
+            }
+          ],
+          "shuffle": true
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "6. Chuyển dây đo CH 2 đến đầu ra của Flip-flop (Q).\n7. Chuyển dây đo CH 1 đến điểm NRZ của khối ENCODER.",
+          "align": "left"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "8. So sánh hai tín hiệu: mã hoá NRZ (CH1) và giải mã NRZ (CH2). Tín hiệu giải mã trễ hơn tín hiệu mã hoá là:",
+          "align": "left"
+        },
+        {
+          "type": "image",
+          "src": "media/p084.png",
+          "width": 0.0,
+          "align": "center"
+        },
+        {
+          "type": "choice",
+          "options": [
+            {
+              "text": "Nửa xung clock",
+              "correct": true,
+              "feedback": "Khác nhau nửa chu kỳ là đúng cho việc truyền dữ liệu"
+            },
+            {
+              "text": "Một xung clock.",
+              "correct": false,
+              "feedback": "Tín hiệu CH2 đi lên chậm hơn một nửa cung clock với CH1"
+            }
+          ],
+          "shuffle": true
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "9. Chuyển dây đo CH1 đến điểm RZ (đầu vào D).",
+          "align": "left"
+        },
+        {
+          "type": "image",
+          "src": "media/p085.png",
+          "width": 0.0,
+          "align": "center"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "10. Như quan sát thấy, tại sườn lên đầu tiên của xung clock có sự thay đổi trạng thái đầu ra Q (CH2) về:",
+          "align": "left"
+        },
+        {
+          "type": "image",
+          "src": "media/p086.png",
+          "width": 0.0,
+          "align": "center"
+        },
+        {
+          "type": "choice",
+          "options": [
+            {
+              "text": "Trạng thái cao",
+              "correct": true,
+              "feedback": "Ngõ ra của D flip-flop ở mức cao"
+            },
+            {
+              "text": "Trạng thái thấp",
+              "correct": false,
+              "feedback": "Ngõ vào D là ưu tiên mức cao khi xung dương clock thay đổi"
+            }
+          ],
+          "shuffle": true
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "<b>2.2.2. Giải mã không đồng bộ tín hiệu MAN</b>\nTrong phần này, học viên sẽ sử dụng một cổng XOR để giải mã một tín hiệu Manchester về dữ liệu NRZ.",
+          "align": "left"
+        },
+        {
+          "type": "image",
+          "src": "media/p087.png",
+          "width": 0.0,
+          "align": "center"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "1. Xét khối mạch ENCODING, và nối dây đo CH1 vào điểm CLK.\n2. Đặt máy hiện sóng với thang đo 5 V/DIV và 0,5 ms/DIV cho kênh 1 và kênh 2.",
+          "align": "left"
+        },
+        {
+          "type": "image",
+          "src": "media/p088.png",
+          "width": 0.0,
+          "align": "center"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "3. Trên khối mạch ENCODING dùng một cầu nối giữa điểm MAN với đầu vào của khối XOR.",
+          "align": "left"
+        },
+        {
+          "type": "image",
+          "src": "media/p089.png",
+          "width": 0.0,
+          "align": "center"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "4. Chuyển dây đo CH2 tới điểm MAN.\n5. Một cổng XOR có thể sử dụng để giải mã tín hiệu Manchester về tín hiệu NRZ.\nTín hiệu Manchester thu được đưa tới một đầu vào và tín hiệu clock được nối tới đầu vào kia. Đầu ra của cổng XOR thể hiện tín hiệu giải mã NRZ.",
+          "align": "left"
+        },
+        {
+          "type": "image",
+          "src": "media/p090.png",
+          "width": 0.0,
+          "align": "center"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "6. Quan sát các tín hiệu tại các đầu vào của cổng XOR. Trong khi giải mã tín hiệu Manchester về tín hiệu NRZ, tín hiệu clock tại đầu vào của cổng XOR:",
+          "align": "left"
+        },
+        {
+          "type": "choice",
+          "options": [
+            {
+              "text": "Có thể được trích ra từ tín hiệu Manchester",
+              "correct": true,
+              "feedback": "Tín hiệu MAN chứa đầy đủ thông tin clock"
+            },
+            {
+              "text": "Cần phải có một đường tín hiệu clock tách biệt",
+              "correct": false
+            }
+          ],
+          "shuffle": true
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "7. Chuyển dây đo CH2 tới đầu ra của cổng XOR.\n8. Chuyển dây đo CH1 tới điểm ENCODER MAN.\n9. So sánh dạng sóng của clock với đầu vào MAN.\nDạng sóng đầu ra không đều hoặc có dạng thanh rào là kết quả của trễ tại các chuyển đổi của dạng sóng đầu vào. Những sóng không đều làm méo tín hiệu NRZ và có thể gây lỗi dữ liệu.",
+          "align": "left"
+        },
+        {
+          "type": "image",
+          "src": "media/p092.png",
+          "width": 0.0,
+          "align": "center"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "10. Chuyển dây đo CH1 tới tín hiệu mã hoá NRZ.",
+          "align": "left"
+        },
+        {
+          "type": "image",
+          "src": "media/p093.png",
+          "width": 0.0,
+          "align": "center"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "11. Quan sát các dạng sóng. Trong một bộ giải mã Manchester XOR, tín hiệu giải mã NRZ :",
+          "align": "left"
+        },
+        {
+          "type": "choice",
+          "options": [
+            {
+              "text": "Đồng pha với tín hiệu mã hoá NRZ",
+              "correct": true,
+              "feedback": "Hai dạng sóng là cùng pha"
+            },
+            {
+              "text": "Lệch pha so với tín hiệu mã hoá NRZ",
+              "correct": false
+            }
+          ],
+          "shuffle": true
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "<b>2.2.3. Giải mã đồng bộ tín hiệu MAN</b>\nTrong phần này, học viên sẽ dùng mạch đồng bộ với một vòng khoá pha (Phase locked loop: PLL) để tách tín hiệu clock từ tín hiệu dữ liệu Manchester. Học viên sẽ dùng một trigơ D để giải mã tín hiệu Manchester về tín hiệu NRZ.",
+          "align": "left"
+        },
+        {
+          "type": "image",
+          "src": "media/p095.png",
+          "width": 0.0,
+          "align": "center"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "1. Xét khối mạch ENCODING, và nối dây đo CH1 của oscilloscope vào điểm CLK.\n2. Đặt  các kênh 1 và kênh 2 về 5 V/DIV và 0,5 ms/DIV.",
+          "align": "left"
+        },
+        {
+          "type": "image",
+          "src": "media/p096.png",
+          "width": 0.0,
+          "align": "center"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "3. Trên khối ENCODING, dùng một cầu nối giữa điểm MAN và đầu vào của MAN SYNC DECODER.\n4. Xoay núm LOCK hết tầm theo chiều kim đông hồ.\n Chuyển dây đo CH2 tới điểm RCLK trong khối MAN SYNC DECODER.",
+          "align": "left"
+        },
+        {
+          "type": "image",
+          "src": "media/p097.png",
+          "width": 0.0,
+          "align": "center"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "5. Như quan sát thấy trên các dạng sóng, xoay chậm núm CLOCK thoe chiều ngược kim đồng hồ cho đến khi tín hiệu RCLK (CH2) giống với tín hiệu CLK (CH1).\nMạch đồng bộ bây giờ được khoá với tín hiệu vào Manchester. Khối đồng bộ tách một tín hiệu clock (RCLK) từ tín hiệu Manchester đồng bộ với tín hiệu clock tại đầu phát.\n Các khâu mạch thiết yếu của khối đồng bộ Manchester là bộ phát hiện sườn tín hiệu (EDGE DET), cổng AND, vòng khoá pha (PLL) và bộ dịch pha ( Φ Shift).",
+          "align": "left"
+        },
+        {
+          "type": "image",
+          "src": "media/p098.png",
+          "width": 0.0,
+          "align": "center"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "6. Chuyển dây đo CH1 tới điểm MAN và CH 2 tới điểm EDGE DET. Dữ liệu Manchester (CH1) đưa tới đầu vào của mạch EDGE DET. Đầu ra (CH2) là một chuỗi các xung hẹp.\nMột cổng AND và một cổng XOR tạo nên mạch EDGE DET như hình vẽ. Cổng AND được nối như một mạch đệm và cùng với mạch RC sẽ tạo một trễ thời gian giữa hai đầu vào của cổng XOR. Kết quả là ta có một dãy xung hẹp ở đầu ra.",
+          "align": "left"
+        },
+        {
+          "type": "image",
+          "src": "media/p099.png",
+          "width": 0.0,
+          "align": "center"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Quan sát các dạng sóng, đầu ra của mạch EDGE DET có một xung hẹp với:",
+          "align": "left"
+        },
+        {
+          "type": "image",
+          "src": "media/p100.png",
+          "width": 0.0,
+          "align": "center"
+        },
+        {
+          "type": "choice",
+          "options": [
+            {
+              "text": "Mỗi sườn dương và mỗi sườn âm của tín hiệu đầu vào",
+              "correct": true,
+              "feedback": "Một xung hẹp trình bày cả hai chuyển đổi"
+            },
+            {
+              "text": "Mỗi sườn âm của tín hiệu đầu vào",
+              "correct": false,
+              "feedback": "Mỗi xung hẹp cũng trình bày chuyển đổi dương"
+            },
+            {
+              "text": "Mỗi sườn dương của tín hiệu đầu vào",
+              "correct": false,
+              "feedback": "Mỗi xung hẹp cũng trình bày chuyển đổi âm"
+            },
+            {
+              "text": "Các  sườn dương luân phiên của tín hiệu đầu vào.",
+              "correct": false,
+              "feedback": "Một xung hẹp trình bày cả hai chuyển đổi"
+            }
+          ],
+          "shuffle": true
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "7. Chuyển dây đo CH2 tới điểm Φ Shift và CH1 tới điểm EDGE DET.\nCổng AND nhân logic tín hiệu EDGE DET (CH1) với tín hiệu Φ Shift (CH2).",
+          "align": "left"
+        },
+        {
+          "type": "image",
+          "src": "media/p101.png",
+          "width": 0.0,
+          "align": "center"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "8.  Quan sát các dạng sóng đầu vào. Đầu ra của cổng AND đối với xung thứ 4 và thứ 9 của EDGE DET (CH1) sẽ là:",
+          "align": "left"
+        },
+        {
+          "type": "choice",
+          "options": [
+            {
+              "text": "Thấp",
+              "correct": true,
+              "feedback": "Đầu ra sẽ thấp"
+            },
+            {
+              "text": "Cao",
+              "correct": false,
+              "feedback": "Bất kỳ đầu vào cổng AND nào mà thấp thì đầu ra luôn thấp"
+            }
+          ],
+          "shuffle": true
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "11.  Chuyển dây đo CH2 tới điểm  AND OUT.",
+          "align": "left"
+        },
+        {
+          "type": "image",
+          "src": "media/p103.png",
+          "width": 0.0,
+          "align": "center"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "12. Đầu ra của cổng AND tương ứng với tín hiệu phát hiện sườn (CH1) trừ những xung tại:",
+          "align": "left"
+        },
+        {
+          "type": "image",
+          "src": "media/p104.png",
+          "width": 0.0,
+          "align": "center"
+        },
+        {
+          "type": "choice",
+          "options": [
+            {
+              "text": "Khởi đầu của mỗi bit time",
+              "correct": true,
+              "feedback": "Đầu ra chỉ chứa những xung tại điểm giữa của bit thời gian"
+            },
+            {
+              "text": "Điểm giữa của mỗi bit time",
+              "correct": false,
+              "feedback": "Chỉ những xung bắt đầu (thứ 4 và thứ 9)là được loại trừ bởi cổng AND"
+            }
+          ],
+          "shuffle": true
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "13. Các xung ra của cổng AND là tín hiệu vào cho mạch vòng khoá pha (PLL).\nCác xung tại điểm giữa của mỗi bit time được mạch PLL sử dụng để khôi phục lại tín hiệu clock, đồng bộ với tín hiệu clock tại đầu phát. Một PLL cơ bản yêu cầu một bộ so pha, bộ lọc thông thấp và một bộ dao động điều khiển bằng điện áp (VCO).",
+          "align": "left"
+        },
+        {
+          "type": "image",
+          "src": "media/p105.png",
+          "width": 0.0,
+          "align": "center"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Bộ PLL hoạt động bằng cách tạo một tần số VCO phù hợp với tín hiệu tham chiếu (REF). Mạch chỉnh LOCK điều khiển giới hạn tần số của VCO. Các tín hiệu REF và VCO OUT là các đầu vào của bộ so pha. Khi REF bằng với VCO OUT về tần số thì PLL ở trạng thái khoá.",
+          "align": "left"
+        },
+        {
+          "type": "image",
+          "src": "media/p106.png",
+          "width": 0.0,
+          "align": "center"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "14. Trong trạng thái khoá của PLL, bất cứ sự thay đổi nhỏ của REF xuất hiện trước hết như là một kiểu thay đổi nào giữa REF và VCO OUT?",
+          "align": "left"
+        },
+        {
+          "type": "choice",
+          "options": [
+            {
+              "text": "Thay đổi pha",
+              "correct": true,
+              "feedback": "Sự thay đổi nhỏ trong REF đầu tiên xuất hiện thì một pha thay đổi giữa REF và VCO OUT"
+            },
+            {
+              "text": "Thay đổi biên độ",
+              "correct": false
+            }
+          ],
+          "shuffle": true
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Thay đổi pha giữa REF và VCO OUT sẽ làm cho tín hiệu đầu ra của bộ so pha thay đổi, đó là một tín hiệu báo lỗi. Tín hiệu lỗi này sẽ được lọc bởi bộ lọc thông thấp và đưa tới đầu vào của VCO. Tín hiệu lỗi phản hồi sẽ giúp cho VCO chỉnh đúng các sai lệch tần số giữa REF và VCO OUT.",
+          "align": "left"
+        },
+        {
+          "type": "image",
+          "src": "media/p108.png",
+          "width": 0.0,
+          "align": "center"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "PLL có thể được điều chỉnh bằng cách đặt một bộ chia 2 giữa VCO OUT và bộ dò pha. Điều đó có làm thay đổi tần số của VCO hay không ?",
+          "align": "left"
+        },
+        {
+          "type": "choice",
+          "options": [
+            {
+              "text": "Có",
+              "correct": true,
+              "feedback": "tần số VCO OUT bằng 2 lần tần số tham khảo (REF)"
+            },
+            {
+              "text": "Không",
+              "correct": false,
+              "feedback": "Tần số VCO có thể được thay đổi bằng cách phá vòng lặp và thêm một bộ chia tần"
+            }
+          ],
+          "shuffle": true
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "15.  Chuyển dây đo CH2 tới điểm VCO OUT và CH1 tới điểm AND OUT.",
+          "align": "left"
+        },
+        {
+          "type": "image",
+          "src": "media/p110.png",
+          "width": 0.0,
+          "align": "center"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "16. So sánh các tín hiệu. Tần số sóng vuông đối xứng của PLL (CH2) bằng bao nhiêu?",
+          "align": "left"
+        },
+        {
+          "type": "choice",
+          "options": [
+            {
+              "text": "Tần số của VCO gấp đôi tần số của tín hiệu ra từ cổng AND (CH1).",
+              "correct": true,
+              "feedback": "Tín hiệu tại VCO OUT lớn hơn hai lần tín hiệu tại cổng AND OUT"
+            },
+            {
+              "text": "Tần số của VCO bằng với tần số của tín hiệu ra từ cổng AND (CH1).",
+              "correct": false,
+              "feedback": "Đầu ra PLL (CH2) có hai xung cho mỗi cm, trog khi tín hiệu AND OUT (CH1) chỉ có một."
+            }
+          ],
+          "shuffle": true
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "17. Chuyển CH2 tới điểm RCLK.\n18. So sánh các dạng sóng.",
+          "align": "left"
+        },
+        {
+          "type": "image",
+          "src": "media/p112.png",
+          "width": 0.0,
+          "align": "center"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "  Tín hiệu ra của bộ chia (CH2) có tần số bằng với tín hiệu ra từ cổng AND (CH1)?",
+          "align": "left"
+        },
+        {
+          "type": "choice",
+          "options": [
+            {
+              "text": "Đúng",
+              "correct": true,
+              "feedback": "Tín hiệu là một sóng vuông hoạt động tại tần số giống nhau khi tín hiệu là đầu ra từ cổng AND OUT"
+            },
+            {
+              "text": "Sai",
+              "correct": false,
+              "feedback": "Cả hai tín hiệu đầu ra RCLK (CH2) và AND OUT (CH1) có một xung trên mỗi cm"
+            }
+          ],
+          "shuffle": true
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Nhớ lại rằng các xung tại điểm AND OUT đồng bộ với tín hiệu clock tại đầu phát. Các xung này tại điểm giữa của mỗi bit time được mạch PLL dùng để  tạo lại tín hiệu RCLK giống như là tín hiệu clock phát.",
+          "align": "left"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "19. Chuyển CH1 tới điểm Φ Shift.",
+          "align": "left"
+        },
+        {
+          "type": "image",
+          "src": "media/p115.png",
+          "width": 0.0,
+          "align": "center"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "20. So sánh các dạng sóng.",
+          "align": "left"
+        },
+        {
+          "type": "image",
+          "src": "media/p116.png",
+          "width": 0.0,
+          "align": "center"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Tín hiệu Φ Shift là một sóng vuông nhận diện để tín hiệu RCLK được dịch đi:",
+          "align": "left"
+        },
+        {
+          "type": "choice",
+          "options": [
+            {
+              "text": "180<sup>o</sup>",
+              "correct": true
+            },
+            {
+              "text": "0<sup>o</sup>",
+              "correct": false
+            },
+            {
+              "text": "90<sup>o</sup>",
+              "correct": false
+            }
+          ],
+          "shuffle": true
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Tín hiệu Φ Shift dịch 90<sup>o</sup> được đưa tới một đầu vào của cổng AND trong khi đó đầu vào kia thu tín hiệu EDGE DET.\nMức 0 của tín hiệu Φ Shift loại trừ mọi xung tại điểm đầu của mỗi bit time. Chỉ có các xung tại điểm giữa của các bit time là được đưa tới đầu vào của PLL.",
+          "align": "left"
+        },
+        {
+          "type": "image",
+          "src": "media/p118.png",
+          "width": 0.0,
+          "align": "center"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "21. Chuyển dây đo CH1 tới điểm NRZ trên khối ENCODER. Chuyển dây CH2 tới điểm NRZ OUT trên khối MAN SYNC DECODER.\nNgay khi tín hiệu clock (RCLK) của khối đồng bộ được tách ra từ tín hiệu Manchester, một trigơ D có thể được dùng để phôi phục lại tín hiệu dữ liệu NRZ.",
+          "align": "left"
+        },
+        {
+          "type": "image",
+          "src": "media/p119.png",
+          "width": 0.0,
+          "align": "center"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "22. So sánh tín hiệu mã hoá NRZ (CH1) và tín hiệu giải mã NRZ (CH2). Tín hiệu giải mã NRZ trễ hơn tín hiệu mã hoá là:",
+          "align": "left"
+        },
+        {
+          "type": "choice",
+          "options": [
+            {
+              "text": "Một phần tư xung đồng hồ",
+              "correct": true,
+              "feedback": "khác nhau ¼ chu kỳ là đúng cho việc truyền dữ liệu"
+            },
+            {
+              "text": "Một xung đồng hồ",
+              "correct": false,
+              "feedback": "Mỗi cm là 1 xung clock hoặc một thời gian bit"
+            },
+            {
+              "text": "Một nửa xung đồng hồ.",
+              "correct": false
+            }
+          ],
+          "shuffle": true
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "<b>Như vậy:</b>\n- Một cổng XOR giải mã một tín hiệu Manchester về tín hiệu NRZ.\n- Một trigơ D giải mã một tín hiệu RZ về tín hiệu NRZ.\n- Mạch đồng bộ tạo một tín hiệu clock từ tín hiệu dữ liệu vào, đồng bộ với tín hiệu clock tại đầu phát.\n- Trong thực tế, bộ phát và bộ thu có thể dùng các đường truyền dữ liệu và clock tách biệt.\n- Trong mạch đồng hồ đồng bộ, tín hiệu vào cần phải chứa đựng thông tin đồng hồ.",
+          "align": "left"
+        }
+      ]
+    }
+  ],
+  "test": {
+    "pick": 0,
+    "questions": [
+      {
+        "blocks": [
+          {
+            "type": "text",
+            "text": "1. Trong khối mạch ENCODING, nối máy đo hiện sóng như hình vẽ. Đặt máy đo ở chế độ 5 V/DIV và 0.5 ms/DIV cho cả kênh 1 và kênh 2. Máy đo kích bằng sườn dương của EXT.\nĐặt một cầu nối giữa điểm MAN và đầu vào của MAN SYNC DECODER.\nXoay núm LOCK hết tầm theo chiều kim đồng hồ.\nXoay chậm núm LOCK ngược chiều kim đồng hồ cho đến khi mạch đồng bộ (Synchronizer) được khoá với tín hiệu Manchester.\nChuyển CH2 tới VCO OUT. Tần số của bộ dao động đièu khiển điện áp là bao nhiêu?",
+            "align": "left"
+          },
+          {
+            "type": "image",
+            "src": "media/t002.png",
+            "width": 0.0,
+            "align": "center"
+          },
+          {
+            "type": "choice",
+            "options": [
+              {
+                "text": "2.4 kHz",
+                "correct": true,
+                "feedback": "Tần số khóa của VCO là xấy xỉ 2.4kHz"
+              },
+              {
+                "text": "4.8 kHz",
+                "correct": false
+              },
+              {
+                "text": "2 kHz",
+                "correct": false
+              },
+              {
+                "text": "0.6 kHz",
+                "correct": false,
+                "feedback": "Kết quả tần số này khi PLL khóa không hoàn hảo"
+              }
+            ],
+            "shuffle": true
+          }
+        ]
+      },
+      {
+        "blocks": [
+          {
+            "type": "text",
+            "text": "2. Đầu ra VCO của vòng khoá pha tạo ra một sóng vuông với tần số bằng:",
+            "align": "left"
+          },
+          {
+            "type": "choice",
+            "options": [
+              {
+                "text": "Gấp đôi tần số của REF",
+                "correct": true,
+                "feedback": "Kết quả tần số này khi PLL khóa không hoàn hảo"
+              },
+              {
+                "text": "Bằng với tần số của REF",
+                "correct": false
+              },
+              {
+                "text": "Bằng với tần số của CLOCK (RCLK)",
+                "correct": false,
+                "feedback": "Mạch chia 2 thay đổi tần số của đầu ra VCO"
+              },
+              {
+                "text": "Gấp đôi tần số của Φshift",
+                "correct": false,
+                "feedback": "Giống như tần số RCLK nhưng Φshift cùng pha"
+              }
+            ],
+            "shuffle": true
+          }
+        ]
+      },
+      {
+        "blocks": [
+          {
+            "type": "text",
+            "text": "3. Mạch điện sau đây được dùng để giải mã tín hiệu RZ về NRZ.. Những tín hiệu nào xuất hiện tại các chân sau đây:",
+            "align": "left"
+          },
+          {
+            "type": "image",
+            "src": "media/t004.png",
+            "width": 0.0,
+            "align": "center"
+          },
+          {
+            "type": "choice",
+            "options": [
+              {
+                "text": "RZ tại pin 1, NRZ tại pin 3",
+                "correct": true
+              },
+              {
+                "text": "RZ tại pin 3, NRZ tại pin 1.",
+                "correct": false,
+                "feedback": "Mạch đòi hỏi một tín hiệu clock tại ngõ vào clk của D flip-flop"
+              },
+              {
+                "text": "RZ tại pin 2, +5V tại pin 1",
+                "correct": false,
+                "feedback": "Những tín hiệu đầu vào là RZ và tín hiệu clock, trong khi tín hiệu đầu ra giải mã là NRZ"
+              },
+              {
+                "text": "RZ tại pin 1, NRZ tại pin 2",
+                "correct": false,
+                "feedback": "Những tín hiệu đầu vào là RZ và tín hiệu clock, trong khi tín hiệu đầu ra giải mã là NRZ"
+              }
+            ],
+            "shuffle": true
+          }
+        ]
+      },
+      {
+        "blocks": [
+          {
+            "type": "text",
+            "text": "4. Trong mạch điện sau, cổng XOR được dùng để giải mã tín hiệu Manchester về tín hiệu NRZ. Đầu ra sẽ là 1 khi:",
+            "align": "left"
+          },
+          {
+            "type": "image",
+            "src": "media/t005.png",
+            "width": 0.0,
+            "align": "center"
+          },
+          {
+            "type": "choice",
+            "options": [
+              {
+                "text": "CLOCK  ở mức thấp và tín hiệu Manchester ở mức cao",
+                "correct": true,
+                "feedback": "Mức 1 xảy ra khi cả hau đầu vào ở những mức khác nhau"
+              },
+              {
+                "text": "CLOCK  và tín hiệu Manchester đều ở mức cao",
+                "correct": false,
+                "feedback": "Xảy ra khi cả hai đầu vào ở những mức giống nhau"
+              },
+              {
+                "text": "CLOCK và tín hiệu Manchester đều ở mức thấp",
+                "correct": false
+              },
+              {
+                "text": "Cả câu 1 và câu 2",
+                "correct": false
+              }
+            ],
+            "shuffle": true
+          }
+        ]
+      },
+      {
+        "blocks": [
+          {
+            "type": "text",
+            "text": "5. Khối mạch  đồng bộ tạo một tín hiệu clock từ tín hiệu Manchester đồng bộ với:",
+            "align": "left"
+          },
+          {
+            "type": "choice",
+            "options": [
+              {
+                "text": "Tín hiệu clock tại đầu phát",
+                "correct": true,
+                "feedback": "Clock được trích ra là đồng bộ với clock bên truyền"
+              },
+              {
+                "text": "Tín hiệu clock tại đầu thu",
+                "correct": false
+              },
+              {
+                "text": "Tín hiệu clock ngoài",
+                "correct": false
+              },
+              {
+                "text": "Tín hiệu clock tách biệt.",
+                "correct": false
+              }
+            ],
+            "shuffle": true
+          }
+        ]
+      },
+      {
+        "blocks": [
+          {
+            "type": "text",
+            "text": "6. Loại tín hiệu nào giữ nguyên trạng thái trong suốt thời gian bit?",
+            "align": "left"
+          },
+          {
+            "type": "choice",
+            "options": [
+              {
+                "text": "AMI",
+                "correct": true
+              },
+              {
+                "text": "RZ",
+                "correct": false
+              },
+              {
+                "text": "NRZ",
+                "correct": false
+              },
+              {
+                "text": "Manchester",
+                "correct": false
+              }
+            ],
+            "shuffle": true
+          }
+        ]
+      },
+      {
+        "blocks": [
+          {
+            "type": "text",
+            "text": "7. Loại mã hoá đường truyền nào có chứa thông tin clock, không phụ thuộc vào mẫu dữ liệu?",
+            "align": "left"
+          },
+          {
+            "type": "choice",
+            "options": [
+              {
+                "text": "AMI",
+                "correct": true
+              },
+              {
+                "text": "RZ",
+                "correct": false
+              },
+              {
+                "text": "NRZ",
+                "correct": false
+              },
+              {
+                "text": "Manchester",
+                "correct": false
+              }
+            ],
+            "shuffle": true
+          }
+        ]
+      },
+      {
+        "blocks": [
+          {
+            "type": "text",
+            "text": "8. Phát biểu nào không đúng với đặc điểm của mã Manchester?",
+            "align": "left"
+          },
+          {
+            "type": "choice",
+            "options": [
+              {
+                "text": "Mã Manchester có sự chuyển đổi tại giữa của bit time",
+                "correct": true
+              },
+              {
+                "text": "Mã Manchester có sự tăng độ rộng băng thông so với mã NRZ.",
+                "correct": false
+              },
+              {
+                "text": "Mã Manchester không thích hợp cho việc truyền trên một kênh giao diện AC",
+                "correct": false
+              },
+              {
+                "text": "Mã Manchester ngăn ngừa việc hình thành thành phần một chiều.",
+                "correct": false
+              }
+            ],
+            "shuffle": true
+          }
+        ]
+      },
+      {
+        "blocks": [
+          {
+            "type": "text",
+            "text": "9. Tín hiệu nào thể hiện mã NRZ?",
+            "align": "left"
+          },
+          {
+            "type": "image",
+            "src": "media/t010.png",
+            "width": 0.0,
+            "align": "center"
+          },
+          {
+            "type": "choice",
+            "options": [
+              {
+                "text": "A",
+                "correct": true
+              },
+              {
+                "text": "B",
+                "correct": false
+              },
+              {
+                "text": "C",
+                "correct": false
+              },
+              {
+                "text": "D",
+                "correct": false
+              }
+            ],
+            "shuffle": true
+          }
+        ]
+      },
+      {
+        "blocks": [
+          {
+            "type": "text",
+            "text": "10. Tốc độ của tín hiệu RZ bằng bao nhiêu khi một chu kỳ clock là 1 ms?",
+            "align": "left"
+          },
+          {
+            "type": "image",
+            "src": "media/t011.png",
+            "width": 0.0,
+            "align": "center"
+          },
+          {
+            "type": "choice",
+            "options": [
+              {
+                "text": "2000 Baud",
+                "correct": true
+              },
+              {
+                "text": "1000 Baud",
+                "correct": false
+              },
+              {
+                "text": "500 Baud",
+                "correct": false
+              },
+              {
+                "text": "4000 Baud",
+                "correct": false
+              }
+            ],
+            "shuffle": true
+          }
+        ]
+      },
+      {
+        "blocks": [
+          {
+            "type": "text",
+            "text": "11. Bộ đồng bộ tạo một tín hiệu clock từ tín hiệu  Manchester. Tín hiệu clock tái tạo xuất hiện tại điểm nào trong sơ đồ sau?",
+            "align": "left"
+          },
+          {
+            "type": "image",
+            "src": "media/t012_1.png",
+            "width": 0.0,
+            "align": "center"
+          },
+          {
+            "type": "image",
+            "src": "media/t012_2.png",
+            "width": 0.0,
+            "align": "center"
+          },
+          {
+            "type": "choice",
+            "options": [
+              {
+                "text": "A",
+                "correct": true
+              },
+              {
+                "text": "B",
+                "correct": false
+              },
+              {
+                "text": "C",
+                "correct": false
+              },
+              {
+                "text": "D",
+                "correct": false
+              }
+            ],
+            "shuffle": true
+          }
+        ]
+      },
+      {
+        "blocks": [
+          {
+            "type": "text",
+            "text": "12.Tín hiệu đường truyền loại nào yêu cầu độ rộng băng thông nhỏ nhất?",
+            "align": "left"
+          },
+          {
+            "type": "choice",
+            "options": [
+              {
+                "text": "NRZ",
+                "correct": true
+              },
+              {
+                "text": "RZ",
+                "correct": false
+              },
+              {
+                "text": "Manhester",
+                "correct": false
+              },
+              {
+                "text": "Tất cả như nhau",
+                "correct": false
+              }
+            ],
+            "shuffle": true
+          }
+        ]
+      },
+      {
+        "blocks": [
+          {
+            "type": "text",
+            "text": "13. Tốc độ số liệu của tín hiệu RZ là bao nhiêu khi chu kỳ clock là 1.25 ms?",
+            "align": "left"
+          },
+          {
+            "type": "choice",
+            "options": [
+              {
+                "text": "1600 bps",
+                "correct": true
+              },
+              {
+                "text": "1250 bps",
+                "correct": false
+              },
+              {
+                "text": "800 bps",
+                "correct": false
+              },
+              {
+                "text": "400 bps",
+                "correct": false
+              }
+            ],
+            "shuffle": true
+          }
+        ]
+      },
+      {
+        "blocks": [
+          {
+            "type": "text",
+            "text": "14. Mã hoá Manchester có thể có thể giải mã về NRZ bằng cách dùng một:",
+            "align": "left"
+          },
+          {
+            "type": "image",
+            "src": "media/t015.png",
+            "width": 0.0,
+            "align": "center"
+          },
+          {
+            "type": "choice",
+            "options": [
+              {
+                "text": "Cổng AND",
+                "correct": true
+              },
+              {
+                "text": "Trigơ D",
+                "correct": false
+              },
+              {
+                "text": "Bộ phát hiện sườn",
+                "correct": false
+              },
+              {
+                "text": "PLL",
+                "correct": false
+              }
+            ],
+            "shuffle": true
+          }
+        ]
+      },
+      {
+        "blocks": [
+          {
+            "type": "text",
+            "text": "15. Mẫu 8 bít nhị phân thể hiện qua tín hiệu RZ sau đây là bao nhiêu?",
+            "align": "left"
+          },
+          {
+            "type": "image",
+            "src": "media/t016.png",
+            "width": 0.0,
+            "align": "center"
+          },
+          {
+            "type": "choice",
+            "options": [
+              {
+                "text": "01010101",
+                "correct": true
+              },
+              {
+                "text": "11110000",
+                "correct": false
+              },
+              {
+                "text": "01101001",
+                "correct": false
+              },
+              {
+                "text": "10110100",
+                "correct": false
+              }
+            ],
+            "shuffle": true
+          }
+        ]
+      }
+    ]
+  }
+}

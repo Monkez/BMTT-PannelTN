@@ -1,0 +1,261 @@
+{
+  "format": "bmtt-lesson",
+  "version": 2,
+  "title": "Bài 6. Đánh giá các biến đổi của chòm sao tín hiệu",
+  "pages": [
+    {
+      "section": "6.1. Giới thiệu",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "<b>I. MỤC ĐÍCH, YÊU CẦU</b>",
+          "align": "center"
+        },
+        {
+          "type": "text",
+          "text": "<b>1. Mục đích</b>\n- Bài thực hành giúp học viên nắm được các dạng điều chế số cơ bản FSK, PSK.\n- Thành thạo trong sử dụng máy phát RF, máy phân tích vector để đo kiểm các chòm sao tín hiệu.\n<b>2. Yêu cầu</b>\n- Học viên đã được trang bị các kiến thức cơ bản về thông tin số.\n- Học viên đã được trang bị các kiến thức cơ bản về đo lường.\n- Học viên đã được trang bị các kiến thức an toàn khi làm việc với các thiết bị điện tử.",
+          "align": "left"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "<b>II. TÓM TẮT LÝ THUYẾT</b>",
+          "align": "center"
+        },
+        {
+          "type": "text",
+          "text": "<b>1. Cơ sở lý thuyết chung</b>\n<b>1.1. Tổng quan về điều chế FSK và PSK</b>\n<b>1.1.1. Điều chế FSK</b>",
+          "align": "left"
+        },
+        {
+          "type": "image",
+          "src": "media/p003.png",
+          "width": 0.0,
+          "align": "center"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "image",
+          "src": "media/p004.png",
+          "width": 0.0,
+          "align": "center"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "<b>1.1.2. Điều chế PSK</b>",
+          "align": "left"
+        },
+        {
+          "type": "image",
+          "src": "media/p005.png",
+          "width": 0.0,
+          "align": "center"
+        }
+      ]
+    },
+    {
+      "section": "6.2. Thực hành mã hoá",
+      "blocks": [
+        {
+          "type": "image",
+          "src": "media/p006.png",
+          "width": 0.0,
+          "align": "center"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "image",
+          "src": "media/p007.png",
+          "width": 0.0,
+          "align": "center"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "<b>1.2. Giới thiệu về máy phát sóng RF TTI TGR2051-U01</b>\nTính năng: điều chế tương tự AM, FM, PM; điều chế số ASK, OOK, FSK, 3FSK, 4FSK, GFSK, MSK, GMSK, HMSK & PSK; đồng bộ điều chế; lập trình thông qua USB, LAN (LXI), tương thích SCPI; màn hình TFT LCD có đèn nền ≥ 4,3 inch (10,9 cm), màn hình cảm ứng.\nThông số kỹ thuật:\n- Dải tần 150 kHz – 1500 MHz;\n- Dải biên độ đầu ra: -127 dBm đến +13 dBm;\n- Độ phân giải cài đặt ≤ 10 Hz;\n- Độ phân giải cài đặt chế độ Spur thấp ≤ 1 MHz;\n- Các dạng sóng bên trong bao gồm: square, ramp, sin, triangle, PRBS với các độ dài khác nhau (7, 9, 11, 15-bits).\n- Điện áp cung cấp: 85 – 265 VAC;\n- Công suất ≤  35VA;\n- Trở kháng đầu ra: 50Ω;\n- Dải nhiệt độ/Độ ẩm hoạt động: + 5°C đến + 40°C, 20 - 80% RH;\n- Kích thước: cao 2U, độ rộng một nửa giá đỡ;\n- Trọng lượng: 3 kg.",
+          "align": "left"
+        },
+        {
+          "type": "image",
+          "src": "media/p008.png",
+          "width": 0.0,
+          "align": "center"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "<b>2. Quy trình, phương pháp thực hành</b>\n- Giáo viên giới thiệu về máy phát sóng RF TTI TGR2051-U01, máy hiện sóng Keysight và máy phân tích vector.\n- Học viên phát tín hiệu từ máy phát sóng RF, sử dụng máy hiện sóng KEYSIGHT để đo dạng sóng và tần số.\n- Học viên thiết lập các thông số của máy phát sóng RF cho điều chế số PSK, FSK.\n- Học viên đánh giá ảnh hưởng của công suất phát và sai lệch tần số lên chòm sao tín hiệu.\n- Giáo viên nhận xét về buổi thực hành và hướng dẫn viết báo cáo thực hành cho các học viên.",
+          "align": "left"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "<b>III. NỘI DUNG THỰC HÀNH</b>",
+          "align": "center"
+        },
+        {
+          "type": "text",
+          "text": "- Thực hành đo tần số phát ra và các dạng tín hiệu từ máy phát sóng RF.\n- Thực hành đánh giá ảnh hưởng của công suất phát lên chòm sao tín hiệu PSK, FSK.\n- Thực hành đánh giá ảnh hưởng của sai lệch tần số lên chòm sao tín hiệu PSK, FSK.",
+          "align": "left"
+        },
+        {
+          "type": "text",
+          "text": "<b>IV. TRÌNH TỰ THỰC HÀNH</b>",
+          "align": "center"
+        },
+        {
+          "type": "text",
+          "text": "<b>1. Chuẩn bị thực hành</b>\n- Phòng thí nghiệm (PTN) đảm bảo về nguồn điện, ánh sáng.\n- Đảm bảo đồng bộ phụ kiện đi kèm với máy hiện sóng Keysight.\n- Đảm bảo đầy đủ đồng bộ phụ kiện đi kèm với máy phân tích vector.\n- Đảm bảo đồng bộ phụ kiện đi kèm với máy phát sóng RF.",
+          "align": "left"
+        }
+      ]
+    },
+    {
+      "section": "6.3. Thực hành giải mã",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "<b>2. Tiến hành thực hành</b>\n<b>2.1. Đo lường tần số và dạng tín hiệu</b>\n<i>Bước 1</i>: Sử dụng cáp kết nối loại N để nối đầu ra của máy phát RF và đầu vào của máy hiện sóng.\n<i>Bước 2</i>: Bật công tắc nguồn máy phát RF và máy hiện sóng.\n<i>Bước 3</i>: Giữ nguyên một dạng tín hiệu, thực hiện điều chỉnh tần số phát trên máy phát RF. Sau đó quan sát tần số đo được trên máy hiện sóng, so sánh với tần số của tín hiệu đã phát trên máy phát RF.\n<i>Bước 4</i>: Với mỗi dạng tín hiệu điều chế (AM, FM, OOK, ASK, FSK, PSK) thực hiện thiết lập các tham số tương ứng như tần số truyền, độ sâu điều chế, độ lệch tần số, tốc độ bit, .... Từ đó quan sát dạng tín hiệu tương ứng trên máy hiện sóng. Đánh giá ảnh hưởng của các tham số thiết lập tới tín hiệu quan sát được trên máy hiện sóng.\nHình 6 thể hiện ví dụ về thiết lập tần số, dạng tín hiệu trên máy phát RF và kết nối đo tần số giữa máy phát RF và máy hiện sóng của Keysigh để đo tần số và dạng sóng của tín hiệu phát.\n<i>Bước 5</i>: Tắt công tắc nguồn, tháo cáp kết nối giữa máy phát RF và máy hiện sóng.",
+          "align": "left"
+        },
+        {
+          "type": "image",
+          "src": "media/p011.png",
+          "width": 0.0,
+          "align": "center"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "<b>2.2. Đánh giá ảnh hưởng của công suất phát tới chòm sao tín hiệu</b>\n<i>Bước 1</i>: Sử dụng cáp kết nối loại N để nối đầu ra của máy phát RF và đầu vào của máy phân tích vector.\n<i>Bước 2</i>: Bật công tắc nguồn máy phát RF và máy phân tích vector.",
+          "align": "left"
+        },
+        {
+          "type": "image",
+          "src": "media/p012.png",
+          "width": 0.0,
+          "align": "center"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "<i>Bước 3</i>: Thiết lập tham số cho máy phát RF và máy phân tích vector:\n- Máy phát RF:\n+ Tần số: 100 MHz;\n+ Kiểu tín hiệu điều chế: PSK;\n+ Tốc độ bit: 100 kbps;\n+ Độ lệch pha (Deviation): 1.57 rad (= π/2).",
+          "align": "left"
+        },
+        {
+          "type": "image",
+          "src": "media/p013.png",
+          "width": 0.0,
+          "align": "center"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "\"- Máy phân tích vector:\n+ Tần số: 100 MHz;\n+ Kiểu tín hiệu điều chế: PSK;\n+ Tốc độ bit: 100 kbps.",
+          "align": "left"
+        },
+        {
+          "type": "image",
+          "src": "media/p014.png",
+          "width": 0.0,
+          "align": "center"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "<i>Bước 4</i>: Thiết lập công suất phát của máy phát RF ban đầu là -10 dbm, quan sát chòm sao tín hiệu đo được trên máy phân tích vector:\nThay đổi công suất phát của máy phát RF lớn hơn và nhỏ hơn -10 dbm, đánh giá tác động của công suất phát RF đến chòm sao tín hiệu quan sát được trên máy phân tích vector.",
+          "align": "left"
+        },
+        {
+          "type": "image",
+          "src": "media/p015.png",
+          "width": 0.0,
+          "align": "center"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "<i>Bước 5</i>: Tắt công tắc nguồn, tháo cáp kết nối giữa máy phát RF và máy phân tích vector.",
+          "align": "left"
+        },
+        {
+          "type": "image",
+          "src": "media/p016.png",
+          "width": 0.0,
+          "align": "center"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "<b>2.3. Đánh giá ảnh hưởng của sai lệch tần số tới chòm sao tín hiệu</b>\n<i>Bước 1, 2, 3</i>: Thực hiện tương tự như bài đánh giá ảnh hưởng của công suất phát tới chòm sao tín hiệu.\n<i>Bước 4</i>: Quan sát chòm sao tín hiệu BPSK trên máy phân tích vector.. Sau đó thay đổi từ từ tần số trên máy phát RF để có sự sai khác giữa tần số phát và tần số thu theo các sai lệch 1 kHz, 10 kHz và 100 kHz. Quan sát sự thay đổi của chòm sao tín hiệu thu được trên máy phân tích vector, từ đó đánh giá tác động của sự sai lệch tần số đến chòm sao tín hiệu quan sát được trên máy phân tích vector.",
+          "align": "left"
+        },
+        {
+          "type": "image",
+          "src": "media/p017.png",
+          "width": 0.0,
+          "align": "center"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "<i>Bước 5</i>: Tắt công tắc nguồn, tháo cáp kết nối giữa máy phát RF và máy phân tích vector.",
+          "align": "left"
+        },
+        {
+          "type": "image",
+          "src": "media/p018.png",
+          "width": 0.0,
+          "align": "center"
+        }
+      ]
+    }
+  ],
+  "test": {
+    "pick": 0,
+    "questions": []
+  }
+}

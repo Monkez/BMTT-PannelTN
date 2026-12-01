@@ -1,0 +1,2498 @@
+{
+  "format": "bmtt-lesson",
+  "version": 2,
+  "title": "Bài 4. Điều chế khóa dịch biên độ ASK",
+  "pages": [
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "<b>I. MỤC ĐÍCH, YÊU CẦU</b>",
+          "align": "center"
+        },
+        {
+          "type": "text",
+          "text": "<b>1. Mục đích</b>\nSau khi hoàn thành bài thí nghiệm này, học viên sẽ có thể:\n- Nắm vững nguyên lý điều chế tín hiệu ASK.\n- Nắm vững nguyên lý giải điều chế không kết hợp tín hiệu ASK.\n- Nắm vững nguyên lý giải điều chế kết hợp tín hiệu ASK.\n<b>2. Yêu cầu</b>\n- Học viên đã được trang bị các kiến thức về mạch điện tử.\n- Học viên đã được trang bị các kiến thức về thông tin số, về điều chế và giải điều chế tín hiệu ASK.\n- Học viên đã được trang bị các kiến thức an toàn khi làm việc với các thiết bị điện tử.",
+          "align": "left"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "<b>II. TÓM TẮT LÝ THUYẾT</b>",
+          "align": "center"
+        },
+        {
+          "type": "text",
+          "text": "<b>1. Lý thuyết chung</b>\nPhần lớn các kênh analog có một băng thông giới hạn, như vậy không đủ cho việc truyền tín hiệu số băng gốc.\nĐể truyền tín hiệu số băng gốc trên kênh analog, điều cần thiết đầu tiên là phải dùng một số dạng điều chế.\nViệc điều chế sẽ trộn tín hiệu số băng gốc với tín hiệu sóng mang để tương thích với băng thông của kênh truyền.",
+          "align": "left"
+        },
+        {
+          "type": "image",
+          "src": "media/p003.png",
+          "width": 0.0,
+          "align": "center"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Bộ điều chế ASK làm thay đổi biên độ trong tín hiệu điều chế tương ứng với tín hiệu băng gốc. Bộ giải điều chế thu tín hiệu ASK từ kênh truyền.",
+          "align": "left"
+        },
+        {
+          "type": "image",
+          "src": "media/p004.png",
+          "width": 0.0,
+          "align": "center"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Bộ giải điều chế khôi phục tín hiệu số bằng cách:",
+          "align": "left"
+        },
+        {
+          "type": "choice",
+          "options": [
+            {
+              "text": "Phát hiện sự thay đổi biên độ của Sóng mang ASK",
+              "correct": true,
+              "feedback": "sự thay đổi biên độ trên sóng mang ASK được tách ra để khôi phục lại tín hiệu dãy nền ban đầu"
+            },
+            {
+              "text": "Phát hiện sự thay đổi pha của sóng mang ASK",
+              "correct": false,
+              "feedback": "Bộ giải điều chế PSK khôi phục lại tín hiệu số dãy nền bằng cách tách ra sự thay đổi pha trên  sóng mang PSK"
+            },
+            {
+              "text": "Phát hiện sự thay đổi tần số của sóng mang ASK",
+              "correct": false,
+              "feedback": "Bộ giải điều chế FSK khôi phục lại tín hiệu số dãy nền bằng cách tách ra sự thay đổi tần số trên  sóng mang FSK"
+            }
+          ],
+          "shuffle": true
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Một khoá điện tử SPDT được điều khiển bởi tín hiệu số điều chế, có thể được sử dụng để minh hoạ bộ điều chế ASK.",
+          "align": "left"
+        },
+        {
+          "type": "image",
+          "src": "media/p006.png",
+          "width": 0.0,
+          "align": "center"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Sóng mang lớn được nối tới đầu ra (chuyển mạch lên) khi có một bit nhị phân, sóng mang nhỏ được nối tới đầu ra khi có một bit nhị phân 0.\nMột cách khác là sóng mang điều chế nối tới đầu ra khi có bit 1 và ngắt nối khi có bit 0. Kỹ thuật này được gọi là khoá mở tắt OOK: On-Off Keying.",
+          "align": "left"
+        },
+        {
+          "type": "image",
+          "src": "media/p007.png",
+          "width": 0.0,
+          "align": "center"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Trong điều chế ASK, một trong hai giá trị biên độ phải là zero, đúng hay sai?",
+          "align": "left"
+        },
+        {
+          "type": "choice",
+          "options": [
+            {
+              "text": "Sai",
+              "correct": true,
+              "feedback": "Một trong hai biên độ có thể bằng  0 (OOK) nhưng không nhất thiết bằng 0"
+            },
+            {
+              "text": "Đúng",
+              "correct": false,
+              "feedback": "bBiên độ bit nhị phân 0 chỉ cần khác với biên độ bit nhị phân 1"
+            }
+          ],
+          "shuffle": true
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Bộ giải điều chế ASK có thể là đồng bộ hoặc không đồng bộ. Một bộ giải điều chế không đồng bộ không dùng sóng mang tham chiếu để khôi phục tín hiệu số còn bộ giải điều chế đồng bộ có sử dụng một sóng mang tham chiếu để khôi phục tín hiệu số.",
+          "align": "left"
+        },
+        {
+          "type": "image",
+          "src": "media/p009.png",
+          "width": 0.0,
+          "align": "center"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "<b>1.1. Lý thuyết chung về điều chế ASK</b>\nTrong điều chế ASK, biên độ của sóng mang thay đổi giữa hai mức tương ứng với trạng thái của tín hiệu nhị phân.",
+          "align": "left"
+        },
+        {
+          "type": "image",
+          "src": "media/p010.png",
+          "width": 0.0,
+          "align": "center"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Bước đầu tiên được thực hiện bởi bo mạch Thông tin số 2 là dịch mức tín hiệu NRZ (bộ cộng sẽ thêm một điện áp dương vào tín hiệu NRZ).",
+          "align": "left"
+        },
+        {
+          "type": "image",
+          "src": "media/p011.png",
+          "width": 0.0,
+          "align": "center"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Tại đầu ra bộ cộng, mức logic thấp của tín hiệu NRZ có điện áp:",
+          "align": "left"
+        },
+        {
+          "type": "choice",
+          "options": [
+            {
+              "text": "Trên 0V",
+              "correct": true,
+              "feedback": "Mức logic thấp trên vạch 0V"
+            },
+            {
+              "text": "Bằng 0V",
+              "correct": false,
+              "feedback": "Mức điện áp dc được cộng vào tín hiệu số mang tin tức"
+            },
+            {
+              "text": "Dưới mức 0V",
+              "correct": false,
+              "feedback": "Mức điện áp dc được cộng vào tín hiệu số mang tin tức"
+            }
+          ],
+          "shuffle": true
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Khi NRZ có logic 1, độ lợi của bộ điều chế cân bằng được cố định.",
+          "align": "left"
+        },
+        {
+          "type": "image",
+          "src": "media/p013.png",
+          "width": 0.0,
+          "align": "center"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Như quan sát thấy, một logic 1 xuất hiện:",
+          "align": "left"
+        },
+        {
+          "type": "choice",
+          "options": [
+            {
+              "text": "Ứng với những đoạn biên độ lớn của tín hiệu ASK",
+              "correct": true,
+              "feedback": "Mức logic 1 ứng với biên độ sóng mang lớn nhất"
+            },
+            {
+              "text": "Ứng với những đoạn biên độ nhỏ của tín hiệu ASK",
+              "correct": false,
+              "feedback": "Mức logic 0 ứng với biên độ sóng mang nhỏ nhất"
+            }
+          ],
+          "shuffle": true
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Đây là nguyên lý đơn giản của bộ điều chế ASK trong khối ASK/PSK.",
+          "align": "left"
+        },
+        {
+          "type": "image",
+          "src": "media/p015.png",
+          "width": 0.0,
+          "align": "center"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Khi điện áp lệch (offset) giảm, mức logic 0 xuất hiện với:",
+          "align": "left"
+        },
+        {
+          "type": "choice",
+          "options": [
+            {
+              "text": "Biên độ sóng mang nhỏ",
+              "correct": true,
+              "feedback": "Biên độ sóng mang giảm"
+            },
+            {
+              "text": "Biên độ sóng mang lớn",
+              "correct": false,
+              "feedback": "Khi tín hiệu NRZ ở mức logic 0, độ lợi của bộ điều chế cân bằng là hàm của biên độ sóng mang và tín hiệu NRZ"
+            }
+          ],
+          "shuffle": true
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Khi điện áp lệch điều chỉnh về 0V, mức biên độ sóng mang cao nhất từ bộ điều chế cân bằng thể hiện logic 1; không có sóng mang thể hiện logic 0. Trường hợp đặc biệt này của điều chế ASK gọi là khoá tắt mở OOK.",
+          "align": "left"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Điều chế ASK có thể dùng với các dạng mã khác như RZ và Manchester",
+          "align": "left"
+        },
+        {
+          "type": "image",
+          "src": "media/p018.png",
+          "width": 0.0,
+          "align": "center"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Tín hiệu ASK nào trên hình vẽ bên dưới biểu diễn mã RZ?",
+          "align": "left"
+        },
+        {
+          "type": "image",
+          "src": "media/p019.png",
+          "width": 0.0,
+          "align": "center"
+        },
+        {
+          "type": "choice",
+          "options": [
+            {
+              "text": "ASK1",
+              "correct": true,
+              "feedback": "Tại mức logic 0, biên độ sóng mang ASK là hằng số trong toàn thời gian của bit"
+            },
+            {
+              "text": "ASK2",
+              "correct": false,
+              "feedback": "ASK 2 ứng với mã Manchester. Biên độ sóng mang thay đổi theo từng bit"
+            }
+          ],
+          "shuffle": true
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "<b>1.2. Lý thuyết chung về tách sóng ASK</b>\nTách sóng hay giải điều chế là việc khôi phục thông tin số từ tín hiệu đã được điều chế. Sự thay đổi biên độ tín hiệu vào ASK được phát hiện để khôi phục tín hiệu NRZ ban đầu.\nTín hiệu ASK có thể được giải điều chế đồng bộ hoặc không đồng bộ.",
+          "align": "left"
+        },
+        {
+          "type": "image",
+          "src": "media/p020.png",
+          "width": 0.0,
+          "align": "center"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Sơ đồ nào trình bày nguyên lý giải điều chế không đồng bộ?",
+          "align": "left"
+        },
+        {
+          "type": "image",
+          "src": "media/p021.png",
+          "width": 0.0,
+          "align": "center"
+        },
+        {
+          "type": "choice",
+          "options": [
+            {
+              "text": "Sơ đồ B",
+              "correct": true,
+              "feedback": "Tách bất đồng bộ không yêu cầu có sóng mang chuẩn"
+            },
+            {
+              "text": "Sơ đồ A",
+              "correct": false,
+              "feedback": "Tách đồng bộ phức tạp hơn nhưng chống nhiễu tốt hơn tách bất đồng bộ"
+            }
+          ],
+          "shuffle": true
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Mạch này là bộ giải điều chế không đồng bộ vì?",
+          "align": "left"
+        },
+        {
+          "type": "image",
+          "src": "media/p022.png",
+          "width": 0.0,
+          "align": "center"
+        },
+        {
+          "type": "choice",
+          "options": [
+            {
+              "text": "Không khôi phục sóng mang ban đầu",
+              "correct": true,
+              "feedback": "Tách sóng bất đồng bộ không dùng sóng mang chuẩn để khôi phục lại thông tin số truyền đi"
+            },
+            {
+              "text": "Khôi phục lại sóng mang ban đầu",
+              "correct": false,
+              "feedback": "Tách sóng bất đồng bộ dùng thông tin về biên độ tín hiệu ASK để khôi phục lại tin tức"
+            }
+          ],
+          "shuffle": true
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Một bộ giải điều chế không đồng bộ dùng một bộ:\n- Bộ chỉnh lưu toàn phần để tách sóng tín hiệu ASK\n- Bộ lọc thông thấp để làm phẳng tín hiệu ra của bộ chỉnh lưu\n- Bộ so sánh điện áp để khôi phục lại tín hiệu ra của bộ lọc thông thấp cho đúng các mức logic.",
+          "align": "left"
+        },
+        {
+          "type": "image",
+          "src": "media/p023.png",
+          "width": 0.0,
+          "align": "center"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Bộ tách sóng không đồng bộ khôi phục lại thông tin số dùng một sóng mang mà tần số và pha giống với sóng mang ban đầu. Đó là sóng mang tái tạo hay là một bản sao của sóng mang ban đầu.",
+          "align": "left"
+        },
+        {
+          "type": "image",
+          "src": "media/p024.png",
+          "width": 0.0,
+          "align": "center"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Khối mạch nào tái tạo lại sóng mang từ tín hiệu thu ASK?",
+          "align": "left"
+        },
+        {
+          "type": "image",
+          "src": "media/p025.png",
+          "width": 0.0,
+          "align": "center"
+        },
+        {
+          "type": "choice",
+          "options": [
+            {
+              "text": "Bộ đồng bộ (SYNCRONIZER)",
+              "correct": true,
+              "feedback": "Mạch SYNCHRONIZER dùng PLL và một mạch dịch pha để tái tạo lại sóng mang"
+            },
+            {
+              "text": "Bộ lọc thông thấp (LPF)",
+              "correct": false,
+              "feedback": "LP FILTER nắn phẳng sóng chỉnh lưu ra"
+            },
+            {
+              "text": "Bộ trộn ( MIXER)",
+              "correct": false,
+              "feedback": "Sóng mang được phát đi là ngõ vào của bộ trộn tần"
+            },
+            {
+              "text": "Bộ so sánh điện áp (VOLT COMP)",
+              "correct": false,
+              "feedback": "VOLT COMP hoàn lại mức logic cho tín hiệu NRZ"
+            }
+          ],
+          "shuffle": true
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Sóng mang tái tạo và tín hiệu ASK được đưa tới đầu vào của bộ trộn. Sự thay đổi biên độ của tín hiệu ASK đầu vào được phát hiện bởi bộ tách sóng không đồng bộ để khôi phục lại tín hiệu NRZ ban đầu.\nHai khối mạch cuối là bộ lọc thông thấp và bộ so sánh điện áp cũng có chức năng như thế trong mạch tách sóng không đồng bộ: bộ lọc thông thấp làm phẳng tín hiệu đầu ra của bộ trộn, bộ so sánh điện áp tạo dạng tín hiệu phù hợp với các mức logic.",
+          "align": "left"
+        },
+        {
+          "type": "image",
+          "src": "media/p026.png",
+          "width": 0.0,
+          "align": "center"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "<b>2. Quy trình, phương pháp thực hành</b>\n- Giáo viên giới thiệu về Panel thí nghiệm Thông tin số 2: thành phần đồng bộ, chức năng của Panel.\n-  Giáo viên giới thiệu vị trí và cấu tạo của mạch điều chế, giải điều chế tín hiệu ASK trên panel thí nghiệm.\n- Học viên tiến hành khảo sát chức năng điều chế tín hiệu ASK trên panel thí nghiệm.\n- Học viên tiến hành khảo sát chức năng giải điều chế tín hiệu ASK trên panel thí nghiệm.\n- Giáo viên nhận xét về buổi thực hành và hướng dẫn viết báo cáo thực hành cho các học viên.",
+          "align": "left"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "<b>III. NỘI DUNG THỰC HÀNH</b>",
+          "align": "center"
+        },
+        {
+          "type": "text",
+          "text": "- Kết nối panel thí nghiệm.\n- Thực hành đo kiểm tra tín hiệu điều chế ASK.\n- Thực hành đo kiểm tra tín hiệu giải điều chế ASK.",
+          "align": "left"
+        },
+        {
+          "type": "text",
+          "text": "<b>IV. TRÌNH TỰ THỰC HÀNH</b>",
+          "align": "center"
+        },
+        {
+          "type": "text",
+          "text": "<b>1. Chuẩn bị thực hành</b>\n- Phòng thí nghiệm (PTN) đảm bảo về nguồn điện, ánh sáng.\n- Đảm bảo panel Thông tin số 2 hoạt động tốt.\n- Đảm bảo đầy đủ đồng bộ phụ kiện đi kèm với panel thí nghiệm.\n- Đảm bảo đồng hồ vạn năng và máy hiện sóng ô-xi-lô hoạt động tốt.",
+          "align": "left"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "<b>2. Tiến hành thực hành</b>\n<b>2.1. Điều chế ASK</b>\nTrong phần thực hành này, học viên sẽ tạo một tín hiệu điều chế ASK từ một tín hiệu NRZ và kiểm tra kết quả bằng máy đo hiện sóng.\n1. Nối dây đo CH1 vào điểm CLK.\n2. Đặt kênh 1 và kênh 2 của máy hiện sóng về 5 V/DIV và 0,5 ms/DIV.\n3. Trong khối ASK/PSK, dùng một cầu nối để lựa chọn chế độ điều chế ASK. Dùng một cầu nối nữa để nối tín hiệu NRZ tới đầu vào mã hoá.",
+          "align": "left"
+        },
+        {
+          "type": "image",
+          "src": "media/p029.png",
+          "width": 0.0,
+          "align": "center"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Xoay núm OFSET hết cỡ ngược chiều đồng hồ và núm BAL về điểm giữa.\nĐây là sơ đồ đơn giản của bộ điều chế ASK trong khối ASK/PSK.\nCác khâu mạch thiết yếu của bộ điều chế ASK như sau:\n- Bộ khuyếch đại tổng\n- Bộ điều chế cân bằng\n- Bộ khuyếch đại đệm",
+          "align": "left"
+        },
+        {
+          "type": "image",
+          "src": "media/p030.png",
+          "width": 0.0,
+          "align": "center"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "4. Nối CH1 tới điểm NRZ và CH2 tới điểm cuối ASK/PSK\nĐặt máy đo ở chế độ đo DC và điều chỉnh về 2 V/DIV.\n Bộ khuyếch đại tổng là một bộ khuyếch đại thuật toán với điều chỉnh bù một chiều.",
+          "align": "left"
+        },
+        {
+          "type": "image",
+          "src": "media/p031.png",
+          "width": 0.0,
+          "align": "center"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "5. Tín hiệu ra của bộ khuyếch đại tổng (CH2) có mức bù:",
+          "align": "left"
+        },
+        {
+          "type": "choice",
+          "options": [
+            {
+              "text": "Trên mức 0 V.",
+              "correct": true,
+              "feedback": "Với núm OFFSET ở mức lớn nhất ngược chiều kim đồng hồ, dạng sóng xấp xỉ 0.4 volts trên vạch 0V"
+            },
+            {
+              "text": "Dưới mức 0 V.",
+              "correct": false,
+              "feedback": "Phải chắc chắn rằng núm OFFSET ở mức lớn nhất ngược chiều kim đồng hồ"
+            }
+          ],
+          "shuffle": true
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "6. Xoay chậm núm OFFSET hết cỡ thuận chiều đồng hồ rồi ngược lại hết cỡ. Mức logic 0 của tín hiệu ra (CH2) thay đổi như thế nào:",
+          "align": "left"
+        },
+        {
+          "type": "choice",
+          "options": [
+            {
+              "text": "Lớn hơn và nhỏ hơn mức 0V",
+              "correct": true,
+              "feedback": "Một điện áp lệch ±dc được cộng thêm vào tín hiệu mã NRZ"
+            },
+            {
+              "text": "Chỉ lớn hơn mức 0V",
+              "correct": false,
+              "feedback": "Khi núm OFFSET ở mức cao nhất theo chiều kim đồng hồ, mức logic 0 ở dưới chuẩn 0V"
+            },
+            {
+              "text": "Chỉ nhỏ hơn mức 0V",
+              "correct": false,
+              "feedback": "Khi núm OFFSET ở mức cao nhất theo chiều kim đồng hồ, mức logic 0 ở dưới chuẩn 0V"
+            }
+          ],
+          "shuffle": true
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "7. Chuyển CH1 tới điểm cuối CARRIER và thay đổi kênh1 đo điện áp AC với 1V/DIV.\n Đầu ra của bộ khuyếch đại bù (CH2) được nối tới một đầu vào của bộ điều chế cân bằng. Đầu còn lại (CH1) là tín hiệu sóng mang mà điện áp lệch của nó được điều khiển bởi núm BAL.",
+          "align": "left"
+        },
+        {
+          "type": "image",
+          "src": "media/p034.png",
+          "width": 0.0,
+          "align": "center"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "fill",
+          "text": "8. Hãy đo biên độ của tín hiệu sóng mang (CH1).\nV<sub>C</sub> =  {{1}} V<sub>pk-pk</sub>\nBộ điều chế cân bằng có chức năng như là một bộ điều chế ASK với đầu ra dương và âm. Bộ điều chế ASK bao gồm sự thay đổi biên độ của sóng mang phù hợp với tín hiệu nhị phân (1 và 0).",
+          "blanks": [
+            {
+              "answer": "1.7",
+              "kind": "number",
+              "tolerance": 0.1
+            }
+          ]
+        },
+        {
+          "type": "image",
+          "src": "media/p035.png",
+          "width": 0.0,
+          "align": "center"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Đây là sơ đồ nguyên lý đơn giản của một vi mạch (IC) điều chế cân bằng với các điện trở ngoài phụ trợ. đầu ra là kết quả của phép nhân sóng mang (CH1) với tín hiệu NRZ (CH2). Mạch điện bao gồm ba khâu chính:\n- Một bộ khuyếch đại vi sai làm việc ở chế độ tuyến tính hay bão hoà.\n- Một bộ khuyếch đại tuyến tính\n- Nguồn dòng kép.",
+          "align": "left"
+        },
+        {
+          "type": "image",
+          "src": "media/p036.png",
+          "width": 0.0,
+          "align": "center"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Các collector đầu ra được nối chéo nhau để nhân đầy đủ dạng sóng với tín hiệu vào. Với tín hiệu NRZ lớn hơn 0,4V, độ tăng ích của đầu ra + hay – là cố định.",
+          "align": "left"
+        },
+        {
+          "type": "image",
+          "src": "media/p037.png",
+          "width": 0.0,
+          "align": "center"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "9. Mức logic 0 lớn hơn 0,4V tại đầu vào (CH2) của bộ điều chế cân bằng?",
+          "align": "left"
+        },
+        {
+          "type": "choice",
+          "options": [
+            {
+              "text": "Đúng",
+              "correct": true,
+              "feedback": "Với núm OFFSET được vặn ngược chiều kim đồng hồ đến hết tầm, một điện áp lệch +dc được cộng vào tín hiệu mã NRZ"
+            },
+            {
+              "text": "Sai",
+              "correct": false,
+              "feedback": "Với núm OFFSET được vặn ngược chiều kim đồng hồ đến hết tầm, mức logic 0 lớn hơn 0.4V"
+            }
+          ],
+          "shuffle": true
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "10.  Chuyển CH1 tới đầu ra – và thay đổi máy đo về 2 V/DIV.",
+          "align": "left"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "11. Tín hiệu ra (CH1) là:",
+          "align": "left"
+        },
+        {
+          "type": "choice",
+          "options": [
+            {
+              "text": "Tín hiệu sóng mang với biên độ không đổi",
+              "correct": true,
+              "feedback": "Tín hiệu ngõ ra là một phiên bản của sóng mang vào"
+            },
+            {
+              "text": "Tín hiệu điều chế biên độ",
+              "correct": false,
+              "feedback": "Với mức logic 0 lớn hơn 0.4V, biên độ ngõ ra bằng một hằng số nhân với sóng mang ngõ vào"
+            }
+          ],
+          "shuffle": true
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Với tín hiệu NRZ nhỏ hơn 0,4V, độ tăng ích của đầu ra + hoặc – là hàm của các tín hiệu đầu vào.\n12. Xoay chậm núm OFFSET thuận chiều đồng hồ để có dạng sóng ra thấy được trên CH1.",
+          "align": "left"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "13. Mức logic 0 NRZ tại đầu vào (CH2) của bộ điều chế cân bằng nhỏ hơn 0,4V?",
+          "align": "left"
+        },
+        {
+          "type": "choice",
+          "options": [
+            {
+              "text": "Đúng",
+              "correct": true,
+              "feedback": "Bây giờ mức thấp của tín hiệu NRZ ở giữa 0 và 0.4 V"
+            },
+            {
+              "text": "Sai",
+              "correct": false,
+              "feedback": "Mức logic 0 giảm khi núm OFFSET được vặn theo chiều kim đồng hồ"
+            }
+          ],
+          "shuffle": true
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "14. Tín hiệu ra (CH1) là:",
+          "align": "left"
+        },
+        {
+          "type": "choice",
+          "options": [
+            {
+              "text": "Một tín hiệu điều chế biên độ",
+              "correct": true,
+              "feedback": "Biên độ của sóng mang ứng với tín hiệu điều chế"
+            },
+            {
+              "text": "Một tín hiệu điều chế tần số",
+              "correct": false,
+              "feedback": "Tần số của sóng mang không đổi"
+            }
+          ],
+          "shuffle": true
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Với tín hiệu điều chế NRZ (CH2) tại mức logic 1, bộ điều chế cân bằng (chế độ bão hoà) nhân tín hiệu sóng mang đầu vào với khoảng chừng 3. Hãy quan sát tín hiệu vào NRZ (CH2) và tín hiệu điều chế  ASK (CH1).",
+          "align": "left"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "15. Trong phép nhân này, mức “1” NRZ tương ứng với:",
+          "align": "left"
+        },
+        {
+          "type": "choice",
+          "options": [
+            {
+              "text": "Phần biên độ lớn của tín hiệu ra ASK",
+              "correct": true,
+              "feedback": "“1” ứng với mức sóng mang lớn nhất"
+            },
+            {
+              "text": "Phần biên độ nhỏ của tín hiệu ra ASK",
+              "correct": false,
+              "feedback": "Bộ điều chế cân bằng (chế độ bão hòa) nhân sóng mang vào 1.8V"
+            }
+          ],
+          "shuffle": true
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Với tín hiệu NRZ tại mức logic 0, bộ điều chế cân bằng (chế độ tuyến tính) cho tín hiệu ra là một hàm của biên độ sóng mang đầu vào và tín hiệu NRZ.\n16. Quan sát mức logic 0 của tín hiệu NRZ gần bằng 0,2 Vdc. Kết quả là phần biên độ nhỏ của tín hiệu ra ASK (CH1) tương ứng với logic 0.",
+          "align": "left"
+        },
+        {
+          "type": "image",
+          "src": "media/p046.png",
+          "width": 0.0,
+          "align": "center"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "17. Nếu mức logic 0 NRZ (CH2) được bù để giảm xuống 0 Vdc, mức 0 của tín hiệu ASK ra tương ứng với:",
+          "align": "left"
+        },
+        {
+          "type": "choice",
+          "options": [
+            {
+              "text": "Không có biên độ sóng mang",
+              "correct": true,
+              "feedback": "Bit 0 ứng với không có sóng mang"
+            },
+            {
+              "text": "Biên độ sóng mang cực đại",
+              "correct": false,
+              "feedback": "Ngõ ra bộ điều chế cân bằng (chế độ tuyến tính) là một hàm theo biên độ sóng mang (1.8Vpk-pk) và tín hiệu điều chế NRZ (0Vdc)"
+            },
+            {
+              "text": "Biên độ sóng mang cực tiểu",
+              "correct": false,
+              "feedback": "Bộ điều chế cân bằng (chế độ tuyến tính) nhân các tín hiệu ngõ vào để được tín hiệu ASK ra"
+            }
+          ],
+          "shuffle": true
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "18. Xoay chậm núm OFFSET để có được dạng sóng ra như hình vẽ.\n19. Nhận xét rằng mức logic 0 NRZ (CH2) không bằng 0Vdc. Một bit 0 tương ứng với một đường thẳng (không có biên độ sóng mang) trong tín hiệu ra ASK (CH1). Sóng mang được bật lên để truyền với mức 1 và tắt đi với mức 0. Kỹ thuật này gọi là khoá tắt mở (OOK).",
+          "align": "left"
+        },
+        {
+          "type": "image",
+          "src": "media/p048.png",
+          "width": 0.0,
+          "align": "center"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "20. Chuyển CH2 tới đầu ra, chuyển CH1 tới điểm + và thay đổi máy đo để đo AC với 2 V/DIV.\nNúm OFFSET được điều chỉnh để điều chế OOK ASK. Núm BAL để ở vị trí giữa. Tín hiệu điều chế ASK thu được từ điểm + của bộ điều chế cân bằng được đưa vào bộ khuyếch đại đệm.",
+          "align": "left"
+        },
+        {
+          "type": "image",
+          "src": "media/p049.png",
+          "width": 0.0,
+          "align": "center"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "21. Quan sát đầu vào của bộ đệm (CH1) và tín hiệu ra (CH2). Phát biểu nào sau đây đúng với bộ khuếch đại đệm?",
+          "align": "left"
+        },
+        {
+          "type": "image",
+          "src": "media/p050.png",
+          "width": 0.0,
+          "align": "center"
+        },
+        {
+          "type": "choice",
+          "options": [
+            {
+              "text": "Sự dịch pha bằng 0",
+              "correct": true,
+              "feedback": "Không có dịch pha"
+            },
+            {
+              "text": "Mức 0 thể hiện bằng sự thay đổi tại đầu ra của bộ đệm",
+              "correct": false,
+              "feedback": "Bộ đệm không thay đổi mức ứng với logic 0"
+            },
+            {
+              "text": "Độ khuyếch đại (độ lợi) xấp xỉ 10.",
+              "correct": false,
+              "feedback": "Độ lợi xấp xỉ 1"
+            }
+          ],
+          "shuffle": true
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "<b>Như vậy:</b>\n- Một bộ khuếch đại tổng và một bộ điều chế cân bằng có thể được sử dụng làm bộ điều chế ASK.\n- Điều chế ASK là sự thay đổi biên độ sóng sin phù hợp với tín hiệu nhị phân (1 hoặc 0).\n- Khoá tắt mở OOK là một trường hợp đặc biệt của điều chế ASK khi sóng mang được bật lên ứng với bit 1 và tắt đi ứng với bit 0.",
+          "align": "left"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "<b>2.2. Giải điều chế tín hiệu ASK</b>\nTrong phần thực hành này, học viên sẽ dùng một bộ tách sóng không đồng bộ để giải điều chế tín hiệu ASK. Học viên sẽ kiểm tra các kết quả bằng một máy đo hiện sóng.",
+          "align": "left"
+        },
+        {
+          "type": "image",
+          "src": "media/p052.png",
+          "width": 0.0,
+          "align": "center"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "1. Trong khối ENCODER, nối CH1 tới điểm CLK.\n2. Đặt máy đo kênh 1 và kênh 2 về 5 V/DIV và 0,5 ms/DIV.\n3. Trên khối mạch MODULATORS, dùng một cầu nối để chọn chế độ điều chế ASK.\nDùng cầu nối thứ hai để nối tín hiệu NRZ tới đầu vào bộ mã hoá.\nXoay núm OFFSET hết tầm ngược chiều đồng hồ. Núm  BAL ở điểm giữa.\n4. Dùng một dây nối đầu ra của khối ASK/PSK tới đầu vào của khối mạch tách sóng không đồng bộ (ASYNC DETECTOR).",
+          "align": "left"
+        },
+        {
+          "type": "image",
+          "src": "media/p053.png",
+          "width": 0.0,
+          "align": "center"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Nối CH1 tới đầu vào của bộ tách sóng không đồng bộ.",
+          "align": "left"
+        },
+        {
+          "type": "image",
+          "src": "media/p054.png",
+          "width": 0.0,
+          "align": "center"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "5. Xoay chậm núm OFFSET để nhận được dạng sóng ra ASK.\nĐây là một sơ đồ nguyên lý đơn giản của bộ tách sóng không đồng bộ trong khối mạch ASYNC DETECTOR.\nNhững thay đổi biên độ trong tín hiệu ASK vào (CH1) được phát hiện bởi mạch tách sóng không đồng bộ để khôi phục lại tín hiệu số ban đầu. Các khâu mạch cần thiết trong bộ tách sóng ASK là:\n- Bộ chỉnh lưu toàn phần\n- Bộ lọc thông thấp\n- Bộ so sánh điện áp.",
+          "align": "left"
+        },
+        {
+          "type": "image",
+          "src": "media/p055.png",
+          "width": 0.0,
+          "align": "center"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "6. Nối CH2 tới điểm D của bộ chỉnh lưu toàn phần (FWR). Bộ chỉnh lưu được hình thành từ hai bộ khuyếch đại thuật toán.",
+          "align": "left"
+        },
+        {
+          "type": "image",
+          "src": "media/p056.png",
+          "width": 0.0,
+          "align": "center"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "7. So sánh dạng sóng đầu vào (CH1) và đầu ra (CH2) của bộ opamp thứ nhất. Chức năng của bộ opamp này là:",
+          "align": "left"
+        },
+        {
+          "type": "choice",
+          "options": [
+            {
+              "text": "Chỉnh lưu một bán kỳ",
+              "correct": true,
+              "feedback": "Mạch này là bộ chỉnh lưu bán sóng đảo"
+            },
+            {
+              "text": "Chỉnh lưu toàn phần",
+              "correct": false,
+              "feedback": "Chỉ có một nửa sóng sin ASK có mặt ở ngõ ra D"
+            }
+          ],
+          "shuffle": true
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Bộ opamp thứ hai như một bộ cộng cho phép xác định tỷ lệ hai đầu vào trước khi cộng. Đầu ra của bộ chỉnh lưu bán phần (CH2) được nối tới một đầu vào của bộ cộng chia thang. Đầu vào còn lại được nối với tín hiệu điều chế ASK (CH1).\n8. Chuyển đầu đo CH1 tới đầu ra của bộ cộng. Điều chỉnh núm BAL trong khối MODULATORS cho đến khi có các đỉnh ra.Tín hiệu ra là dương trong thời gian đỉnh âm lớn của tín hiệu V<sub>D</sub> (CH2).",
+          "align": "left"
+        },
+        {
+          "type": "image",
+          "src": "media/p058.png",
+          "width": 0.0,
+          "align": "center"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "9. Chuyển CH2 tới đầu vào FWR và thay đổi máy đo về 0,5 ms/DIV.\n10. Quan sát dạng sóng đầu vào (CH1) và đầu ra (CH2).",
+          "align": "left"
+        },
+        {
+          "type": "image",
+          "src": "media/p059.png",
+          "width": 0.0,
+          "align": "center"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Mạch FWR là?",
+          "align": "left"
+        },
+        {
+          "type": "choice",
+          "options": [
+            {
+              "text": "Các đỉnh điều chế dương thay đổi tại tần số sóng mang gấp đôi tần số của tín hiệu sóng mang đầu vào.",
+              "correct": true,
+              "feedback": "FWR chỉnh lưu ASK để tạo ra các đỉnh dc thay đổi tại tần số gấp đôi tốc độ sóng mang ASK"
+            },
+            {
+              "text": "Các đỉnh điều chế dương thay đổi",
+              "correct": false,
+              "feedback": "Ngõ ra FWR ở tại tần số gấp đôi tần số sóng mang"
+            },
+            {
+              "text": "Các đỉnh điều chế âm thay đổi tại tần số sóng mang gấp đôi tần số của tín hiệu sóng mang đầu vào",
+              "correct": false,
+              "feedback": "Các đỉnh không âm"
+            }
+          ],
+          "shuffle": true
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Đầu ra FWR được đưa vào mạch lọc thông thấp (LPF). Bộ lọc thông thấp sẽ là phẳng các đỉnh điều chế về mức điện áp phù hợp với dữ liệu mã hoá NRZ ban đầu.",
+          "align": "left"
+        },
+        {
+          "type": "image",
+          "src": "media/p061.png",
+          "width": 0.0,
+          "align": "center"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Đây là một vi mạch tích hợp, một mạch lọc thông thấp thay đổi điện dung. Kỹ thuật thay đổi điện dung loại trừ các phần tử ngoài và cho phép có một tần số cắt điều hưởng được bằng xung clock.",
+          "align": "left"
+        },
+        {
+          "type": "image",
+          "src": "media/p062.png",
+          "width": 0.0,
+          "align": "center"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Không như bình thường, một bộ lọc LPF tích cực, phần tử trở kháng trong bộ lọc LPF thay đổi điện dung được thay thế bằng một tụ điện mà nó được thay đổi theo tần số clock.",
+          "align": "left"
+        },
+        {
+          "type": "image",
+          "src": "media/p063.png",
+          "width": 0.0,
+          "align": "center"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Tần số cắt bằng tần số clock (f<sub>CLK</sub>) chia cho 50.",
+          "align": "left"
+        },
+        {
+          "type": "image",
+          "src": "media/p064.png",
+          "width": 0.0,
+          "align": "center"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "fill",
+          "text": "11. Xác định tần số cắt khi tần số clock bằng 76,8 kHz.\nf<sub>C</sub> = {{1}} kHz.",
+          "blanks": [
+            {
+              "answer": "1.536",
+              "kind": "number",
+              "tolerance": 0.0
+            }
+          ]
+        },
+        {
+          "type": "image",
+          "src": "media/p065.png",
+          "width": 0.0,
+          "align": "center"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Với tần số cắt bằng 1,5 kHz, thành phần tần số cao (5 kHz) của tín hiệu sau chỉnh lưu được lọc bỏ trong khi tín hiệu đường bao (600 Hz) được cho qua tới đầu ra của bộ lọc.\n12. Nối CH2 tới tín hiệu NRZ ban đầu trong khối mạch MODULATORS.",
+          "align": "left"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "13. Tín hiệu NRZ ban đầu (CH2) và tín hiệu NRZ khôi phục (CH1) có cùng mức điện áp hay không?",
+          "align": "left"
+        },
+        {
+          "type": "choice",
+          "options": [
+            {
+              "text": "Không",
+              "correct": true,
+              "feedback": "Ngõ  ra LP FILTER không có mức logic 5V"
+            },
+            {
+              "text": "Có",
+              "correct": false,
+              "feedback": "So sánh mức điện áp của hai tín hiệu"
+            }
+          ],
+          "shuffle": true
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Đầu ra bộ lọc thông thấp được đưa tới đầu vào bộ so sánh điện áp (VOLT COMP). Bộ so sánh sẽ tái tạo lại tín hiệu NRZ từ đầu ra bộ lọc thông thấp theo mức logic 5 V.\nĐây là một sơ đồ đơn giản của bộ so sánh điện áp dùng khối VOLT COMP. Một điện áp tham chiếu được cung cấp bởi khối POSITIVE SUPPLY và được đưa vào đầu vào “- “, đầu ra của bộ lọc thông thấp được đưa vào đầu “+” của bộ so sánh. Đầu ra bộ so sánh cho ra  mức logic thấp 0V khi tín hiệu từ bộ lọc thông thấp nhỏ hơn điện áp tham chiếu, và cho ra mức logic cao 5V khi tín hiệu từ bộ lọc thông thấp lớn hơn điện áp tham chiếu.",
+          "align": "left"
+        },
+        {
+          "type": "image",
+          "src": "media/p068.png",
+          "width": 0.0,
+          "align": "center"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Trạng thái của bán dẫn ra như thế nào khi đầu ra của bộ so sánh điện áp có logic cao?",
+          "align": "left"
+        },
+        {
+          "type": "choice",
+          "options": [
+            {
+              "text": "Tắt",
+              "correct": true,
+              "feedback": "Transistor tắt"
+            },
+            {
+              "text": "Mở",
+              "correct": false,
+              "feedback": "Ngõ ra của bộ so sánh là 0V (logic thấp) khi transistor mở"
+            }
+          ],
+          "shuffle": true
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Chuyển CH1 tới đầu ra của khối VOLT COMP. Điều chỉnh núm POSITIVE ngược chiều đồng hồ cho tới khi đầu ra bộ so sánh điện áp có dạng tín hiệu tương tự như tín hiệu trên CH2. Học viên có thể đo điện áp tham chiếu từ điểm đo trên panel thí nghiệm.\n14. Chuyển CH2 tới đầu vào của khối VOLT COMP.",
+          "align": "left"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "15. Bộ so sánh điện áp tạo ra mức logic 5V tới đầu ra bộ lọc thông thấp?",
+          "align": "left"
+        },
+        {
+          "type": "choice",
+          "options": [
+            {
+              "text": "Đúng",
+              "correct": true,
+              "feedback": "Swing điện áp ra của bộ so sánh áp ở giữa 0 và 5Vdc"
+            },
+            {
+              "text": "Sai",
+              "correct": false,
+              "feedback": "Đo các mức điện áp tại ngõ ra bộ so sánh điện áp và so sánh với mức logic 5V"
+            }
+          ],
+          "shuffle": true
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Trong phần tiếp theo, học viên dùng một bộ tách sóng đồng bộ để giải điều chế tín hiệu ASK và kiểm tra kết quả bằng máy đo hiện sóng.\n16. Trong khối ENCODER, nối CH1 tới điểm CLK.\n17. Đặt thang đo kênh 1 và kênh 2 về 5 V/DIV và 0,5 ms/DIV.",
+          "align": "left"
+        },
+        {
+          "type": "image",
+          "src": "media/p072.png",
+          "width": 0.0,
+          "align": "center"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "18. Trên khối mạch MODULATORS, dùng một cầu nối để chọn chế độ điều chế ASK.\n Dùng cầu nối thứ hai để nối tín hiệu NRZ đầu vào. Vặn núm OFFSET hết tầm ngược chiều đồng hồ.\n19. Dùng một dây nối từ đầu ra của khối ASK/PSK tới đầu vào của khối mạch SYNC DETECTOR",
+          "align": "left"
+        },
+        {
+          "type": "image",
+          "src": "media/p073.png",
+          "width": 0.0,
+          "align": "center"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "20. Trên khối mạch SYNC DETECTOR, dùng ba cầu nối như hình vẽ.\n21. Nối CH1 tới đầu vào của khối tách sóng đồng bộ.\n22. Trên khối ASK/PSK, điều chỉnh núm OFFSET và núm BAL để biên độ nhỏ của tín hiệu ASK khoảng 0,5 V<sub>pk-pk</sub>\n23. Chuyển CH1 tới điểm NRZ, CH2 tới điểm A/P.\n24. Điều chỉnh BAL POT trên khối MIXER.",
+          "align": "left"
+        },
+        {
+          "type": "image",
+          "src": "media/p074.png",
+          "width": 0.0,
+          "align": "center"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "25. Chuyển CH2 tới đầu ra so sánh điện áp của khối  SYNC DETECTOR.\nĐiều chỉnh núm NEGATIVE SUPPLY trên mặt Panel để khôi phục tín hiệu NRZ tại đầu ra của SYNC DETECTOR.\nLúc này bộ tách sóng không đồng bộ đã được khoá với tín hiệu ASK vào.\nĐây là sơ đồ khối của bộ SYNC DETECTOR trên bo mạch.",
+          "align": "left"
+        },
+        {
+          "type": "image",
+          "src": "media/p075.png",
+          "width": 0.0,
+          "align": "center"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Sự thay đổi biên độ của tín hiệu ASK được phát hiện bởi mạch tách sóng đồng bộ để khôi phục:",
+          "align": "left"
+        },
+        {
+          "type": "choice",
+          "options": [
+            {
+              "text": "Tín hiệu NRZ",
+              "correct": true,
+              "feedback": "NRZ gốc dùng để điều chế sóng mang ASK được khôi phục lại"
+            },
+            {
+              "text": "Tín hiệu sóng mang",
+              "correct": false,
+              "feedback": "Sóng mang được khôi phục bởi mạch đồng bộ để tách ra tín hiệu NRZ gốc"
+            },
+            {
+              "text": "Tín hiệu ASK",
+              "correct": false,
+              "feedback": "Tín hiệu ASK là tín hiệu ngõ vào"
+            }
+          ],
+          "shuffle": true
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Các khâu mạch cần thiết của khối SYNC DETECTOR là:\n- Bộ đồng bộ\n- Bộ trộn\n- Bộ lọc thông thấp\n- Bộ so sánh điện áp\nSự tách sóng đồng bộ yêu cầu đầu thu phải tái tạo một bản sao sóng mang ban đầu. Mạch đồng bộ dùng một vòng khoá pha (PLL) và một bộ dịch pha để tái tạo tín hiệu sóng mang.\n26. Chuyển CH1 tới đầu vào SYNC DETECTOR để kiểm tra tín hiệu ASK và chuyển CH2 tới điểm VCO.\nĐây là sơ đồ nguyên lý đơn giản của PLL và khối đồng bộ trên bo mạch. Trong điều kiện khoá, mạch đồng bộ tạo một tần số VCO đồng bộ với tín hiệu ASK đầu vào.\n27. So sánh tần số VCO (CH2) với tần số sóng mang của tín hiệu ASK (CH1).",
+          "align": "left"
+        },
+        {
+          "type": "image",
+          "src": "media/p077.png",
+          "width": 0.0,
+          "align": "center"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "28. Tần số VCO:",
+          "align": "left"
+        },
+        {
+          "type": "choice",
+          "options": [
+            {
+              "text": "Gấp đôi tần số sóng mang ASK",
+              "correct": true,
+              "feedback": "PLL tạo ra một tần số VCO gấp đôi tần số sóng mang của tín hiệu ASK ngõ vào"
+            },
+            {
+              "text": "Bằng  tần số sóng mang ASK",
+              "correct": false,
+              "feedback": "Có hai xung vuông cho mỗi chu kỳ sóng mang"
+            }
+          ],
+          "shuffle": true
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Tín hiệu ASK IN đi qua mạch BIAS AMP tới một đầu vào mạch cộng modul 2 của bộ tách sóng pha (PHASE DET).\nMạch BIAS AMP đảo tín hiệu ASK quay về các mức logic chuẩn +5 V.",
+          "align": "left"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "29. Đầu vào còn lại của mạch XOR nối với:",
+          "align": "left"
+        },
+        {
+          "type": "choice",
+          "options": [
+            {
+              "text": "Tín hiệu VCD",
+              "correct": true,
+              "feedback": "Tín hiệu VCD tại ngõ ra Q của flip-flop loại D bằng một nửa tần số VCO"
+            },
+            {
+              "text": "Tín hiệu VCD -",
+              "correct": false,
+              "feedback": "VCD- là ngõ vào của 0-SHIFTER"
+            },
+            {
+              "text": "Tín hiệu VCO",
+              "correct": false,
+              "feedback": "VCO là ngõ vào xung clock của flip-flop loại D"
+            }
+          ],
+          "shuffle": true
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "30. Chuyển CH2 tới điểm VCD.",
+          "align": "left"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "31. Trong điều kiện khoá, hai đầu vào của mạch XOR:",
+          "align": "left"
+        },
+        {
+          "type": "choice",
+          "options": [
+            {
+              "text": "Bằng nhau về tần số nhưng khác pha.",
+              "correct": true,
+              "feedback": "Hai tín hiệu có tần số bằng nhau và khác pha xấp xỉ 90 độ"
+            },
+            {
+              "text": "Không bằng nhau về tần số và không trùng pha.",
+              "correct": false,
+              "feedback": "Với mỗi dạng sóng, thời gian yêu cầu cho mỗi chu kỳ là bằng nhau"
+            },
+            {
+              "text": "Bằng nhau về tần số và trùng pha.",
+              "correct": false,
+              "feedback": "Tại cạnh chuyển mức của sóng vuông (CH2) sóng sin (CH1) dịch pha xấp xỉ 90 độ"
+            }
+          ],
+          "shuffle": true
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "32. Nối một que đo đồng hồ vạn năng, đặt về chế độ DC tới đầu vào của VCO (VCIN).\nĐiện áp trung bình tại đầu vào của VCO (VCIN) là kết quả của sự lệch pha giữa hai đầu vào của bộ tách sóng pha.",
+          "align": "left"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "fill",
+          "text": "33. Đo điện áp DC tại đầu vào của VCO.\n      VCIN = {{1}} Vdc",
+          "blanks": [
+            {
+              "answer": "2.5",
+              "kind": "number",
+              "tolerance": 0.5
+            }
+          ]
+        },
+        {
+          "type": "image",
+          "src": "media/p084.png",
+          "width": 0.0,
+          "align": "center"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Ta có đồ thị điện áp trung bình của điện áp đầu vào VCO đối với sự lệch pha giữa hai đầu vào của bộ tách sóng pha.",
+          "align": "left"
+        },
+        {
+          "type": "image",
+          "src": "media/p085.png",
+          "width": 0.0,
+          "align": "center"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "34. Giá trị VCIN đo được tương ứng với lượng lệch pha là bao nhiêu?",
+          "align": "left"
+        },
+        {
+          "type": "choice",
+          "options": [
+            {
+              "text": "90<sup>o</sup>",
+              "correct": true,
+              "feedback": "Giá trị VCIN ứng với độ lệch pha 90<sup>o</sup>"
+            },
+            {
+              "text": "0<sup>o</sup>",
+              "correct": false,
+              "feedback": "Nếu bạn đo được 0 Vdc, độ lệch pha là 0<sup>o</sup>"
+            },
+            {
+              "text": "180<sup>o</sup>",
+              "correct": false,
+              "feedback": "Nếu bạn đo được 5 Vdc, độ lệch pha là 180<sup>o</sup>"
+            }
+          ],
+          "shuffle": true
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "35. Giá trị CVIN đo được có thể thay đổi nếu tín hiệu sóng mang ASK tăng hoặc giảm một chút về tần số?",
+          "align": "left"
+        },
+        {
+          "type": "choice",
+          "options": [
+            {
+              "text": "Đúng",
+              "correct": true,
+              "feedback": "Thay đổi ở VCIN sẽ hiệu chỉnh VCO với bất kỳ sự không tương thích nào của tần số giữa tín hiệu ASK IN và VCD"
+            },
+            {
+              "text": "Sai",
+              "correct": false,
+              "feedback": "Trong điều kiện khóa của PLL, bất kỳ sự thay đổi nhỏ nào ở tần số của tín hiệu ASK IN sẽ có sự thay đổi pha ở ngõ vào bộ tách pha"
+            }
+          ],
+          "shuffle": true
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Trong điều kiện khoá, PLL tái tạo lại một tín hiệu VCD có tần số bằng với tần số tín hiệu ASK nhưng lệch pha 90<sup>o</sup>. Mạch XOR sẽ khử sự lệch pha này để tái tạo một bản sao sóng mang ASK.\n36. Chuyển CH1 tới điểm VCO và CH2 tới điểm VCD.\n37. Quan sát và so sánh hai tín hiệu vào này (đưa vào mạch dịch pha).",
+          "align": "left"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "38. Thông qua hoạt động của mạch XOR, tần số của tín hiệu ra sẽ bằng với:",
+          "align": "left"
+        },
+        {
+          "type": "choice",
+          "options": [
+            {
+              "text": "Tín hiệu VCD",
+              "correct": true,
+              "feedback": "Tần số sóng mang được phát lại bằng với tần số của tín hiệu VCD-"
+            },
+            {
+              "text": "Tín hiệu VCO",
+              "correct": false,
+              "feedback": "Tín hiệu VCO có tần số gấp đôi tần số tín hiệu ngõ vào"
+            }
+          ],
+          "shuffle": true
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "39. Chuyển CH1 tới điểm 90<sup>o</sup> và so sánh dạng sóng. Lưu ý rằng dạng sóng đầu ra (CH1) được dịch 90<sup>o</sup> từ dạng sóng VCD (CH2).",
+          "align": "left"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "40. Chuyển CH2 tới điểm tín hiệu ASK IN. Đầu ra bộ dịch pha (CH1) có tần số bằng và",
+          "align": "left"
+        },
+        {
+          "type": "choice",
+          "options": [
+            {
+              "text": "Trùng pha với tín hiệu sóng mang ASK (CH2)",
+              "correct": true,
+              "feedback": "Bộ tạo đồng bộ dùng PLL và PHASE SHIFTER để tái tạo lại sóng mang ASK"
+            },
+            {
+              "text": "Khác pha với tín hiệu sóng mang ASK (CH2)",
+              "correct": false,
+              "feedback": "Dùng kết nối ac, chuẩn cả hai kênh bằng vạch ngang trung tâm. Lưu ý rằng cả hai dạng sóng có tần số bằng nhau với độ dịch pha zero"
+            }
+          ],
+          "shuffle": true
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "41. Chuyển CH2 tới đầu ra của mạch đồng bộ. Đặt CH2 về 100 mv/DIV.",
+          "align": "left"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "42. Bộ dịch mức đã đảo tín hiệu?",
+          "align": "left"
+        },
+        {
+          "type": "choice",
+          "options": [
+            {
+              "text": "Sai",
+              "correct": true,
+              "feedback": "LEVEL SHIFTER chỉ làm suy giảm tín hiệu để ngăn ngừa sự quá kích của tầng kế tiếp (bộ trộn tần)"
+            },
+            {
+              "text": "Đúng",
+              "correct": false,
+              "feedback": "Dùng kết nối ac, chuẩn cả hai kênh ở vạch ngang trung tâm. Lưu ý rằng cả hai dạng sóng có tần số bằng nhau và dịch pha zero"
+            }
+          ],
+          "shuffle": true
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Tín hiệu sóng mang tái tạo và tín hiệu ASK được đưa vào bộ trộn.",
+          "align": "left"
+        },
+        {
+          "type": "image",
+          "src": "media/p094.png",
+          "width": 0.0,
+          "align": "center"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "43. Chuyển CH1 vào điểm ASK vào, CH2 tới đầu vào kia của bộ trộn.\nĐây là sơ đồ nguyên lý đơn giản của bộ trộn.\nTín hiệu ra từ bộ điều chế cân bằng được khuyếch đại vi sai bởi một bộ khuyếch đại thuật toán để tăng hệ số khuyếch đại của mạch.\nBộ trộn là một bộ điều chế cân bằng mà tín hiệu ra bao gồm tổng và các thành phần tần số sai lệch.\nBiên độ ra là một hàm kết quả của hai biên độ tín hiệu vào.",
+          "align": "left"
+        },
+        {
+          "type": "image",
+          "src": "media/p095.png",
+          "width": 0.0,
+          "align": "center"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "44. Tần số ra của bộ điều chế như thế nào?",
+          "align": "left"
+        },
+        {
+          "type": "choice",
+          "options": [
+            {
+              "text": "Là tổng của hai tín hiệu",
+              "correct": true,
+              "feedback": "Tần số ngõ ra gấp đôi tần số ngõ vào"
+            },
+            {
+              "text": "Là sự sai lệch của hai tín hiệu",
+              "correct": false,
+              "feedback": "Khi hai tín hiệu có tần số bằng nhau, tần số hiệu giảm tới zero"
+            },
+            {
+              "text": "Là tổng và sai lệch của hai tín hiệu",
+              "correct": false,
+              "feedback": "Khi hai tín hiệu có tần số bằng nhau, tần số hiệu giảm tới zero"
+            }
+          ],
+          "shuffle": true
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "45. Biên độ sóng đầu ra:",
+          "align": "left"
+        },
+        {
+          "type": "choice",
+          "options": [
+            {
+              "text": "Biến đổi theo tín hiệu ASK.",
+              "correct": true,
+              "feedback": "Tín hiệu ngõ ra  sẽ theo độ lệch trong tín hiệu ASK"
+            },
+            {
+              "text": "Không đổi",
+              "correct": false,
+              "feedback": "Biên độ ngõ ra là hàm theo tích của biên độ các tín hiệu ngõ vào"
+            }
+          ],
+          "shuffle": true
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "46. Chuyển CH2 tới đầu ra của bộ MIXER.",
+          "align": "left"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "47. Dạng sóng đầu ra thể hiện là:\nĐầu ra của bộ trộn được đưa vào bộ lọc thông thấp (LPF).",
+          "align": "left"
+        },
+        {
+          "type": "choice",
+          "options": [
+            {
+              "text": "Tín hiệu chỉnh lưu toàn phần",
+              "correct": true
+            },
+            {
+              "text": "Tín hiệu chỉnh lưu nửa chu kỳ",
+              "correct": false,
+              "feedback": "Bộ chỉnh lưu bán chu kỳ không gấp đôi tần số"
+            }
+          ],
+          "shuffle": true
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "48. Chuyển CH1 tới điểm NRZ và CH2 tới đầu ra của bộ lọc thông thấp.",
+          "align": "left"
+        },
+        {
+          "type": "image",
+          "src": "media/p100.png",
+          "width": 0.0,
+          "align": "center"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "49. Bộ lọc thông thấp làm phẳng các đỉnh DC của mạch trộn về mức phù hợp với dữ liệu mã hoá NRZ?",
+          "align": "left"
+        },
+        {
+          "type": "choice",
+          "options": [
+            {
+              "text": "Đúng",
+              "correct": true,
+              "feedback": "LP FILTER nắm phẳng các đỉnh DC thành các mức điện áp ứng với dữ liệu mã hóa NRZ gốc"
+            },
+            {
+              "text": "Sai",
+              "correct": false
+            }
+          ],
+          "shuffle": true
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Đầu ra của bộ lọc thông thấp được đưa vào bộ so sánh điện áp (VOLT COMP). Điện áp tham chiếu cho bộ so sánh có thể đo trên điểm đo (V-COM).",
+          "align": "left"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "50. Chuyển CH2 tới đầu ra của bộ so sánh điện áp. Bộ so sánh điện áp khôi phục lại tín hiệu dữ liệu dạng mã NRZ từ đầu ra bộ lọc thông thấp về dạng:",
+          "align": "left"
+        },
+        {
+          "type": "choice",
+          "options": [
+            {
+              "text": "Tín hiệu đơn cực",
+              "correct": true,
+              "feedback": "Bộ so sánh điện áp trả lại ngõ ra ở mức logic 5V"
+            },
+            {
+              "text": "Tín hiệu lưỡng cực.",
+              "correct": false,
+              "feedback": "Mức tín hiệu không ở trên hay ở dưới chuẩn 0V"
+            }
+          ],
+          "shuffle": true
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "<b>Như vậy:</b>\n- Tín hiệu ASK có thể được giải điều chế (tách sóng) đồng bộ hoặc không đồng bộ.\n- Tách sóng không đồng bộ có độ phức tạp ít hơn tách sóng đồng bộ bởi vì không dùng sóng mang tham chiếu để khôi phục thông tin số.\n- Tách sóng đồng bộ dùng một sóng mang tham chiếu có tần số và pha trùng với sóng mang ASK ban đầu.\n- Một bộ tách sóng không đồng bộ dùng một bộ chỉnh lưu toàn phần, một bộ lọc thông thấp và một bộ so sánh điện áp.\n- Bộ tách sóng đồng bộ dùng một mạch đồng bộ, một bộ trộn, một bộ lọc thông thấp và một bộ so sánh điện áp.\nTrong mạch trộn điều chế cân bằng, tần số ra bằng tổng của các tín hiệu đầu vào khi chúng cùng tần số và trùng pha.",
+          "align": "left"
+        }
+      ]
+    }
+  ],
+  "test": {
+    "pick": 0,
+    "questions": [
+      {
+        "blocks": [
+          {
+            "type": "text",
+            "text": "1. Trong bộ tách sóng ASK không đồng bộ, mạch nào cho ra các đỉnh dc biến đổi tại các tần số gấp đôi tần số sóng mang ASK?",
+            "align": "left"
+          },
+          {
+            "type": "image",
+            "src": "media/t002.png",
+            "width": 0.0,
+            "align": "center"
+          },
+          {
+            "type": "choice",
+            "options": [
+              {
+                "text": "Mạch B",
+                "correct": true,
+                "feedback": "Mạch này cho ra một tín hiệu được chỉnh lưu toàn sóng"
+              },
+              {
+                "text": "Mạch A",
+                "correct": false,
+                "feedback": "Mạch này cho ra một tín hiệu được chỉnh lưu bán sóng"
+              },
+              {
+                "text": "Mạch C",
+                "correct": false,
+                "feedback": "Mạch này là một lọc thông thấp"
+              },
+              {
+                "text": "Mạch D",
+                "correct": false,
+                "feedback": "Mạch này là bộ so sánh điện áp"
+              }
+            ],
+            "shuffle": true
+          }
+        ]
+      },
+      {
+        "blocks": [
+          {
+            "type": "text",
+            "text": "2. Trong mạch tách sóng không đồng bộ ASK, tín hiệu nào được đưa ra từ bộ lọc thông thấp?",
+            "align": "left"
+          },
+          {
+            "type": "image",
+            "src": "media/t003.png",
+            "width": 0.0,
+            "align": "center"
+          },
+          {
+            "type": "choice",
+            "options": [
+              {
+                "text": "Tín hiệu NRZ khôi phục",
+                "correct": true,
+                "feedback": "Ngõ ra của LPF ứng  với   dữ liệu mã NRZ gốc nhưng không có mức 5V"
+              },
+              {
+                "text": "Sóng mang tái tạo",
+                "correct": false,
+                "feedback": "Sóng mang được tái tạo không được dùng trong mạch tách sóng bất đồng bộ"
+              },
+              {
+                "text": "Tín hiệu chỉnh lưu toàn sóng",
+                "correct": false,
+                "feedback": "Tín hiệu FWR là ngõ vào của LPF"
+              },
+              {
+                "text": "Tín hiệu đã điều chế ASK",
+                "correct": false,
+                "feedback": "Tín hiệu được điều chế ASK là ngõ vào mạch FWR"
+              }
+            ],
+            "shuffle": true
+          }
+        ]
+      },
+      {
+        "blocks": [
+          {
+            "type": "text",
+            "text": "3. Với mạch đồng bộ trong điều kiện khoá, mạch PLL tạo một tần số VCO mà:",
+            "align": "left"
+          },
+          {
+            "type": "choice",
+            "options": [
+              {
+                "text": "Gấp đôi tần số sóng mang ASK",
+                "correct": true,
+                "feedback": "PLL tạo ra một tần số VCO gấp đôi tần số sóng mang được điều chế ASK"
+              },
+              {
+                "text": "Cùng pha với tần số sóng mang ASK",
+                "correct": false,
+                "feedback": "Hai tín hiệu không có tần số bằng nhau"
+              },
+              {
+                "text": "Giống với tần số sóng mang ASK",
+                "correct": false,
+                "feedback": "Flip-flop loại D chia tần số VCO để tương ứng với tần số được điều chế ASK"
+              },
+              {
+                "text": "Không đồng bộ với tần số sóng mang ASK",
+                "correct": false
+              }
+            ],
+            "shuffle": true
+          }
+        ]
+      },
+      {
+        "blocks": [
+          {
+            "type": "text",
+            "text": "4. Tại mạch tách sóng đồng bộ ASK khoá pha trên bo mạch, hai đầu vào của bộ tách sóng pha là:",
+            "align": "left"
+          },
+          {
+            "type": "choice",
+            "options": [
+              {
+                "text": "Cùng tần số nhưng lệch pha khoảng 90<sup>o</sup>",
+                "correct": true,
+                "feedback": "Hai tín hiệu vào có tần số bằng nhau và lệch pha khoảng 90<sup>o</sup>"
+              },
+              {
+                "text": "Cùng tần số và cùng pha",
+                "correct": false,
+                "feedback": "Trong điều kiện khóa, hai tín hiệu ngõ vào không cùng pha"
+              },
+              {
+                "text": "Không cùng tần số",
+                "correct": false,
+                "feedback": "Trong điều kiện khóa, mạch PLL đồng bộ với sóng mang được điều chế ASK"
+              },
+              {
+                "text": "Cùng tần số nhưng lệch pha 180<sup>o</sup>",
+                "correct": false,
+                "feedback": "Hai tín hiệu có tần số bằng nhau nhưng không lệch pha 180<sup>o</sup>"
+              }
+            ],
+            "shuffle": true
+          }
+        ]
+      },
+      {
+        "blocks": [
+          {
+            "type": "text",
+            "text": "5. Đây là sơ đồ nguyên lý đơn giản của mạch trộn dùng trong bộ tách sóng đồng bộ trên bo mạch. Tần số ra là bao nhiêu khi tần số sóng mang ASK IN bằng 3 kHz?",
+            "align": "left"
+          },
+          {
+            "type": "image",
+            "src": "media/t006.png",
+            "width": 0.0,
+            "align": "center"
+          },
+          {
+            "type": "choice",
+            "options": [
+              {
+                "text": "6 kHz",
+                "correct": true
+              },
+              {
+                "text": "54.7 kHz",
+                "correct": false,
+                "feedback": "Tần số ngõ ra không bằng căn bậc hai của tần số sóng mang"
+              },
+              {
+                "text": "3 kHz",
+                "correct": false,
+                "feedback": "Sóng mang bị triệt bằng cách điều chỉnh núm BAL"
+              },
+              {
+                "text": "9 kHz",
+                "correct": false,
+                "feedback": "Tần số ngõ ra không bằng bình phương của tần số sóng mang"
+              }
+            ],
+            "shuffle": true
+          }
+        ]
+      },
+      {
+        "blocks": [
+          {
+            "type": "text",
+            "text": "6. Sự thay đổi nào được phát hiện trong một tín hiệu ASK để khôi phục tín hiệu số ban đầu?",
+            "align": "left"
+          },
+          {
+            "type": "image",
+            "src": "media/t007.png",
+            "width": 0.0,
+            "align": "center"
+          },
+          {
+            "type": "choice",
+            "options": [
+              {
+                "text": "Pha",
+                "correct": true
+              },
+              {
+                "text": "Tần số",
+                "correct": false
+              },
+              {
+                "text": "Biên độ",
+                "correct": false
+              },
+              {
+                "text": "Tần số và biên độ.",
+                "correct": false
+              }
+            ],
+            "shuffle": true
+          }
+        ]
+      },
+      {
+        "blocks": [
+          {
+            "type": "text",
+            "text": "7. Mạch đồng bộ tạo một sóng mang tham khảo",
+            "align": "left"
+          },
+          {
+            "type": "image",
+            "src": "media/t008.png",
+            "width": 0.0,
+            "align": "center"
+          },
+          {
+            "type": "choice",
+            "options": [
+              {
+                "text": "Cùng tần số và cùng pha với sóng mang điều chế  ASK",
+                "correct": true
+              },
+              {
+                "text": "Chỉ có cùng tần số với sóng mang điều chế  ASK",
+                "correct": false
+              },
+              {
+                "text": "Có biên độ giống với sóng mang điều chế  ASK",
+                "correct": false
+              },
+              {
+                "text": "Cả b. và c.",
+                "correct": false
+              }
+            ],
+            "shuffle": true
+          }
+        ]
+      },
+      {
+        "blocks": [
+          {
+            "type": "text",
+            "text": "8. Trong điều chế ASK, bit 0 nhị phân được biểu diễn như thế nào?",
+            "align": "left"
+          },
+          {
+            "type": "image",
+            "src": "media/t009.png",
+            "width": 0.0,
+            "align": "center"
+          },
+          {
+            "type": "choice",
+            "options": [
+              {
+                "text": "Biên độ sóng mang lớn hơn so với biên độ bít 1",
+                "correct": true
+              },
+              {
+                "text": "Không có sóng mang",
+                "correct": false
+              },
+              {
+                "text": "Biên độ sóng mang nhỏ hơn so với biên độ bít 1",
+                "correct": false
+              },
+              {
+                "text": "Cả b. và c.",
+                "correct": false
+              }
+            ],
+            "shuffle": true
+          }
+        ]
+      },
+      {
+        "blocks": [
+          {
+            "type": "text",
+            "text": "9. Dạng sóng nào trên hình vẽ bên là tín hiệu ASK?",
+            "align": "left"
+          },
+          {
+            "type": "image",
+            "src": "media/t010.png",
+            "width": 0.0,
+            "align": "center"
+          },
+          {
+            "type": "choice",
+            "options": [
+              {
+                "text": "A",
+                "correct": true
+              },
+              {
+                "text": "B",
+                "correct": false
+              },
+              {
+                "text": "C",
+                "correct": false
+              },
+              {
+                "text": "D",
+                "correct": false
+              }
+            ],
+            "shuffle": true
+          }
+        ]
+      },
+      {
+        "blocks": [
+          {
+            "type": "text",
+            "text": "10. Một bộ tách súng ASK đồng bộ tối thiểu phải dựng những mạch nào?",
+            "align": "left"
+          },
+          {
+            "type": "choice",
+            "options": [
+              {
+                "text": "Bộ tách súng toàn phần, bộ lọc, bộ so sánh",
+                "correct": true
+              },
+              {
+                "text": "Bộ đồng bộ, bộ trộn, bộ lọc, bộ so sánh",
+                "correct": false
+              },
+              {
+                "text": "Bộ tách sóng toàn phần, bộ trộn, bộ lọc, bộ so sánh",
+                "correct": false
+              },
+              {
+                "text": "Bộ đồng bộ, bộ lọc, bộ so sánh",
+                "correct": false
+              }
+            ],
+            "shuffle": true
+          }
+        ]
+      },
+      {
+        "blocks": [
+          {
+            "type": "text",
+            "text": "11. Trong bộ tách súng ASK không đồng bộ, dạng sóng nào có thể tìm thấy tại đầu ra của bộ lọc thông thấp?",
+            "align": "left"
+          },
+          {
+            "type": "image",
+            "src": "media/t012.png",
+            "width": 0.0,
+            "align": "center"
+          },
+          {
+            "type": "choice",
+            "options": [
+              {
+                "text": "A",
+                "correct": true
+              },
+              {
+                "text": "B",
+                "correct": false
+              },
+              {
+                "text": "C",
+                "correct": false
+              },
+              {
+                "text": "D",
+                "correct": false
+              }
+            ],
+            "shuffle": true
+          }
+        ]
+      },
+      {
+        "blocks": [
+          {
+            "type": "text",
+            "text": "12. Tín hiệu ASK nào thể hiện  Manchesster?",
+            "align": "left"
+          },
+          {
+            "type": "image",
+            "src": "media/t013.png",
+            "width": 0.0,
+            "align": "center"
+          },
+          {
+            "type": "choice",
+            "options": [
+              {
+                "text": "ASK 1",
+                "correct": true
+              },
+              {
+                "text": "ASK 2",
+                "correct": false
+              },
+              {
+                "text": "ASK 3",
+                "correct": false
+              },
+              {
+                "text": "Không có tín hiệu nào",
+                "correct": false
+              }
+            ],
+            "shuffle": true
+          }
+        ]
+      },
+      {
+        "blocks": [
+          {
+            "type": "text",
+            "text": "13. Một bộ điều chế cân bằng có chức năng như:",
+            "align": "left"
+          },
+          {
+            "type": "image",
+            "src": "media/t014.png",
+            "width": 0.0,
+            "align": "center"
+          },
+          {
+            "type": "choice",
+            "options": [
+              {
+                "text": "Bộ điều chế ASK",
+                "correct": true
+              },
+              {
+                "text": "Bộ trộn",
+                "correct": false
+              },
+              {
+                "text": "Bộ đồng bộ",
+                "correct": false
+              },
+              {
+                "text": "Cả a. và b.",
+                "correct": false
+              }
+            ],
+            "shuffle": true
+          }
+        ]
+      },
+      {
+        "blocks": [
+          {
+            "type": "text",
+            "text": "14. Trong bộ tách sóng đồng bộ, tần số đầu ra của bộ trộn là bao nhiêu khi tần số sóng mang bằng 6 kHz?",
+            "align": "left"
+          },
+          {
+            "type": "choice",
+            "options": [
+              {
+                "text": "6 kHz",
+                "correct": true
+              },
+              {
+                "text": "12 kHz",
+                "correct": false
+              },
+              {
+                "text": "36 kHz",
+                "correct": false
+              },
+              {
+                "text": "77.4 kHz",
+                "correct": false
+              }
+            ],
+            "shuffle": true
+          }
+        ]
+      },
+      {
+        "blocks": [
+          {
+            "type": "text",
+            "text": "15. Hãy lựa chọn một phát biểu đúng theo hình vẽ sau:",
+            "align": "left"
+          },
+          {
+            "type": "image",
+            "src": "media/t016.png",
+            "width": 0.0,
+            "align": "center"
+          },
+          {
+            "type": "choice",
+            "options": [
+              {
+                "text": "ASK 1 và ASK 2 thể hiện các bit nhị phân khác nhau",
+                "correct": true
+              },
+              {
+                "text": "ASK 1 thể hiện mã Manchesster",
+                "correct": false
+              },
+              {
+                "text": "Dãy bit nhị phân thể hiện qua ASK 1 là 10110100",
+                "correct": false
+              },
+              {
+                "text": "ASK 2 thể hiện mã NRZ",
+                "correct": false
+              }
+            ],
+            "shuffle": true
+          }
+        ]
+      }
+    ]
+  }
+}

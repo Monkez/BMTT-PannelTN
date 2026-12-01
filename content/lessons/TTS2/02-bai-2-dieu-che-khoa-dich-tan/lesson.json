@@ -1,0 +1,1943 @@
+{
+  "format": "bmtt-lesson",
+  "version": 2,
+  "title": "Bài 2. Điều chế khóa dịch tần",
+  "pages": [
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "<b>I. MỤC ĐÍCH, YÊU CẦU</b>",
+          "align": "center"
+        },
+        {
+          "type": "text",
+          "text": "<b>1. Mục đích</b>\nSau khi hoàn thành bài thí nghiệm này, học viên sẽ có thể:\n- Mô tả mối quan hệ giữa tín hiệu FSK và tín hiệu điều chế số băng cơ sở.\n- Biết cách dùng một bộ ghép kênh analog để làm bộ điều chế FSK như thế nào.\n- Mô tả phổ tần số của tín hiệu FSK.\n- Khôi phục lại tín hiệu băng cơ sở NRZ từ tín hiệu trên bo mạch thí nghiệm.\n- Giải thích việc làm thế nào để một bộ lọc có thể chuyển một tín hiệu FSK với biên độ thay đổi để thể hiện  tín hiệu băng cơ sở.\n- Giải thích hoạt động của bộ tách sóng đường bao không đồng bộ.\n<b>2. Yêu cầu</b>\n- Học viên đã được trang bị các kiến thức về mạch điện tử.\n- Học viên đã được trang bị các kiến thức về thông tin số, về điều chế và giải điều chế tín hiệu FSK.\n- Học viên đã được trang bị các kiến thức an toàn khi làm việc với các thiết bị điện tử.",
+          "align": "left"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "<b>II. TÓM TẮT LÝ THUYẾT</b>",
+          "align": "center"
+        },
+        {
+          "type": "text",
+          "text": "<b>1. Lý thuyết chung</b>\n<b>1.1. Lý thuyết chung về điều chế FSK</b>\nHầu hết các kênh analog có băng thông không thích hợp cho việc truyền các tín hiệu số băng cơ sở (Baseband).",
+          "align": "left"
+        },
+        {
+          "type": "image",
+          "src": "media/p003.png",
+          "width": 0.0,
+          "align": "center"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Tín hiệu nhận có thể không còn mang thông tin dữ liệu đầu phát. Sự giới hạn băng thông của kênh làm méo những tín hiệu chứa các thành phần tần số ngoài băng thông (Passband).",
+          "align": "left"
+        },
+        {
+          "type": "image",
+          "src": "media/p004.png",
+          "width": 0.0,
+          "align": "center"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Lưu ý rằng hầu hết các thành phần tần số của tín hiệu băng cơ sở đều thấp hơn băng thông của kênh.\nVới việc dùng thêm bộ điều chế và giải điều chế, tín hiệu sóng mang có thể được dùng để tương thích với băng thông của kênh.\nBộ điều chế FSK (Frequency Shift Keying) truyền một tín hiệu sóng mang biểu diễn tín hiệu băng cơ sở. Tín hiệu sóng mang nằm trong băng thông của kênh và nó không bị suy giảm.\nBộ giải điều chế thu tín hiệu sóng mang từ kênh và khôi phục lại tín hiệu số băng cơ sở.",
+          "align": "left"
+        },
+        {
+          "type": "image",
+          "src": "media/p005.png",
+          "width": 0.0,
+          "align": "center"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Tại sao bộ điều chế được sử dụng để truyền tín hiệu số băng cơ sở qua một kênh truyền analog?",
+          "align": "left"
+        },
+        {
+          "type": "choice",
+          "options": [
+            {
+              "text": "Vì tín hiệu băng cơ sở không phù hợp với kênh truyền",
+              "correct": true,
+              "feedback": "Tín hiệu số cơ sở thường đòi hỏi tần số bên ngoài băng thông kênh truyền"
+            },
+            {
+              "text": "Để giữ lại các thành phần ngoài băng thông",
+              "correct": false,
+              "feedback": "Tín hiệu sóng mang vẫn ở bên trong băng thông kênh cơ sở"
+            },
+            {
+              "text": "Để ngăn ngừa việc truy cập trái phép dữ liệu.",
+              "correct": false,
+              "feedback": "Kỹ thuật điều biến chuẩn không cung cấp bảo mật dữ liệu"
+            },
+            {
+              "text": "Để tăng tốc độ Baud của tín hiệu băng cơ sở",
+              "correct": false,
+              "feedback": "Tín hiệu sóng mang được điều chế có tốc độ baud giống với tín hiệu cơ sở"
+            }
+          ],
+          "shuffle": true
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "FSK là một kiểu điều tần (FM)\nBộ điều chế FSK tạo một tín hiệu sóng mang có tần số thay đổi. Tín hiệu điều chế sẽ điều khiển làm thay đổi tànn số của tín hiệu ra. Khác với điều chế analog FM, trong  kỹ thuật FSK, tín hiệu điều chế là tín hiệu số. Tín hiệu sóng mang FSK chuyển đổi giữa hai giá trị tần số do tín hiệu điều chế chế số quyết định.",
+          "align": "left"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Thuộc tính nào của tín hiệu sóng mang thể hiện tín hiệu băng cơ sở?",
+          "align": "left"
+        },
+        {
+          "type": "image",
+          "src": "media/p008.png",
+          "width": 0.0,
+          "align": "center"
+        },
+        {
+          "type": "choice",
+          "options": [
+            {
+              "text": "Tần số",
+              "correct": true,
+              "feedback": "Một tần số của tín hiệu sóng mang trình bày mức thấp và tần số khác trình bày mức cao"
+            },
+            {
+              "text": "Pha",
+              "correct": false,
+              "feedback": "Pha không được điều biến"
+            },
+            {
+              "text": "Biên độ",
+              "correct": false,
+              "feedback": "Biên độ ko được điều biến"
+            },
+            {
+              "text": "Tất cả các đáp án trên",
+              "correct": false
+            }
+          ],
+          "shuffle": true
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "FSK là một kỹ thuật điều chế đơn giản được dùng một cách hiệu quả trong modem thoại tốc độ thấp. Sóng âm thanh có thể dùng để giao tiếp với modem FSK với một máy điện thoại, tuy nhiên kết nối như vậy sẽ làm giảm băng thông của đường thoại và hạn chế tốc độ số liệu ở mức 300 Baud.\nMột modem kết nối trực tiếp bao gồm giao tiếp đường dây cũng như bộ điều chế và giải điều chế FSK. Modem kết nối trực tiếp có thể sử dụng tối đa băng thông kênh thoại, có thể làm việc với tốc độ trên 1200 Baud.",
+          "align": "left"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Điều gì giới hạn tốc độ truyền ở mức 1200 Baud trên đường dây điện thoại?",
+          "align": "left"
+        },
+        {
+          "type": "choice",
+          "options": [
+            {
+              "text": "Băng thông",
+              "correct": true,
+              "feedback": "FSK có thể được dùng ở tốc độ baud cao hơn trên kênh có băng truyền lớn"
+            },
+            {
+              "text": "Giao tiếp âm thanh",
+              "correct": false,
+              "feedback": "Kết nối âm thanh giới hạn FSK ở 300 baud"
+            },
+            {
+              "text": "Giao tiếp trực tiếp",
+              "correct": false,
+              "feedback": "Kết nối trực tiếp làm cho băng thông hệ thống điện thoại bị giới hạn"
+            }
+          ],
+          "shuffle": true
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Một bộ dao động điều khiển bằng điện áp (VCO) sẽ tạo thành bộ FSK khi được  điều chế với một tín hiệu số. VCO sẽ chuyển đổi giữa hai tần số rời rạc khi tín hiệu số chuyển đổi giữa hai mức điện áp rời rạc.\nPanel thí nghiệm thông tin số 2 sử dụng một bộ ghép kênh tương tự để tạo tín hiệu FSK. Tín hiệu số sẽ chọn một trong hai tần số sóng mang.",
+          "align": "left"
+        },
+        {
+          "type": "image",
+          "src": "media/p011.png",
+          "width": 0.0,
+          "align": "center"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Chức năng của bộ ghép kênh tương tự trong bộ điều chế FSK là gì?",
+          "align": "left"
+        },
+        {
+          "type": "choice",
+          "options": [
+            {
+              "text": "Chuyển mạch giữa hai tần số sóng mang.",
+              "correct": true,
+              "feedback": "MUX chuyển mạch giữa hai tần số ngõ vào bằng tín hiệu số"
+            },
+            {
+              "text": "Chuyển mạch tín hiệu số mở hoặc tắt",
+              "correct": false,
+              "feedback": "MUX không ảnh hưởng tín hiệu cơ sở"
+            },
+            {
+              "text": "Chuyển mạch giữa hai biên độ sóng mang.",
+              "correct": false,
+              "feedback": "Biên độ ngõ vào là giống nhau"
+            },
+            {
+              "text": "Dao động giữa hai tần số",
+              "correct": false
+            }
+          ],
+          "shuffle": true
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Tần số của sóng mang dùng để thể hiện trạng thái số, đã được lựa chọn để phù hợp với băng thông của kênh truyền.",
+          "align": "left"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "<b>1.2. Lý thuyết chung về tách sóng không đồng bộ FSK</b>\nBộ giải điều chế FSK khôi phục lại tín hiệu số băng cơ sở bằng cách phát hiện sự thay đổi tần số trong tín hiệu sóng mang FSK.",
+          "align": "left"
+        },
+        {
+          "type": "image",
+          "src": "media/p014.png",
+          "width": 0.0,
+          "align": "center"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Một tín hiệu FSK có chứa hai tín hiệu “khoá mở tắt: OOK”. Hai thành phần tín hiệu OOK có cùng biên độ.",
+          "align": "left"
+        },
+        {
+          "type": "image",
+          "src": "media/p015.png",
+          "width": 0.0,
+          "align": "center"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Hai thành phần tín hiệu OOK có tần số giống nhau?",
+          "align": "left"
+        },
+        {
+          "type": "choice",
+          "options": [
+            {
+              "text": "Đúng",
+              "correct": true,
+              "feedback": "Hai thành phần tín hiệu OOK của tín hiệu sóng mang không cùng tần số"
+            },
+            {
+              "text": "Sai",
+              "correct": false,
+              "feedback": "Một tần số sóng mang biểu diễn mức cao và tần số khác biểu diễn mức thấp"
+            }
+          ],
+          "shuffle": true
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Phổ tần số của tín hiệu FSK là đảo lại của phổ tần được tạo bởi hai thành phần tín hiệu OOK.",
+          "align": "left"
+        },
+        {
+          "type": "image",
+          "src": "media/p017.png",
+          "width": 0.0,
+          "align": "center"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Một bộ lọc thông dải có thể được sử dụng để cho thông qua một thành phần của tín hiệu sóng mang OOK trong khi lọc bỏ hết các thành phần khác.",
+          "align": "left"
+        },
+        {
+          "type": "image",
+          "src": "media/p018.png",
+          "width": 0.0,
+          "align": "center"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Thành phần nào của sóng mang OOK sẽ được bộ lọc cho thông qua?",
+          "align": "left"
+        },
+        {
+          "type": "choice",
+          "options": [
+            {
+              "text": "Tần số cao",
+              "correct": true,
+              "feedback": "Bộ lọc trong biểu đồ sẽ làm mất tần số thấp của tín hiệu sóng mang OOK"
+            },
+            {
+              "text": "Tần số thấp",
+              "correct": false,
+              "feedback": "Bộ lọc trong biểu đồ sẽ làm mất tần số thấp của tín hiệu sóng mang OOK"
+            },
+            {
+              "text": "Cả hai tần số",
+              "correct": false,
+              "feedback": "Bộ lọc trong biểu đồ sẽ làm mất tần số thấp của tín hiệu sóng mang OOK"
+            }
+          ],
+          "shuffle": true
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Đầu ra bộ lọc sẽ thay đổi về biên độ khi tín hiệu FSK thay đổi về tần số. Sự thay đổi về biên độ này thể hiện tín hiệu số?",
+          "align": "left"
+        },
+        {
+          "type": "image",
+          "src": "media/p020.png",
+          "width": 0.0,
+          "align": "center"
+        },
+        {
+          "type": "choice",
+          "options": [
+            {
+              "text": "Đúng",
+              "correct": true,
+              "feedback": "Trong bộ điều biến tín hiệu số đã tạo thay đổi tần số mà bây giờ làm cho việc thay đổi biên độ"
+            },
+            {
+              "text": "Sai",
+              "correct": false
+            }
+          ],
+          "shuffle": true
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Bộ tách sóng không đồng bộ khôi phục lại tín hiệu NRZ bằng cách tách biên độ từ đầu ra của bộ lọc.\nBộ lọc thông dải và bộ tách sóng không đồng bộ làm việc kết hợp với nhau để kiểm tra tần số của tín hiệu sóng mang.",
+          "align": "left"
+        },
+        {
+          "type": "image",
+          "src": "media/p021.png",
+          "width": 0.0,
+          "align": "center"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Bộ tách sóng không đồng bộ dùng ba khối để khôi phục một tín hiệu số từ sự thay đổi biên độ.\nBộ chỉnh lưu toàn phần chuyển đầu ra bộ lọc về DC mức dương khi có thay đổi biên dộ.\nBộ lọc thông thấp là phẳng các đỉnh DC về mức điện áp để thể hiện trạng thái của tín hiệu số.\nBộ so sánh điện áp tạo lại mức điện áp chuẩn cho mỗi trạng thái logic của tín hiệu số.",
+          "align": "left"
+        },
+        {
+          "type": "image",
+          "src": "media/p022.png",
+          "width": 0.0,
+          "align": "center"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Bộ tách sóng không đồng bộ khôi phục lại tín hiệu cơ sở như thế nào?",
+          "align": "left"
+        },
+        {
+          "type": "choice",
+          "options": [
+            {
+              "text": "Phát hiện sự thay đổi biên độ",
+              "correct": true,
+              "feedback": "Bộ phát hiện bất đồng bộ dùng biên độ thay đổi từ ngõ ra bộ lọc thông để phục hồi tín hiệu cơ sở"
+            },
+            {
+              "text": "Phát hiện sự thay đổi tần số",
+              "correct": false,
+              "feedback": "Bộ phát hiện bất đồng bộ không nhạy để thay đổi tần số"
+            },
+            {
+              "text": "Phát hiện sự thay đổi pha",
+              "correct": false,
+              "feedback": "Bộ phát hiện bất đồng bộ không nhạy để thay đổi pha"
+            },
+            {
+              "text": "Không phải các điều trên.",
+              "correct": false,
+              "feedback": "Chỉ có một trả lời đúng"
+            }
+          ],
+          "shuffle": true
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "<b>2. Quy trình, phương pháp thực hành</b>\n- Giáo viên giới thiệu về Panel thí nghiệm Thông tin số 2: thành phần đồng bộ, chức năng của Panel.\n-  Giáo viên giới thiệu vị trí và cấu tạo của mạch điều chế, giải điều chế tín hiệu FSK trên panel thí nghiệm.\n- Học viên tiến hành khảo sát chức năng điều chế tín hiệu FSK trên panel thí nghiệm.\n- Học viên tiến hành khảo sát chức năng giải điều chế tín hiệu FSK trên panel thí nghiệm.\n- Giáo viên nhận xét về buổi thực hành và hướng dẫn viết báo cáo thực hành cho các học viên.",
+          "align": "left"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "<b>III. NỘI DUNG THỰC HÀNH</b>",
+          "align": "center"
+        },
+        {
+          "type": "text",
+          "text": "- Kết nối panel thí nghiệm.\n- Thực hành đo kiểm tra tín hiệu điều chế FSK.\n- Thực hành đo kiểm tra tín hiệu giải điều chế FSK.",
+          "align": "left"
+        },
+        {
+          "type": "text",
+          "text": "<b>IV. TRÌNH TỰ THỰC HÀNH</b>",
+          "align": "center"
+        },
+        {
+          "type": "text",
+          "text": "<b>1. Chuẩn bị thực hành</b>\n- Phòng thí nghiệm (PTN) đảm bảo về nguồn điện, ánh sáng.\n- Đảm bảo panel Thông tin số 2 hoạt động tốt.\n- Đảm bảo đầy đủ đồng bộ phụ kiện đi kèm với panel thí nghiệm.\n- Đảm bảo đồng hồ vạn năng và máy hiện sóng ô-xi-lô hoạt động tốt.\n<b>2. Tiến hành thực hành</b>\n<b>2.1. Điều chế FSK</b>\n1. Nối dây đo kênh 1 tới đầu ra NRZ của khối ENCODER và điều chỉnh máy đo để hiển thị ít nhất hai bit của tín hiệu cơ sở mã hoá dạng NRZ.",
+          "align": "left"
+        },
+        {
+          "type": "image",
+          "src": "media/p025.png",
+          "width": 0.0,
+          "align": "center"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "fill",
+          "text": "2. Tốc độ Baud của tín hiệu số hiển thị trên kênh 1 là bao nhiêu?\nNRZ = {{1}} Baud",
+          "blanks": [
+            {
+              "answer": "1350",
+              "kind": "number",
+              "tolerance": 100.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "3. Nối tín hiệu NRZ vào bộ điều chế FSK bằng một cầu nối hai điểm.\n4. Nối dây đo kênh 2 tới đầu ra của bộ điều chế FSK và điều chỉnh máy đo để hiển thị cả tín hiệu FSK và tín hiệu cơ sở.",
+          "align": "left"
+        },
+        {
+          "type": "image",
+          "src": "media/p027.png",
+          "width": 0.0,
+          "align": "center"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "fill",
+          "text": "5. Đo tốc độ Baud của tín hiệu FSK trên kênh 2.\nFSK = {{1}} Baud",
+          "blanks": [
+            {
+              "answer": "1350",
+              "kind": "number",
+              "tolerance": 100.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "6. Hai tín hiệu này có cùng tốc độ hay không?",
+          "align": "left"
+        },
+        {
+          "type": "choice",
+          "options": [
+            {
+              "text": "Có",
+              "correct": true,
+              "feedback": "Mỗi thay đổi trong tín hiệu điều biến làm cho thay đổi một tần số ngõ ra của FSK đã điều biến"
+            },
+            {
+              "text": "Không",
+              "correct": false,
+              "feedback": "So sánh tốc độ baud và khoảng chấp nhận được"
+            }
+          ],
+          "shuffle": true
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "fill",
+          "text": "8. Đo biên độ của tín hiệu ra FSK (CH2) khi tín hiệu số (CH1) ở mức cao.\n  Mức cao = {{1}} V<sub>đỉnh-đỉnh</sub>",
+          "blanks": [
+            {
+              "answer": "5",
+              "kind": "number",
+              "tolerance": 0.5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "fill",
+          "text": "9. Đo biên độ của tín hiệu ra FSK (CH2) khi tín hiệu số (CH1) ở mức thấp.\nMức thấp = {{1}} V<sub>đỉnh-đỉnh</sub>",
+          "blanks": [
+            {
+              "answer": "5",
+              "kind": "number",
+              "tolerance": 0.5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "10. Mối quan hệ giữa hai biên độ này như thế nào?",
+          "align": "left"
+        },
+        {
+          "type": "choice",
+          "options": [
+            {
+              "text": "Mức cao và mức thấp rộng như nhau",
+              "correct": true,
+              "feedback": "Biên độ là không thay đổi"
+            },
+            {
+              "text": "Mức cao hẹp hơn mức thấp",
+              "correct": false,
+              "feedback": "Những thay đổi nhỏ về biên độ là do thành phần có thể chấp nhận được và không quan trọng"
+            },
+            {
+              "text": "Mức cao rộng hơn mức thấp",
+              "correct": false,
+              "feedback": "Những thay đổi nhỏ về biên độ là do thành phần có thể chấp nhận được và không quan trọng"
+            }
+          ],
+          "shuffle": true
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Điện áp và độ dốc của một sóng sin biến đổi để phù hợp với góc pha của nó như quan sát thấy trên hình trên đây.",
+          "align": "left"
+        },
+        {
+          "type": "image",
+          "src": "media/p033.png",
+          "width": 0.0,
+          "align": "center"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "11. Dùng máy đo để xác định góc pha của tín hiệu FSK ngay trước khi tín hiệu số chuyển đổi trạng thái từ cao xuống thấp.",
+          "align": "left"
+        },
+        {
+          "type": "image",
+          "src": "media/p034.png",
+          "width": 0.0,
+          "align": "center"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "12. Góc nào thế hiện rõ nhất pha của tín hiệu FSK ngay trước khi tín hiệu số chuyển từ cao xuống thấp.",
+          "align": "left"
+        },
+        {
+          "type": "choice",
+          "options": [
+            {
+              "text": "90<sup>o</sup>",
+              "correct": true,
+              "feedback": "Tín hiệu FSK  không tại đỉnh khi tín hiệu cơ sở thay đổi"
+            },
+            {
+              "text": "0<sup>o</sup>",
+              "correct": false,
+              "feedback": "Độ nghiêng của tín hiệu FSK không dương khi tín hiệu cơ sở thay đổi"
+            },
+            {
+              "text": "180<sup>o</sup>",
+              "correct": false,
+              "feedback": "Tín hiệu FSK tại 0V và độ nghiêng là âm"
+            },
+            {
+              "text": "270<sup>o</sup>",
+              "correct": false
+            }
+          ],
+          "shuffle": true
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "13. Góc pha nào thể hiện rõ nhất tín hiệu sóng mang FSK ngay sau khi tín hiệu số thay đổi từ cao xuống thấp?",
+          "align": "left"
+        },
+        {
+          "type": "image",
+          "src": "media/p036.png",
+          "width": 0.0,
+          "align": "center"
+        },
+        {
+          "type": "choice",
+          "options": [
+            {
+              "text": "180<sup>o</sup>",
+              "correct": true,
+              "feedback": "Tín hiệu FSK tại 0V và độ nghiêng là âm"
+            },
+            {
+              "text": "90<sup>o</sup>",
+              "correct": false,
+              "feedback": "Độ nghiêng của tín hiệu FSK không dương khi tín hiệu cơ sở thay đổi"
+            },
+            {
+              "text": "0<sup>o</sup>",
+              "correct": false,
+              "feedback": "Độ nghiêng của tín hiệu FSK không dương khi tín hiệu cơ sở thay đổi"
+            },
+            {
+              "text": "270<sup>o</sup>",
+              "correct": false,
+              "feedback": "Tín hiệu FSK  không tại đỉnh khi tín hiệu cơ sở thay đổi"
+            }
+          ],
+          "shuffle": true
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "14. Pha của tín hiệu FSK có thay đổi lớn khi tín hiệu số thay đổi trạng thái?",
+          "align": "left"
+        },
+        {
+          "type": "choice",
+          "options": [
+            {
+              "text": "Không",
+              "correct": true,
+              "feedback": "Tín hiệu FSK có cùng góc pha trước và sau tín hiệu cơ sở chuyển mạch"
+            },
+            {
+              "text": "Có",
+              "correct": false,
+              "feedback": "Cả hai pha đều 180 độ"
+            }
+          ],
+          "shuffle": true
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "fill",
+          "text": "15. Đo tần số của tín hiệu FSK (CH2), khi tín hiệu số có trạng thái cao (High):\nHigh = {{1}} Hz",
+          "blanks": [
+            {
+              "answer": "2500",
+              "kind": "number",
+              "tolerance": 500.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "fill",
+          "text": "16. Đo tần số của tín hiệu FSK (CH2), khi tín hiệu số có trạng thái thấp (Low):\nLow = {{1}} Hz",
+          "blanks": [
+            {
+              "answer": "1250",
+              "kind": "number",
+              "tolerance": 150.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "17. Tín hiệu FSK thể hiện tín hiệu số như thế nào?",
+          "align": "left"
+        },
+        {
+          "type": "choice",
+          "options": [
+            {
+              "text": "Tần số tăng khi có mức cao",
+              "correct": true,
+              "feedback": "Tần số cao hơn biểu diễn mức cao"
+            },
+            {
+              "text": "Dịch pha 180<sup>o</sup> thể hiện mức thấp",
+              "correct": false,
+              "feedback": "Pha cố định giữa các tần số"
+            },
+            {
+              "text": "Biên độ giảm khi tín hiệu số có mức cao",
+              "correct": false,
+              "feedback": "Biên độ không thay đổi"
+            },
+            {
+              "text": "Tốc độ Baud giảm khi có mức thấp",
+              "correct": false,
+              "feedback": "FSK và tín hiệu cơ sở có cùng tốc độ Baud"
+            }
+          ],
+          "shuffle": true
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Bộ điều chế FSK sử dụng hai chuyển mạch analog được cấu hình như một bộ ghép kênh analog. Chuyển mạch analog này sẽ đóng khi điện áp điều khiển bằng +5 V và mở khi điện áp điều khiển bằng –5 V.\nĐiện áp điều khiển POLAR (lưỡng cực) và POLAR INV được tạo ra bằng cách thay đổi mức của tín hiệu điều chế. Tín hiệu điều chế sử dụng điện áp điều khiển để lựa chọn tín hiệu sóng mang đưa ra của chuyển mạch.",
+          "align": "left"
+        },
+        {
+          "type": "image",
+          "src": "media/p041.png",
+          "width": 0.0,
+          "align": "center"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "18. Nối kênh 2 vào tín hiệu POLAR.",
+          "align": "left"
+        },
+        {
+          "type": "image",
+          "src": "media/p042.png",
+          "width": 0.0,
+          "align": "center"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "19. Tín hiệu POLAR và tín hiệu NRZ khác nhau thế nào?",
+          "align": "left"
+        },
+        {
+          "type": "choice",
+          "options": [
+            {
+              "text": "Mức điện áp với thay đổi xuống thấp",
+              "correct": true,
+              "feedback": "Mức thấp đã thay đổi điện áp từ 0V xuống -5V để tương thích với mạch chuyển mạch analog"
+            },
+            {
+              "text": "Mức điện áp với thay đổi lên cao",
+              "correct": false,
+              "feedback": "Điện áp cao không thay đổi"
+            },
+            {
+              "text": "Một tín hiệu này là đảo của tín hiệu kia",
+              "correct": false,
+              "feedback": "Tại cùng một thời điểm, tín hiệu này cùng cao hoặc cùng thấp"
+            },
+            {
+              "text": "Tốc độ Baud thay đổi",
+              "correct": false,
+              "feedback": "Những tín hiệu này cùng tốc độ baud"
+            }
+          ],
+          "shuffle": true
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "20. Nối kênh 1 vào tín hiệu POLAR INV.",
+          "align": "left"
+        },
+        {
+          "type": "image",
+          "src": "media/p044.png",
+          "width": 0.0,
+          "align": "center"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "21. Các tín hiệu hiển thị trên màn hiện sóng thay đổi thế nào?",
+          "align": "left"
+        },
+        {
+          "type": "choice",
+          "options": [
+            {
+              "text": "Một tín hiệu này là đảo của tín hiệu kia",
+              "correct": true,
+              "feedback": "POLAR INV đảo tín hiệu POLAR để bảo đảm rằng chỉ có một chuyển mạch analog trên một thời điểm"
+            },
+            {
+              "text": "Mức điện áp với thay đổi lên cao",
+              "correct": false,
+              "feedback": "Điện áp cao là giống nhau"
+            },
+            {
+              "text": "Mức điện áp với thay đổi xuống thấp",
+              "correct": false,
+              "feedback": "Điện áp thấp là giống nhau"
+            },
+            {
+              "text": "Các tín hiệu thể hiện dữ liệu khác nhau.",
+              "correct": false,
+              "feedback": "Cả hai tín hiệu biểu diễn dữ liệu từ tín hiệu đầu vào NRZ"
+            }
+          ],
+          "shuffle": true
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "fill",
+          "text": "22. Chuyển kênh 1 tới đầu ra FSK.\nXác định tín hiệu FSK có tần số bằng: {{1}} Hz  khi tín hiệu số đầu vào là mức cao.",
+          "blanks": [
+            {
+              "answer": "2500",
+              "kind": "number",
+              "tolerance": 500.0
+            }
+          ]
+        },
+        {
+          "type": "image",
+          "src": "media/p046.png",
+          "width": 0.0,
+          "align": "center"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "fill",
+          "text": "23. Tần số của tín hiệu FSK ra bằng bao nhiêu khi tín hiệu POLAR ở mức cao?\nHigh = {{1}} Hz",
+          "blanks": [
+            {
+              "answer": "2500",
+              "kind": "number",
+              "tolerance": 500.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "fill",
+          "text": "24. Chuyển Kênh 2 tới tín hiệu HIGH TONE.\n25. Tần số của tín hiệu HIGH TONE bằng bao nhiêu?\nHIGH TONE = {{1}} Hz.",
+          "blanks": [
+            {
+              "answer": "2500",
+              "kind": "number",
+              "tolerance": 500.0
+            }
+          ]
+        },
+        {
+          "type": "image",
+          "src": "media/p048.png",
+          "width": 0.0,
+          "align": "center"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "26. Chuyển Kênh 2 tới tín hiệu LOW TONE.",
+          "align": "left"
+        },
+        {
+          "type": "image",
+          "src": "media/p049.png",
+          "width": 0.0,
+          "align": "center"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "fill",
+          "text": "27. Tần số của tín hiệu LOW TONE bằng bao nhiêu?\nLOW TONE = {{1}} Hz.",
+          "blanks": [
+            {
+              "answer": "1300",
+              "kind": "number",
+              "tolerance": 100.0
+            }
+          ]
+        },
+        {
+          "type": "image",
+          "src": "media/p050.png",
+          "width": 0.0,
+          "align": "center"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "28. Tín hiệu nào được chuyển mạch tới đầu ra FSK khi tín hiệu POLAR ở mức cao?\nTín hiệu FSK có thể được xem như",
+          "align": "left"
+        },
+        {
+          "type": "image",
+          "src": "media/p051.png",
+          "width": 0.0,
+          "align": "center"
+        },
+        {
+          "type": "choice",
+          "options": [
+            {
+              "text": "HIGH TONE",
+              "correct": true
+            },
+            {
+              "text": "BASEBAND",
+              "correct": false,
+              "feedback": "Tín hiệu số băng thông cơ sở là ngõ vào bộ điều biến FSK"
+            },
+            {
+              "text": "LOW TONE",
+              "correct": false,
+              "feedback": "Tín hiệu LOW TONE là ngõ ra khi tín hiệu POLAR ở mức thấp"
+            },
+            {
+              "text": "POLAR INV",
+              "correct": false,
+              "feedback": "Tín hiệu Polar inv bên trong khối FSK"
+            }
+          ],
+          "shuffle": true
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "29. Nối kênh 1 với HIGH TONE.\n30. Nối kênh 2 với LOW TONE.\nBật (on) và tắt (off) chuyển mạch CM 1.",
+          "align": "left"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "31. Ảnh hưởng của CM 1 như thế nào?",
+          "align": "left"
+        },
+        {
+          "type": "choice",
+          "options": [
+            {
+              "text": "CM đã làm mất HIGH TONE",
+              "correct": true,
+              "feedback": "Tín hiệu sóng mang 2400 Hz có ở đây"
+            },
+            {
+              "text": "CM đã làm mất LOW TONE",
+              "correct": false,
+              "feedback": "Tín hiệu sóng mang 1200 Hz có ở đây"
+            },
+            {
+              "text": "CM đã làm mất LOW TONE và HIGH TONE",
+              "correct": false,
+              "feedback": "Kiểm tra lại kết nối"
+            },
+            {
+              "text": "Không có gì thay đổi.",
+              "correct": false,
+              "feedback": "Kiểm tra lại các kết nối và dùng CM để đảo CM mở và đóng."
+            }
+          ],
+          "shuffle": true
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "32. Chuyển kênh 2 tới đầu ra bộ điều chế FSK. Bật (on) và tắt (off) chuyển mạch CM 1.",
+          "align": "left"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "33. Kiểu điều chế nào được bộ điều chế FSK đưa ra khi CM 1 on?",
+          "align": "left"
+        },
+        {
+          "type": "choice",
+          "options": [
+            {
+              "text": "Khoá mở – tắt (OOK).",
+              "correct": true,
+              "feedback": "Bộ điều biến xuất ra một tín hiệu khóa tắt mở khi chỉ dùng một tín hiệu sóng mang"
+            },
+            {
+              "text": "FSK",
+              "correct": false,
+              "feedback": "Chỉ có một tần số sóng mang"
+            },
+            {
+              "text": "PSK",
+              "correct": false,
+              "feedback": "Pha ngõ ra bộ điều biến là không thay đổi"
+            }
+          ],
+          "shuffle": true
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Phổ của tín hiệu OOK có một đỉnh tại tần số sóng mang. Thành phần tần số thêm vào được tạo ra bởi tín hiệu điều chế khi chuyển mạch sóng mang tắt và mở.",
+          "align": "left"
+        },
+        {
+          "type": "image",
+          "src": "media/p056.png",
+          "width": 0.0,
+          "align": "center"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Phổ của tín hiệu FSK có chứa các thành phần tần số của cả hai tín hiệu sóng mang OOK đã được điều chế.",
+          "align": "left"
+        },
+        {
+          "type": "image",
+          "src": "media/p057.png",
+          "width": 0.0,
+          "align": "center"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "34. Bộ điều chế FSK tạo ra các đỉnh biên độ tại các tần số nào?",
+          "align": "left"
+        },
+        {
+          "type": "choice",
+          "options": [
+            {
+              "text": "1200 và 2400Hz",
+              "correct": true,
+              "feedback": "Bo mạch dùng những tín hiệu sóng mang tai 1200 và 2400 Hz"
+            },
+            {
+              "text": "600 và 1200 Hz",
+              "correct": false,
+              "feedback": "Đỉnh tại tần số sóng mang"
+            },
+            {
+              "text": "DC và 600 Hz",
+              "correct": false,
+              "feedback": "quá trình điều biến làm mất thành phần DC"
+            },
+            {
+              "text": "2025 và 2225 Hz",
+              "correct": false,
+              "feedback": "Đỉnh tại tần số sóng mang"
+            }
+          ],
+          "shuffle": true
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "<b>Như vậy:</b>\n- Tín hiệu FSK thể hiện tín hiệu băng cơ sở bằng cách dùng hai tần số sóng mang\n- Tín hiệu FSK giữ cho biên độ không đổi.\n- Tín hiệu FSK không thay đổi pha khi thay đổi tần số.\n- Tín hiệu FSK được tạo ra bằng một bộ ghép kênh analog.\n- Tín hiệu FSK có chứa hai tín hiệu sóng mang OOK và phổ tần của nó chứa cả hai thành phần tần số của hai tín hiệu đó.",
+          "align": "left"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "<b>2.2. Giải điều chế không đồng bộ tín hiệu FSK</b>\n1. Nối dây đo kênh 1 tới đầu ra NRZ của khối ENCODER và điều chỉnh máy đo để hiển thị ít nhất hai bit của tín hiệu cơ sở NRZ.",
+          "align": "left"
+        },
+        {
+          "type": "image",
+          "src": "media/p060.png",
+          "width": 0.0,
+          "align": "center"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "2. Dùng một cầu nối tín hiệu NRZ với bộ điều chế FSK và nối đầu ra tới đầu vào CHANNEL bằng một dây nối.\n3. Đặt núm điều khiển nhiễu của CHANNEL ngược chiều kim đồng hồ tới hết tầm.",
+          "align": "left"
+        },
+        {
+          "type": "image",
+          "src": "media/p061.png",
+          "width": 0.0,
+          "align": "center"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "4. Nối kênh 2 tới đầu ra CHANNEL và điều chỉnh máy đo để hiển thị cả hai tín hiệu NRZ và FSK.\nKhối CHANNEL mô phỏng đường truyền bằng cách phát một tín hiệu FSK từ bộ điều chế FSK tới đầu ra CHANNEL.",
+          "align": "left"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "5. Tín hiệu NRZ được thể hiện thế nào trong tín hiệu FSK?",
+          "align": "left"
+        },
+        {
+          "type": "choice",
+          "options": [
+            {
+              "text": "Tần số của tín hiệu FSK thể hiện trạng thái của tín hiệu NRZ",
+              "correct": true,
+              "feedback": "Tần số cao hơn biểu diễn khi tín hiệu NRZ có mức cao và tần số thấp hơn biểu diễn mức thấp"
+            },
+            {
+              "text": "Biên độ của tín hiệu FSK thể hiện trạng thái của tín hiệu NRZ",
+              "correct": false,
+              "feedback": "Biên độ không thay đổi"
+            },
+            {
+              "text": "Pha của tín hiệu FSK thể hiện trạng thái của tín hiệu NRZ",
+              "correct": false,
+              "feedback": "Pha không thay đổi"
+            },
+            {
+              "text": "Tính không liên tục của tín hiệu FSK thể hiện trạng thái của tín hiệu NRZ",
+              "correct": false,
+              "feedback": "Ngõ ra FSK không có thay đổi áp đột ngột"
+            }
+          ],
+          "shuffle": true
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "6. Chuyển kênh 2 tới đầu ra của bộ lọc thông dải (BANDPASS).\n7. Đặt một cầu nối giữa đầu ra CHANNEL và đầu vào bộ lọc BANDPASS.",
+          "align": "left"
+        },
+        {
+          "type": "image",
+          "src": "media/p064.png",
+          "width": 0.0,
+          "align": "center"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "fill",
+          "text": "8. Đo biên độ của tín hiệu trên đầu ra bộ lọc BANDPASS khi tín hiệu NRZ có trạng thái cao.\nNRZ cao = {{1}}V<sub>đỉnh-đỉnh</sub>",
+          "blanks": [
+            {
+              "answer": "4.5",
+              "kind": "number",
+              "tolerance": 0.5
+            }
+          ]
+        },
+        {
+          "type": "image",
+          "src": "media/p065.png",
+          "width": 0.0,
+          "align": "center"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "fill",
+          "text": "9. Đo biên độ của tín hiệu trên đầu ra bộ lọc BANDPASS khi tín hiệu NRZ có trạng thái thấp.\nNRZ thấp = {{1}}V<sub>đỉnh-đỉnh</sub>",
+          "blanks": [
+            {
+              "answer": "2.9",
+              "kind": "number",
+              "tolerance": 0.1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "11. Trạng thái của tín hiệu NRZ được thể hiện ở biên độ tín hiệu tại đầu ra bộ lọc?",
+          "align": "left"
+        },
+        {
+          "type": "choice",
+          "options": [
+            {
+              "text": "Đúng",
+              "correct": true,
+              "feedback": "Bộ lọc cho qua những tần số cao hơn và làm mất đi tần số thấp sinh ra biên độ thay đổi à biểu diễn"
+            },
+            {
+              "text": "Sai",
+              "correct": false,
+              "feedback": "So sánh biên độ ngõ ra bộ lọc với tín hiệu NRZ"
+            }
+          ],
+          "shuffle": true
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Bộ tách sóng đường bao không đồng bộ khôi phục tín hiệu NRZ từ sự thay đổi biên độ được tạo ra bởi bộ lọc thông dải.",
+          "align": "left"
+        },
+        {
+          "type": "image",
+          "src": "media/p068.png",
+          "width": 0.0,
+          "align": "center"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "12. Chuyển kênh 2 tới đầu ra khối mạch FULL-WAVE RECTIFIER (FWR).\n13. Đặt một cầu nối giữa bộ lọc thông dải và khối FWR trong khối mạch ASYNC DETECTOR.",
+          "align": "left"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "14. Phát biểu nào sau đây đúng nhất với đầu ra của khối FWR?",
+          "align": "left"
+        },
+        {
+          "type": "choice",
+          "options": [
+            {
+              "text": "Các đỉnh DC dương với các biên độ thay đổi",
+              "correct": true,
+              "feedback": "Khối FWR chỉnh lưu tín hiệu AC từ bộ lọc để tạo ra những đỉnh DC mà thay đổi biên độ và biểu diễn tín hiệu NRZ cơ sở"
+            },
+            {
+              "text": "Các đỉnh DC âm với các biên độ thay đổi",
+              "correct": false,
+              "feedback": "Những đỉnh không âm"
+            },
+            {
+              "text": "Các đỉnh dương và các đỉnh âm",
+              "correct": false,
+              "feedback": "Kiểm tra đường tham khảo đến đất"
+            },
+            {
+              "text": "Một sóng sin với sự thay đổi tần số và biên độ.",
+              "correct": false,
+              "feedback": "Ngõ ra bộ chỉnh lưu toàn sóng là một sóng sin đã chỉnh lưu"
+            }
+          ],
+          "shuffle": true
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Bộ chỉnh lưu toàn phần có hai khâu, khâu đầu tiên tạo một tín hiệu chỉnh lưu một bán kỳ đảo. Khâu thứ hai tổ hợp tín hiệu vào với tín hiệu chỉnh lưu một bán kỳ đảo để tạo tín hiệu ra chỉnh lưu toàn phần.\n15. Chuyển kênh 2 tới đầu ra của bộ lọc thông thấp.\nBộ lọc thông thấp cho qua những tần số băng cơ sở và lọc bỏ tần số sóng mang.\nQuá trình này là phẳng tín hiệu chỉnh lưu toàn phần về mức điện áp một chiều tương tự như tín hiệu băng cơ sở ban đầu.",
+          "align": "left"
+        },
+        {
+          "type": "image",
+          "src": "media/p071.png",
+          "width": 0.0,
+          "align": "center"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "16. Mẫu 8 bit nào hiển thị trên kênh 2?",
+          "align": "left"
+        },
+        {
+          "type": "choice",
+          "options": [
+            {
+              "text": "10110110",
+              "correct": true,
+              "feedback": "Phần này trùng với tín hiệu cơ sở NRZ ban đầu đã biểu diễn trên kênh 1"
+            },
+            {
+              "text": "11001111",
+              "correct": false,
+              "feedback": "Kênh 2 được mã hóa NRZ và bit đầu tiên bắt đầu sau 400 micro giây tín hiệu SYNC"
+            },
+            {
+              "text": "01001001",
+              "correct": false,
+              "feedback": "Kênh 2 được mã hóa NRZ và bit đầu tiên bắt đầu sau 400 micro giây tín hiệu SYNC"
+            },
+            {
+              "text": "10110111",
+              "correct": false,
+              "feedback": "Kênh 2 được mã hóa NRZ và bit đầu tiên bắt đầu sau 400 micro giây tín hiệu SYNC"
+            }
+          ],
+          "shuffle": true
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "17. Các mức điện áp của đầu ra bộ lọc thông thấp (kênh 2) có trùng với mức điện áp của tín hiệu NRZ  (kênh 1) hay không?",
+          "align": "left"
+        },
+        {
+          "type": "choice",
+          "options": [
+            {
+              "text": "Không",
+              "correct": true,
+              "feedback": "Ngõ ra bộ lọc thông thấp  có  những mức -20mV và +20 mV trong khi tín hiệu NRZ có những mức 0V và 5V"
+            },
+            {
+              "text": "Có",
+              "correct": false,
+              "feedback": "Đo những mức điện áp của cả hai tín hiệu"
+            }
+          ],
+          "shuffle": true
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "18. Chuyển kênh 2 tới đầu ra của bộ so sánh điện áp (VOLT COMP).\n19. Điều chỉnh núm POSITIVE SUPPLY trên base unit hết cỡ ngược chiều kim đồng hồ. Xoay chậm núm POSITIVE SUPPLY theo chiều kim đồng hồ cho tới khi đầu ra bộ so sánh điện áp giống với tín hiệu trên kênh 1.\n20. Chuyển kênh 1 tới đầu ra của bộ lọc thông thấp.",
+          "align": "left"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "21. Bộ so sánh điện áp khôi phục lại mức logic 5 V tới đầu ra của bộ lọc thông thấp?",
+          "align": "left"
+        },
+        {
+          "type": "choice",
+          "options": [
+            {
+              "text": "Đúng",
+              "correct": true,
+              "feedback": "Sự dao động ngõ ra bộ so sánh áp giữa 0 và 5 Vdc. Điều này tương thích với mức logic 5V"
+            },
+            {
+              "text": "Sai",
+              "correct": false
+            }
+          ],
+          "shuffle": true
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Bộ so sánh điện áp đưa ra một mức logic cao 5V khi đầu ra bộ lọc thông thấp cao hơn mức điện áp tham chiếu được đưa ra bởi nguồn điện áp dương.\n Mức logic thấp 0V được đưa ra khi đầu ra bộ lọc thông thấp nhỏ hơn điện áp tham chiếu. CM 3 thay đổi CHANNEL. Bật CM 3 (On) rồi lại tắt đi (Off).",
+          "align": "left"
+        },
+        {
+          "type": "image",
+          "src": "media/p076.png",
+          "width": 0.0,
+          "align": "center"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "22. Tín hiệu NRZ được phát hiện chính xác khi CM 3 bật On ?",
+          "align": "left"
+        },
+        {
+          "type": "choice",
+          "options": [
+            {
+              "text": "Đúng",
+              "correct": true
+            },
+            {
+              "text": "Sai",
+              "correct": false,
+              "feedback": "Ngõ ra bộ so sánh sai bởi vì ngõ ra bộ lọc thông thấp không cung cấp tương xứng dao động áp khi CM hoạt động"
+            }
+          ],
+          "shuffle": true
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "23. Chuyển kênh 1 tới đầu ra bộ lọc thông dải.\nXác định trước biên độ đầu ra của bộ lọc thông dải với âm cao và âm thấp. Bật CM 3 (On) rồi sau đó lại tắt đi (Off).",
+          "align": "left"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "24. CM ảnh hưởng thế nào tới đầu ra của bộ lọc thông dải?",
+          "align": "left"
+        },
+        {
+          "type": "choice",
+          "options": [
+            {
+              "text": "Biên độ mức cao giảm hơn biên độ mức thấp",
+              "correct": true,
+              "feedback": "CM làm giảm tần số cao hơn tần số thấp, giảm sự khác nhau về biên độ"
+            },
+            {
+              "text": "Biên độ mức thấp giảm hơn biên độ mức cao",
+              "correct": false
+            },
+            {
+              "text": "Sự khác nhau giữa các biên độ được gia tăng",
+              "correct": false,
+              "feedback": "Đo biên độ ngõ ra bộ lọc thông thấp cho mỗi trạng thái của tín hiệu NRZ với CM mở"
+            },
+            {
+              "text": "Cả hai biên độ đều giảm một lượng như nhau.",
+              "correct": false
+            }
+          ],
+          "shuffle": true
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "25. Chuyển kênh 2 tới đầu ra CHANNEL.\nQuan sát đầu ra CHANNEL khi thay đổi trạng thái CM 3 On và Off.",
+          "align": "left"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "26. Phát biểu nào sau đây đúng nhất việc CM 3 làm thay đổi đầu ra bộ lọc thông dải?",
+          "align": "left"
+        },
+        {
+          "type": "choice",
+          "options": [
+            {
+              "text": "Thay đổi đầu ra CHANNEL.",
+              "correct": true,
+              "feedback": "Biên độ đối với tần số cao và thấp khác nhau tại ngõ ra CHANNEL"
+            },
+            {
+              "text": "Thay đổi độ tăng ích của bộ lọc.",
+              "correct": false
+            },
+            {
+              "text": "Thay đổi băng thông của bộ lọc",
+              "correct": false
+            },
+            {
+              "text": "Tất cả các điều trên.",
+              "correct": false,
+              "feedback": "Chỉ có một câu trả lời đúng"
+            }
+          ],
+          "shuffle": true
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "27. Chuyển kênh 1 tới đầu vào của CHANNEL. Quan sát máy đo khi kích hoạt CM 3.",
+          "align": "left"
+        },
+        {
+          "type": "image",
+          "src": "media/p082.png",
+          "width": 0.0,
+          "align": "center"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "28. Phát biểu nào sau đây đúng nhất với ảnh hưởng của CM 3 tới CHANNEL?",
+          "align": "left"
+        },
+        {
+          "type": "choice",
+          "options": [
+            {
+              "text": "Thay đổi băng thông",
+              "correct": true,
+              "feedback": "Băng thông của kênh truyền CHANNEL giảm để những tần số tên tần số ngưỡng nằm trong tần số sóng mang 1200Hz và 2400Hz"
+            },
+            {
+              "text": "Thay đổi độ tăng ích",
+              "correct": false
+            },
+            {
+              "text": "Thay đổi tín hiệu vào",
+              "correct": false
+            },
+            {
+              "text": "Tất cả các điều trên.",
+              "correct": false
+            }
+          ],
+          "shuffle": true
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "CM 3 mô phỏng điều gì có thể xảy ra khi băng thông kênh truyền không đủ rộng để cho qua các tần số sóng mang mà không bị mất sóng.",
+          "align": "left"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "29. Chúng ta có thể thay đổi bo mạch như thế nào để bù cho sự giảm băng thông của kênh truyền?",
+          "align": "left"
+        },
+        {
+          "type": "choice",
+          "options": [
+            {
+              "text": "Tất cả các đáp án",
+              "correct": true,
+              "feedback": "Hệ thống FSK kết hợp những kỹ thuật này để tối thiểu yêu cầu băng truyền"
+            },
+            {
+              "text": "Giảm băng thông của bộ lọc thông dải tại đầu thu.",
+              "correct": false
+            },
+            {
+              "text": "Sử dụng các tần số sóng mang trong phạm vi băng thông của CHANNEL.",
+              "correct": false
+            },
+            {
+              "text": "Truyền âm cao với biên độ lớn hơn âm thấp",
+              "correct": false
+            }
+          ],
+          "shuffle": true
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "<b>Như vậy:</b>\n- Bộ lọc thông dải làm suy giảm một trong những tần số của tín hiệu FSK nhiều hơn so với các tần số khác, tạo sự thay đổi biên độ mà bộ tách sóng đường bao yêu cầu.\n- Bộ tách sóng đường bao không đồng bộ khôi phục tín hiệu băng gốc từ sự thay đổi biên độ của tín hiệu sóng mang.\n- Bộ tách sóng không đồng bộ bị ảnh hưởng xấu bởi sự thay đổi biên độ trong tín hiệu FSK.",
+          "align": "left"
+        }
+      ]
+    }
+  ],
+  "test": {
+    "pick": 0,
+    "questions": [
+      {
+        "blocks": [
+          {
+            "type": "text",
+            "text": "1. Thiết lập cấu hình bo mạch để điều chế và giải điều chế FSK.\nDùng máy đo hiện sóng để quan sát tín hiệu khôi phục NRZ. Điều chỉnh núm POSITIVE SUPPLY để khôi phục chính xác tín hiệu . Kích hoạt CM 12 và thay đổi trạng thái On và Off. Núm POSITIVE SUPPLY có thể thay đổi thêm. CM làm như thế nào để đảo tín hiệu khôi phục NRZ?",
+            "align": "left"
+          },
+          {
+            "type": "choice",
+            "options": [
+              {
+                "text": "Bộ lọc thông băng thông cho qua tín hiệu sai.",
+                "correct": true,
+                "feedback": "Bộ lọc thông đã được hỗ trợ để truyền âm thanh 1200 Hz thay vì âm thanh 2400Hz"
+              },
+              {
+                "text": "CHANNEL thay đổi băng thông",
+                "correct": false,
+                "feedback": "CM không đổi ngõ ra kênh truyền CHANNEL"
+              },
+              {
+                "text": "Bộ điều chế FSK đảo các tín hiệu",
+                "correct": false,
+                "feedback": "Bộ điều chế FSK gửi 1200Hz âm thanh cho mức thấp và 2400Hz cho mức cao"
+              },
+              {
+                "text": "Khối FWR đưa ra các đỉnh âm",
+                "correct": false
+              }
+            ],
+            "shuffle": true
+          }
+        ]
+      },
+      {
+        "blocks": [
+          {
+            "type": "text",
+            "text": "2. Chức năng của bộ so sánh điện áp trong bộ tách sóng không đồng bộ là gì?",
+            "align": "left"
+          },
+          {
+            "type": "choice",
+            "options": [
+              {
+                "text": "Khôi phục lại chính xác các mức logic.",
+                "correct": true,
+                "feedback": "Bộ so sánh áp lưu lại mức logic 5V đối với tín hiệu cơ sở đã phục hồi"
+              },
+              {
+                "text": "Loại bỏ các tần số sóng mang.",
+                "correct": false,
+                "feedback": "Bộ lọc thông thấp bỏ đi những tần số sóng mang"
+              },
+              {
+                "text": "Tạo các đỉnh dương với biên độ thay đổi.",
+                "correct": false,
+                "feedback": "Xung ngõ ra bộ so sánh áp có biên độ không đổi"
+              },
+              {
+                "text": "Chỉnh lưu đầu ra bộ lọc.",
+                "correct": false,
+                "feedback": "Bộ chỉnh lưu sóng toàn phần chỉnh lưu ngõ ra bộ lọc thông"
+              }
+            ],
+            "shuffle": true
+          }
+        ]
+      },
+      {
+        "blocks": [
+          {
+            "type": "text",
+            "text": "3. Bộ ASYNC DETECTOR phát hiện cái gì?",
+            "align": "left"
+          },
+          {
+            "type": "choice",
+            "options": [
+              {
+                "text": "Biên độ tín hiệu vào",
+                "correct": true,
+                "feedback": "Bộ phát hiện bất đồng bộ ASYNC DETECTOR là một bộ phát hiện đường biên có khả năng phát hiện biên độ ngõ vào của nó"
+              },
+              {
+                "text": "Tần số tín hiệu vào",
+                "correct": false,
+                "feedback": "Bộ phát hiện bất đồng bộ không dễ thay đổi ASYNC DETECTOR tần số"
+              },
+              {
+                "text": "Pha tín hiệu vào",
+                "correct": false,
+                "feedback": "Bộ phát hiện bất đồng bộ ASYNC DECTECTOR không dễ thay đổi pha"
+              },
+              {
+                "text": "Tất cả các điều trên",
+                "correct": false,
+                "feedback": "Chỉ có một câu trả lời chính xác"
+              }
+            ],
+            "shuffle": true
+          }
+        ]
+      },
+      {
+        "blocks": [
+          {
+            "type": "text",
+            "text": "4. Chức năng của bộ lọc thông băng (BANDPASS FILTER) trên bo mạch là gì khi sử dụng một bộ tách sóng đường bao với tín hiệu FSK?",
+            "align": "left"
+          },
+          {
+            "type": "choice",
+            "options": [
+              {
+                "text": "Để tạo sự thay đổi biên độ cho bộ tách sóng đường bao.",
+                "correct": true,
+                "feedback": "Khối mạch BANDPASS giảm biên độ của tín hiệu sóng mang 1200 Hz và chuyển tín hiệu sóng mang 2400 Hz mà làm cho thay đổi biên độ của bộ phát hiện đường biên"
+              },
+              {
+                "text": "Để giảm biên độ của tín hiệu sóng mang 2400 Hz",
+                "correct": false
+              },
+              {
+                "text": "Để cho qua tín hiệu sóng mang 1200 Hz.",
+                "correct": false,
+                "feedback": "Khối BANDPASS làm mất tín hiệu sóng mang 1200 Hz"
+              },
+              {
+                "text": "Để cho qua cả hai tín hiệu sóng mang.",
+                "correct": false,
+                "feedback": "Khối BANDPASS làm mất tín hiệu sóng mang 1200 Hz"
+              }
+            ],
+            "shuffle": true
+          }
+        ]
+      },
+      {
+        "blocks": [
+          {
+            "type": "text",
+            "text": "5. Những điều kiện nào sau đây cản trở việc tách sóng không đồng bộ tín hiệu NRZ từ tín hiệu FSK?",
+            "align": "left"
+          },
+          {
+            "type": "choice",
+            "options": [
+              {
+                "text": "Những thay đổi biên độ tại đầu ra của CHANNEL.",
+                "correct": true,
+                "feedback": "Bộ phát hiện bất đồng bộ nhạy với việc thay đổi biên độ"
+              },
+              {
+                "text": "Bộ lọc thông băng loại bỏ toàn bộ tín hiệu sóng mang 1200 Hz",
+                "correct": false
+              },
+              {
+                "text": "Bộ chỉnh lưu toàn phần đưa ra các đỉnh DC",
+                "correct": false
+              },
+              {
+                "text": "Bộ lọc thông thấp loại bỏ các tần số sóng mang.",
+                "correct": false
+              }
+            ],
+            "shuffle": true
+          }
+        ]
+      }
+    ]
+  }
+}

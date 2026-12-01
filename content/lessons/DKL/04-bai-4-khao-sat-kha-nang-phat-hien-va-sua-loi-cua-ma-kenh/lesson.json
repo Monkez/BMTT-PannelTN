@@ -1,0 +1,792 @@
+{
+  "format": "bmtt-lesson",
+  "version": 2,
+  "title": "Bài 4. Khảo sát khả năng phát hiện và sửa lỗi của mã kênh",
+  "pages": [
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "<b>Mục đich:</b>Thực hành thao tác trên Pannel Điều khiển lỗi và phần mềm trên máy tính, đánh giá khả năng phát hiện và sửa sửa sai của 3 bộ mã bao gồm: Mã Hamming mở rộng (8, 4), mã Cyclic (7, 4) và mã CRC-16.",
+          "align": "left"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "<b>Lý thuyết chung về khả năng phát hiện sai và sửa sai của mã chống nhiễu:</b>\n-Khi độ thừa của mã = 0 thì bộ mã không có khả năng phát hiện lỗi và sửa lỗi, vì tất cả các từ mã của bộ mã đã được sử dụng để mã hoá, dưới tác động của nhiễu, gây lên lỗi với 1 từ mã bất kỳ, từ mã đó sẽ trở thành 1 từ mã khác trong bộ mã.\n- Như vậy để bộ mã có khả năng phát hiện sai và sử sai, thì nhất thiết độ thừa của bộ mã D ≠ 0, và khi D càng tăng, thì khả năng chống nhiễu của bộ mã càng tăng.",
+          "align": "left"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Thực vậy, giả sử bộ mã đều có độ dài từ mã là n, thì số từ mã có trong bộ mã là N<sub>0</sub> = 2<sup>n</sup>. Để mã hoá tập tin ta chỉ cần só từ mã N = 2<sup>k</sup> , N Тừ mã này gọi là tổ hợp các từ mã dùng. N<sub>0</sub> - N tổ hợp mã còn lại gọi là các tổ hợp mã cấm.\n- Dưới tác động của nhiễu, 1 từ mã dùng có thể trở thành 1 trong N0 từ mã. Vậy khi có N từ mã cần truyền, sẽ có thể có N<sub>0</sub>*N trường hợp  sảy ra.\nTrong đó có:\n-2<sup>k</sup> trường hợp không sai\n- 2<sup>k</sup>(2<sup>k</sup> - 1) trường hợp biến thành các tổ hợp mã dùng khác, không thể sửa.\n- 2<sup>k</sup>(2h>n -  2<sup>k</sup>) trường hợp biến thành các tổ hợp mã cấm, các trường hợp này có thể phát hiện được sai.",
+          "align": "left"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Tỷ số giữa các trường hợp sai có thể phát hiện được và số trường hợp sai có thể có",
+          "align": "left"
+        },
+        {
+          "type": "image",
+          "src": "media/p005.png",
+          "width": 0.0,
+          "align": "center"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Tỷ số các trường hợp sai có thể sửa được và các trường hợp sai có thể phát hiện được",
+          "align": "left"
+        },
+        {
+          "type": "image",
+          "src": "media/p006.png",
+          "width": 0.0,
+          "align": "center"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "<b> Các định lý về khả năng phát hiện và sửa sai:</b>\n<b> Định lý 1:</b> Một bộ mã đều nhị phân có độ thừa với d<sub>0</sub> > 1 có thể phát hiện được tất cả các trường hợp sai có bội ≤ σ nếu và chỉ nếu:",
+          "align": "left"
+        },
+        {
+          "type": "image",
+          "src": "media/p007.png",
+          "width": 0.0,
+          "align": "center"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "<b> Định lý 2:</b> Điều kiện cần và đủ để một bộ mã đều nhị phân có độ thừa, có thể sửa được tất cả các trường hợp sai có bộ nhỏ hơn hoặc bằng t là:",
+          "align": "left"
+        },
+        {
+          "type": "image",
+          "src": "media/p008.png",
+          "width": 0.0,
+          "align": "center"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "<b> Định lý 3:</b> Điều kiện cần và đủ để một bộ mã đều nhị phân có độ thừa có thể đồng thời sửa đuợc tất cả các vector sai e có bội w(e) ≤ t và phát hiện được tất cả các vector sai e có bội w(e) ≤ σ là (t ≤ σ).",
+          "align": "left"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "<b>Khả năng phát hiện và sửa sai của mã Hamming mở rộng (8, 4)</b>",
+          "align": "center"
+        },
+        {
+          "type": "text",
+          "text": "Mã Hamming (7, 4) có d<sub>min</sub> = 3. Theo định lý về khả năng phát hiện và sửa sai, mã Hamming (7, 4) có thể phát hiện tất cả các lỗi có trọng số lỗi t = d<sub>min</sub>-1 = 2 và có thể sửa tất cả các lỗi có trọng số lỗi σ = 1.\nMã Hamming mở rộng (8, 4) được xây dựng bằng cách bổ xung 1 bit kiểm tra chẵn lẻ. Từ đó, mã Hamming mở rộng sẽ có d<sub>min</sub> = 3",
+          "align": "left"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Mã Hamming mở rộng (8, 4) có thể phát hiện được tất cả các lỗi có trọng số lỗi là:",
+          "align": "left"
+        },
+        {
+          "type": "choice",
+          "options": [
+            {
+              "text": "3",
+              "correct": true
+            },
+            {
+              "text": "1",
+              "correct": false
+            },
+            {
+              "text": "2",
+              "correct": false
+            },
+            {
+              "text": "4",
+              "correct": false
+            }
+          ],
+          "shuffle": true
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Mã Hamming mở rộng (8, 4) có thể sửa được tất cả các lỗi có trọng số lỗi là:",
+          "align": "left"
+        },
+        {
+          "type": "choice",
+          "options": [
+            {
+              "text": "1",
+              "correct": true
+            },
+            {
+              "text": "2",
+              "correct": false
+            },
+            {
+              "text": "3",
+              "correct": false
+            },
+            {
+              "text": "4",
+              "correct": false
+            }
+          ],
+          "shuffle": true
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Tiến hành mã hoá với bản tin u = [0 1 1 0]. Từ mã thu được là:",
+          "align": "left"
+        },
+        {
+          "type": "choice",
+          "options": [
+            {
+              "text": "01101100",
+              "correct": true
+            },
+            {
+              "text": "01101101",
+              "correct": false
+            },
+            {
+              "text": "01110011",
+              "correct": false
+            },
+            {
+              "text": "10010001",
+              "correct": false
+            }
+          ],
+          "shuffle": true
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Tiến hành mã hoá với bản tin u = [0 1 1 0]. Thêm lỗi vào bit thứ 2. Bản tin thu được sau giải mã là:",
+          "align": "left"
+        },
+        {
+          "type": "choice",
+          "options": [
+            {
+              "text": "0110",
+              "correct": true
+            },
+            {
+              "text": "1000",
+              "correct": false
+            },
+            {
+              "text": "1100",
+              "correct": false
+            },
+            {
+              "text": "0011",
+              "correct": false
+            }
+          ],
+          "shuffle": true
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Tiến hành mã hoá với bản tin u = [0 1 0 1]. Thêm lỗi vào bit thứ 2 và thứ 5. Bản tin thu được sau giải mã là:",
+          "align": "left"
+        },
+        {
+          "type": "choice",
+          "options": [
+            {
+              "text": "0001",
+              "correct": true
+            },
+            {
+              "text": "1000",
+              "correct": false
+            },
+            {
+              "text": "1100",
+              "correct": false
+            },
+            {
+              "text": "0011",
+              "correct": false
+            }
+          ],
+          "shuffle": true
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Tiến hành mã hoá với bản tin u = [1 1 1 0]. Thêm lỗi vào bit thứ 1, 3 và thứ 6. Bản tin thu được sau giải mã là:",
+          "align": "left"
+        },
+        {
+          "type": "choice",
+          "options": [
+            {
+              "text": "0101",
+              "correct": true
+            },
+            {
+              "text": "1000",
+              "correct": false
+            },
+            {
+              "text": "1100",
+              "correct": false
+            },
+            {
+              "text": "0011",
+              "correct": false
+            }
+          ],
+          "shuffle": true
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "<b>Khả năng phát hiện và sửa sai của mã Cyclic (7, 4)</b>",
+          "align": "center"
+        },
+        {
+          "type": "text",
+          "text": "Tương tự như mã Hamming (7, 4), mã Cyclic (7, 4) cũng có d<sub>min</sub> =3. Do đó, nó cũng có thể phát hiện tất cả các lỗi có trọng số lỗi t = d<sub>min</sub>-1 = 2 và có thể sửa tất cả các lỗi có trọng số lỗi σ = 1.",
+          "align": "left"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Mã Cyclic (7, 4) có thể phát hiện được tất cả các lỗi có trọng số lỗi là:",
+          "align": "left"
+        },
+        {
+          "type": "choice",
+          "options": [
+            {
+              "text": "2",
+              "correct": true
+            },
+            {
+              "text": "1",
+              "correct": false
+            },
+            {
+              "text": "3",
+              "correct": false
+            },
+            {
+              "text": "4",
+              "correct": false
+            }
+          ],
+          "shuffle": true
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Mã Cyclic (7, 4) có thể sửa được tất cả các lỗi có trọng số lỗi là:",
+          "align": "left"
+        },
+        {
+          "type": "choice",
+          "options": [
+            {
+              "text": "1",
+              "correct": true
+            },
+            {
+              "text": "2",
+              "correct": false
+            },
+            {
+              "text": "3",
+              "correct": false
+            },
+            {
+              "text": "4",
+              "correct": false
+            }
+          ],
+          "shuffle": true
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Tiến hành mã hoá với bản tin u = [0 1 1 0]. Đa thức sinh g(x) = 1 + x+  x<sup>3</sup>. Từ mã thu được là:",
+          "align": "left"
+        },
+        {
+          "type": "choice",
+          "options": [
+            {
+              "text": "1000110",
+              "correct": true
+            },
+            {
+              "text": "0110110",
+              "correct": false
+            },
+            {
+              "text": "01110011",
+              "correct": false
+            },
+            {
+              "text": "10010001",
+              "correct": false
+            }
+          ],
+          "shuffle": true
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Tiến hành mã hoá với bản tin u = [1 1 0 0]. Đa thức sinh g(x) = 1 + x+  x<sup>3</sup>. Thêm lỗi vào bit thứ 5. Bản tin thu được sau giải mã là:",
+          "align": "left"
+        },
+        {
+          "type": "choice",
+          "options": [
+            {
+              "text": "1100",
+              "correct": true
+            },
+            {
+              "text": "1000",
+              "correct": false
+            },
+            {
+              "text": "1010",
+              "correct": false
+            },
+            {
+              "text": "0011",
+              "correct": false
+            }
+          ],
+          "shuffle": true
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Tiến hành mã hoá với bản tin u = [1 1 1 0]. Đa thức sinh g(x) = 1 + x+  x<sup>3</sup>. Thêm lỗi vào bit thứ 2 và thứ 5. Bản tin thu được sau giải mã là:",
+          "align": "left"
+        },
+        {
+          "type": "choice",
+          "options": [
+            {
+              "text": "1011",
+              "correct": true
+            },
+            {
+              "text": "1000",
+              "correct": false
+            },
+            {
+              "text": "1100",
+              "correct": false
+            },
+            {
+              "text": "0011",
+              "correct": false
+            }
+          ],
+          "shuffle": true
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "<b>Khả năng phát hiện lỗi của mã CRC-16</b>",
+          "align": "center"
+        },
+        {
+          "type": "text",
+          "text": "- Mã CRC có thể phát hiện được tất cả các lỗi đơn\n- Mã CRC có thể phát hiện được tất cả các lỗi gồm nhiều bit và có tổng số bit lỗi là số lẻ nếu ta chọn g(x) chia hết cho (x+1)\n- Mã CRC có thể phát hiện các lỗi nếu chuỗi dữ liệu sai có chiều dài ≤ bậc của g(x).\n- Trường hợp chuỗi dữ liệu sai có chiều dài lớn hơn bậc của g(x), xác suất không phát hiện được lỗi khoảng 1/2<sup>n</sup> (n là bậc của g(x)).\n- Lấy thí dụ mã CRC-32 (n=32), xác suất không dò ra một lỗi có chiều dài >33 bit là 1/2<sup>32</sup> (tương đương với khả năng dò ra lỗi là 99,99999998%).",
+          "align": "left"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Tính khả năng phát hiện lỗi của mã CRC-16",
+          "align": "left"
+        },
+        {
+          "type": "choice",
+          "options": [
+            {
+              "text": "99,99998%",
+              "correct": true
+            },
+            {
+              "text": "99,99999998%",
+              "correct": false
+            },
+            {
+              "text": "99,9998%",
+              "correct": false
+            },
+            {
+              "text": "99,98%",
+              "correct": false
+            }
+          ],
+          "shuffle": true
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "fill",
+          "text": "Chọn đa thức sinh: g(x) = x<sup>16</sup> + x<sup>12</sup> + x<sup>5</sup> + 1 \nTính CRC cho bản tin: 11000000000000000000000000000011\nKết quả thu được là {{1}}",
+          "blanks": [
+            {
+              "answer": "1110001111000001",
+              "kind": "text",
+              "tolerance": 0.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "fill",
+          "text": "Chọn đa thức sinh: g(x) = x<sup>16</sup> + x<sup>12</sup> + x<sup>5</sup> + x<sup>2</sup> + 1 \nTính CRC cho bản tin: 10000000000000000000000000000011\nKết quả thu được là {{1}}",
+          "blanks": [
+            {
+              "answer": "10000010011101",
+              "kind": "text",
+              "tolerance": 0.0
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "test": {
+    "pick": 0,
+    "questions": [
+      {
+        "blocks": [
+          {
+            "type": "text",
+            "text": "Mã hóa kênh làm tăng hay giảm tốc độ chuỗi bit:",
+            "align": "left"
+          },
+          {
+            "type": "choice",
+            "options": [
+              {
+                "text": "Tăng",
+                "correct": true
+              },
+              {
+                "text": "Giảm",
+                "correct": false
+              },
+              {
+                "text": "Không thay đổi",
+                "correct": false
+              },
+              {
+                "text": "Tùy từng loại mã kênh",
+                "correct": false
+              }
+            ],
+            "shuffle": true
+          }
+        ]
+      },
+      {
+        "blocks": [
+          {
+            "type": "text",
+            "text": "Sắp xếp yêu cầu tăng dần về chất lượng của các loại thông tin: 1.Thông tin văn bản (text), 2. Thông tin đa phương tiện (hình ảnh, video), 3.Thông tin dữ liệu, 4. Thông tin thoại.",
+            "align": "left"
+          },
+          {
+            "type": "choice",
+            "options": [
+              {
+                "text": "4, 2, 1, 3",
+                "correct": true
+              },
+              {
+                "text": "1, 2, 3, 4",
+                "correct": false
+              },
+              {
+                "text": "3, 1, 2, 4",
+                "correct": false
+              },
+              {
+                "text": "4, 2, 3, 1",
+                "correct": false
+              }
+            ],
+            "shuffle": true
+          }
+        ]
+      },
+      {
+        "blocks": [
+          {
+            "type": "text",
+            "text": "Trong mã khối nhị phân, kết quả cộng module 2 của hai từ mã cũng là một từ mã thuộc bộ mã đó là đúng hay sai.",
+            "align": "left"
+          },
+          {
+            "type": "choice",
+            "options": [
+              {
+                "text": "Đúng",
+                "correct": true
+              },
+              {
+                "text": "Sai",
+                "correct": false
+              }
+            ],
+            "shuffle": true
+          }
+        ]
+      },
+      {
+        "blocks": [
+          {
+            "type": "text",
+            "text": "Từ mã c = [1 0 1 1 1 0 1 0] có trọng lượng là bao nhiêu:",
+            "align": "left"
+          },
+          {
+            "type": "choice",
+            "options": [
+              {
+                "text": "5",
+                "correct": true
+              },
+              {
+                "text": "8",
+                "correct": false
+              },
+              {
+                "text": "3",
+                "correct": false
+              },
+              {
+                "text": "2",
+                "correct": false
+              }
+            ],
+            "shuffle": true
+          }
+        ]
+      },
+      {
+        "blocks": [
+          {
+            "type": "text",
+            "text": "Khoảng cách Hamming của c1 = [1 0 1 0 1 1 0] và c2 = [1 1 1 0 1 0 0] là bao nhiêu",
+            "align": "left"
+          },
+          {
+            "type": "choice",
+            "options": [
+              {
+                "text": "2",
+                "correct": true
+              },
+              {
+                "text": "3",
+                "correct": false
+              },
+              {
+                "text": "4",
+                "correct": false
+              },
+              {
+                "text": "5",
+                "correct": false
+              }
+            ],
+            "shuffle": true
+          }
+        ]
+      },
+      {
+        "blocks": [
+          {
+            "type": "text",
+            "text": "Khoảng cách Hamming của c1 = [1 0 1 0 1 1 0] và c2 = [1 1 1 0 1 0 0] là bao nhiêu.",
+            "align": "left"
+          },
+          {
+            "type": "choice",
+            "options": [
+              {
+                "text": "2",
+                "correct": true
+              },
+              {
+                "text": "3",
+                "correct": false
+              },
+              {
+                "text": "4",
+                "correct": false
+              },
+              {
+                "text": "5",
+                "correct": false
+              }
+            ],
+            "shuffle": true
+          }
+        ]
+      },
+      {
+        "blocks": [
+          {
+            "type": "text",
+            "text": "Khoảng cách hamming cực tiểu của mã Hamming (7, 4) là bao nhiêu:",
+            "align": "left"
+          },
+          {
+            "type": "choice",
+            "options": [
+              {
+                "text": "3",
+                "correct": true
+              },
+              {
+                "text": "2",
+                "correct": false
+              },
+              {
+                "text": "4",
+                "correct": false
+              },
+              {
+                "text": "5",
+                "correct": false
+              }
+            ],
+            "shuffle": true
+          }
+        ]
+      },
+      {
+        "blocks": [
+          {
+            "type": "text",
+            "text": "Cho u = [1 0 1 0]. v = u.G bằng bao nhiêu",
+            "align": "left"
+          },
+          {
+            "type": "choice",
+            "options": [
+              {
+                "text": "10101010",
+                "correct": true
+              },
+              {
+                "text": "10101101",
+                "correct": false
+              },
+              {
+                "text": "10001001",
+                "correct": false
+              },
+              {
+                "text": "10100011",
+                "correct": false
+              }
+            ],
+            "shuffle": true
+          }
+        ]
+      }
+    ]
+  }
+}

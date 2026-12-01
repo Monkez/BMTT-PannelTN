@@ -1,0 +1,879 @@
+{
+  "format": "bmtt-lesson",
+  "version": 2,
+  "title": "Bài 2. Điều khiển lỗi bằng mã Cyclic",
+  "pages": [
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "<b>I.LÝ THUYẾT CHUNG VỀ MÃ CYCLIC</b>",
+          "align": "center"
+        },
+        {
+          "type": "text",
+          "text": "Mã Cyclic  là một mã hệ thống (n,k) có tính chất sau:\n- Nếu v<sub>i</sub>=(a<sub>0</sub>, a<sub>1</sub>,…., a<sub>n-1</sub>) là một tổ hợp mã bất kỳ của bộ mã thì dịch chuyển vòng của v<sub>i</sub> cũng là từ mã của bộ mã này.\n- Với cách biểu diễn vector mã bằng một đa thức có thể xem là kết quả của việc nhân f<sub>i</sub>(x) với x theo mod (x<sup>n</sup> + 1) (Nhân đa thức vẫn được thực hiện bình thường nhưng x<sup>n</sup> = 1).\nĐể thuận tiện cho việc mô tả mã Cyclic  người ta thường biểu diễn tổ hợp mã dưới dạng đa thức có bậc (n-1). Các hệ số đa thức ững với các dấu mã và chỉ nhận một trong 2 giá trị “0” và “1”. Như vậy mỗi tổ hợp mã sẽ ứng với 1 đa xác định.",
+          "align": "left"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "<b>Đa thức sinh</b>\n<b> - Định nghĩa:</b> Là đa thức có bậc bé nhất trong số các đa thức ứng với các tổ hợp mã Cyclic  (trừ tổ hợp mã có mọi thành phần toàn không).\n<b> - Ký hiệu:</b> g(x).\nDựa vào đa thức sinh ta có thể định nghĩa mã Cyclic  như sau :\nMã Cyclic  (n, k) là mã mà tất cả các tổ hợp mã của nó là tập các đa thức có bậc ≤ (n-1) và chia hết cho đa thức sinh g(x).\nGiống như đối với mã hệ thống, ta có thể xây dựng mã Cyclic  theo ma trận sinh G và ma trân kiểm tra H.",
+          "align": "left"
+        },
+        {
+          "type": "image",
+          "src": "media/p003.png",
+          "width": 0.0,
+          "align": "center"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "<b>Ví dụ:</b>\nCho nhị thức x<sup>7</sup>+1=(1+x)(1+x+x<sup>3</sup>)(1+x<sup>2</sup>+x<sup>3</sup>) do vậy tất cả bộ mã Cyclic  có n=7 cho ở bảng sau:",
+          "align": "left"
+        },
+        {
+          "type": "image",
+          "src": "media/p004.png",
+          "width": 0.0,
+          "align": "center"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Đa thức nào dưới đây có thể được sử dụng làm ma trận sinh của mã Cyclic (7, 4). (1) g(x) = 1 + x + x<sup>3</sup>; (2) g(x) = 1 + x<sup>2</sup> + x<sup>3</sup>;  (3) g(x) = 1 + x + x<sup>2</sup> + x<sup>3</sup>;",
+          "align": "left"
+        },
+        {
+          "type": "choice",
+          "options": [
+            {
+              "text": "Cả đa thức (1) và đa thức (2).",
+              "correct": true
+            },
+            {
+              "text": "Chỉ đa thức (1)",
+              "correct": false
+            },
+            {
+              "text": "Chỉ đa thức (2)",
+              "correct": false
+            },
+            {
+              "text": "Cả 3 đa thức đều đúng.",
+              "correct": false
+            }
+          ],
+          "shuffle": true
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Đa thức sinh của mã Cyclic phải có tính chất tối thiểu.",
+          "align": "left"
+        },
+        {
+          "type": "choice",
+          "options": [
+            {
+              "text": "Đúng",
+              "correct": true
+            },
+            {
+              "text": "Sai",
+              "correct": false
+            }
+          ],
+          "shuffle": true
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Ví dụ mã Cyclic (7, 4) có đa thức sinh g(x) = 1 + x + x<sup>3</sup>, các tổ hợp mã của bộ mã này được trình bày duới bảng sau:",
+          "align": "left"
+        },
+        {
+          "type": "image",
+          "src": "media/p007.png",
+          "width": 0.0,
+          "align": "center"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Tốc độ mã của mã Cyclic (7, 4) là:",
+          "align": "left"
+        },
+        {
+          "type": "choice",
+          "options": [
+            {
+              "text": "4/7",
+              "correct": true
+            },
+            {
+              "text": "7/4",
+              "correct": false
+            },
+            {
+              "text": "1",
+              "correct": false
+            },
+            {
+              "text": "0.5",
+              "correct": false
+            }
+          ],
+          "shuffle": true
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Số từ mã được sử dụng trong bộ mã Cyclic (7, 4) là:",
+          "align": "left"
+        },
+        {
+          "type": "choice",
+          "options": [
+            {
+              "text": "16",
+              "correct": true
+            },
+            {
+              "text": "128",
+              "correct": false
+            },
+            {
+              "text": "256",
+              "correct": false
+            },
+            {
+              "text": "64",
+              "correct": false
+            }
+          ],
+          "shuffle": true
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Số từ mã cấm trong bộ mã Cyclic (7, 4) là:",
+          "align": "left"
+        },
+        {
+          "type": "choice",
+          "options": [
+            {
+              "text": "112",
+              "correct": true
+            },
+            {
+              "text": "16",
+              "correct": false
+            },
+            {
+              "text": "32",
+              "correct": false
+            },
+            {
+              "text": "64",
+              "correct": false
+            }
+          ],
+          "shuffle": true
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "<b>Phương pháp mã hoá</b>\n<b>Mô tả từ mã của mã Cyclic  hệ thống</b>\n- Định nghĩa; Mã Cyclic  (n, k) được gọi là mã hệ thống nếu ta có thể chỉ rõ vị trí các dấu mang tin và các dấu kiểm tra trong từ mã.\n<b>Phương pháp mã hóa</b>\nTừ đây ta đưa ra các bước của thuật toán mã hoá Cyclic  như sau:\nBước 1: Nhân đa thức cần phải mã hoá a(x) với x<sup>n-k</sup>\nBước 2: Chia đa thức tích a(x)*x<sup>n-k</sup> cho g(x) nhận được phần dư b(x).\nBước 3: Hình thành từ mã b(x) + a(x)*x<sup>n-k</sup>.",
+          "align": "left"
+        },
+        {
+          "type": "image",
+          "src": "media/p011.png",
+          "width": 0.0,
+          "align": "center"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "<b>Ví dụ:</b>\nMã hoá tin  u = [0 1 0 1] với đa thức sinh  g(x) = x<sup>3</sup> + x + 1.\nTa có: u =  [0 1 0 1] nên a(x) = x<sup>3</sup> + x + 1.\nThực hiện phép chia như hình bên, ta thu được phần dư là: b(x) = x + 1.\nBên cạnh đó: a(x)*x<sup>n-k</sup> = ( x<sup>3</sup> + x + 1)*x<sup>3</sup> = x<sup>6</sup> + x<sup>4</sup>.\nVậy từ mã thu được là c(x) = 1 + x + x<sup>4</sup> + x<sup>6</sup> = 1100101 ( Viết theo chiều từ bậc nhỏ đến bậc lớn).",
+          "align": "left"
+        },
+        {
+          "type": "image",
+          "src": "media/p012.png",
+          "width": 0.0,
+          "align": "center"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Sử dụng phương pháp mã hoá được trình bày ở trên. Từ mã thu được khi mã hoá bản tin u = [1 1 0 1] với đa thức sinh x<sup>3</sup> + x<sup>2</sup> + 1 là:",
+          "align": "left"
+        },
+        {
+          "type": "choice",
+          "options": [
+            {
+              "text": "0001011",
+              "correct": true
+            },
+            {
+              "text": "1010101",
+              "correct": false
+            },
+            {
+              "text": "0011101",
+              "correct": false
+            },
+            {
+              "text": "0101101",
+              "correct": false
+            }
+          ],
+          "shuffle": true
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "<b>Phương pháp giải mã</b>\nViệc giải mã Cyclic  bao gồm ba bước như việc giải mã khối tuyến tính:\nBước 1: Tính syndrome.\nBước 2: Dựa vào syndrome để xác định vector lỗi.\nBước 3: Sửa lỗi, thực hiện phép cộng modul 2 giữa vector lỗi và vector nhận được.\nNhư ta đã biết từ mã nhận được ở đầu thu r(x) có thể biểu diễn như sau:",
+          "align": "left"
+        },
+        {
+          "type": "text",
+          "text": "r(x) = v(x) + e(x)",
+          "align": "center"
+        },
+        {
+          "type": "text",
+          "text": "Trong đó e(x) là vector sai.\nSơ đồ khối chung của máy giải mã được mô tả như hình vẽ :",
+          "align": "left"
+        },
+        {
+          "type": "image",
+          "src": "media/p014.png",
+          "width": 0.0,
+          "align": "center"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Có thể xây dựng bảng symdrome cho bộ mã để có thể giúp bộ mã sửa được số lỗi nhiều hơn 1 không.",
+          "align": "left"
+        },
+        {
+          "type": "choice",
+          "options": [
+            {
+              "text": "Không",
+              "correct": true
+            },
+            {
+              "text": "Có",
+              "correct": false
+            }
+          ],
+          "shuffle": true
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "<b>Mạch nhân và chia đa thức đa thức:</b> Một trong những ưu thế của mã cyclic là có thể thực hiện thiết bị mã hóa, giải mã khá thuận tiện trên than ghi dịch. Mặt khác, từ những phân tích nói trên để thực hiện mã hóa mã cyclic cần thực hiện các mạch nhân và chia đa thức. Dưới đây xem xét thực hiện mạch nhân, chia đa thức sử dụng thanh ghi dịch, đây là cơ sở nghiên cứu vấn đề thực hiện mạch mã hóa và giải mã trong các bài tiếp theo.",
+          "align": "left"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Mạch nhân đa thức, xét 2 đa thức:\n  a(x) = a<sub>0</sub> + a<sub>1</sub>x + a<sub>2</sub>x<sup>2</sup> + .... + a<sub>m</sub>x<sup>m</sup>\n  g(x) = g<sub>0</sub> + g<sub>1</sub>x + g<sub>2</sub>x<sup>2</sup> + .... + g<sub>n</sub>x<sup>n</sup>\nMạch nhân đa thức có thể thực hiện theo sơ đồ sau:",
+          "align": "left"
+        },
+        {
+          "type": "image",
+          "src": "media/p017.png",
+          "width": 0.0,
+          "align": "center"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Có thể thực hiện mạch chia hai đa thức với một trong 2 dạng dưới đây.\n- Mạch chia đa thức a(x) bậc m cho g(x) sau (m+1) nhịp, Sau (m+1) nhịp các hệ số của đa thức thương được đưa ra ngoài qua đầu ra, các hệ số của đa thức dư của phép chia được chứa trong các phần tử ghi dịch.",
+          "align": "left"
+        },
+        {
+          "type": "image",
+          "src": "media/p018.png",
+          "width": 0.0,
+          "align": "center"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Mạch chia đa thức a(x) cho g(x) sau (m-n)+1 nhịp, Sau (m+1) - n = m - n+1 nhịp các hệ số của đa thức thương được đưa đến đầu ra, các hệ số của đa thức dư của phép chia được chứa trong các phần tử ghi dịch.",
+          "align": "left"
+        },
+        {
+          "type": "image",
+          "src": "media/p019.png",
+          "width": 0.0,
+          "align": "center"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "<b>II. TRÌNH TỰ THỰC HÀNH</b>",
+          "align": "center"
+        },
+        {
+          "type": "text",
+          "text": "<b> Chuẩn bị thực hành </b>\n- Phòng thí nghiệm (PTN) đảm bảo về nguồn điện, ánh sáng.\n- Đảm bảo panel Điều khiển lỗi hoạt động tốt.\n- Đảm bảo đầy đủ đồng bộ phụ kiện đi kèm với panel thí nghiệm.\n- Đảm bảo đồng hồ vạn năng hoạt động tốt.",
+          "align": "left"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "<b>Tiến hành thực hành</b>\nSơ đồ liên kết Panel thí nghiệm với các thiết bị đo lường và ngoại vi được thể hiện như trên Hình 2. Trong đó, nguồn một chiều ổn định được lấy từ đế của Panel thí nghiệm, có nhiệm vụ cấp nguồn làm đầu vào cho Panel thí nghiệm làm việc, cụ thể cấp nguồn +5V cho mạch.\nMáy tính sẽ gửi các lệnh điều khiển từ giao diện màn hình máy tính xuống mạch điện để thực hiện đóng/ngắt các chuyển mạch nhằm thay đổi các tham số/chế độ làm việc của mạch thí nghiệm.",
+          "align": "left"
+        },
+        {
+          "type": "image",
+          "src": "media/p021.png",
+          "width": 0.0,
+          "align": "center"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Sơ đồ mạch thực tế trên panel của mạch mã hóa Cyclic (7, 4) được thể hiện trên Hình 3. Mạch gồm 5 khu vực chính bao gồm: 1. Mạch chia đa thức; 2. Dải led hiện thị lỗi tim được khi giải mã; 3. Dải led hiện thỉ từ mã thu được sau giải mã; 4. Dải led hiển thị giá trị của bảng Symdrome.",
+          "align": "left"
+        },
+        {
+          "type": "image",
+          "src": "media/p022.png",
+          "width": 0.0,
+          "align": "center"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "<b>1. Mã hóa</b>\n<b>Bước 1:</b> Học viên tìm hiểu kỹ về lý thuyết mã hóa và giải mã Cyclic.\n<b>Bước 2:</b> Nắp Pannel thí nghiệm vào mạch đế, bật nguồn trên mạch đế.\n<b>Bước 3:</b> Cài đặt đa thức sinh cho mã Cyclic thông qua switch 1 và 2.  Đa thức sinh của mã Cyclic (7, 4) có dạng g(x) = 1 + s1*x + s2*x<sup>2</sup> + x<sup>3</sup>.\n- Switch 1 bật (vị trí dư tương ứng s1 = 1, Switch 1 tắt tương ứng s1 = 0.\n- Switch 2 bật (vị trí dư tương ứng s2 = 1, Switch 2 tắt tương ứng s2 = 0.",
+          "align": "left"
+        },
+        {
+          "type": "image",
+          "src": "media/p023.png",
+          "width": 0.0,
+          "align": "center"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "<b>Bước 4:</b> Reset trạng thái các ô nhớ trong bộ chia đa thức:\nKhi mới cấp nguồn cho pannel thí nghiệm, các ô nhớ 1, 2, 3 của bộ chia có giá trị bất kỳ. Đề sử dụng mạch chia thực hiện phép chia đa thức một cách chính xác, ta cần reset các ô nhớ đó về giá trị bằng 0. Cách làm:\n- Trên phần mềm thí nghiệm, nhấn button điều khiển khóa để đưa mạch về chế độ “Thực hành mã Cyclic (7, 4)”\n- Gạt switch “enable input” xuống dưới để đưa đầu vào bộ chia xuống đất (mức logic 0).\n- Gạt switch chọn đầu ra về vị trí 5-7 để đầu trạng thái các ô nhớ của mạch chia sẽ đẩy ra đầu ra của mạch chia.\n- Nhấn phím M_CLK ở góc phải dưới cùng Pannel thí nghiệm để cấp sung clock cho bộ chia đến bao khi đèn báo trạng thái trên các ô nhớ 1, 2, 3 và đèn led báo trạng thái đầu ra bộ chia từ c1 đến c7 đều tắt.",
+          "align": "left"
+        },
+        {
+          "type": "image",
+          "src": "media/p024.png",
+          "width": 0.0,
+          "align": "center"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "<b>Bước 5:</b> Tiến hành mã hóa:\n- Gạt switch chế độ về chế độ mã hóa, gạt switch enable input lên trên để cho phép đầu vào, gạt switch chọn đầu ra về ‘1-4’.\n- Chọn mức logic đầu vào bằng switch input, nhấn M_CLK để tạo xung clk, lần lượt đưa 4 bit bản tin cần mã hóa vào mạch chia.\n- Sau 4 xung clock, gạt switch enable input về ‘5-7’, switch chọn đầu ra về ‘5-7’. Tiếp tục nhấn 3 lần M_CLK.\n- Kết thúc, quá trình trên đã tạo đủ 7 xung clk, quan sát từ mã thu được.\n- Hình dưới là ví dụ khi mã hóa bản tin 1010 với ma trận sinh g(x) = 1 + x + x<sup>3</sup>.",
+          "align": "left"
+        },
+        {
+          "type": "image",
+          "src": "media/p025.png",
+          "width": 0.0,
+          "align": "center"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Sử dụng phương pháp mã hoá được trình bày ở trên. Từ mã thu được khi mã hoá bản tin u = [1 1 0 1] với đa thức sinh x<sup>3</sup> + x<sup>2</sup> + 1 là:",
+          "align": "left"
+        },
+        {
+          "type": "choice",
+          "options": [
+            {
+              "text": "0001101",
+              "correct": true
+            },
+            {
+              "text": "1011101",
+              "correct": false
+            },
+            {
+              "text": "1111101",
+              "correct": false
+            },
+            {
+              "text": "111101",
+              "correct": false
+            }
+          ],
+          "shuffle": true
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Sử dụng phương pháp mã hoá được trình bày ở trên. Từ mã thu được khi mã hoá bản tin u = [1 0 0 1] với đa thức sinh x<sup>3</sup> + x + 1 là:",
+          "align": "left"
+        },
+        {
+          "type": "choice",
+          "options": [
+            {
+              "text": "0111001",
+              "correct": true
+            },
+            {
+              "text": "1011001",
+              "correct": false
+            },
+            {
+              "text": "1001110",
+              "correct": false
+            },
+            {
+              "text": "111101",
+              "correct": false
+            }
+          ],
+          "shuffle": true
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "<b>2. Giải mã</b>\n<b>Bước 1: Cấu hình bảng symdrome.</b>\nTrên phần mêm Pannel điều khiển lỗi, vận dụng kiến thức đã học, cài đặt giá trị của bảng Symdrome theo đúng với đa thức sinh của bộ mã rồi ấn vào button “Áp dung” để gửi cấu hình bảng Symdrome xuống Pannel thí nghiệm, kiểm tra lại xem giá trị bảng Symdrome trên Pannel đã giống như đã cấu hính trên phần mềm chưa.\n<b>Bước 2:</b> Đưa từ mã qua kênh truyền, tính symdrome cho từ mã thu được bằng mạch chia đa thức khi không có lỗi trên kênh truyền.\n<b>Bước 3:</b>Đưa từ mã qua kênh truyền, tính symdrome cho từ mã thu được bằng mạch chia đa thức khi có lỗi trên kênh truyền.",
+          "align": "left"
+        },
+        {
+          "type": "image",
+          "src": "media/p028.png",
+          "width": 0.0,
+          "align": "center"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Ví dụ mã hoá và giải mã với bản tin u = [1 1 0 1].\n<b>Bước 1:</b> Tiến hành mã hoá. Thu được từ mã [1 1 0 1 0 11].\n<b>Bước 2:</b> Gạt switch \"enable input\" lên vị trí ON, gạt switch \"output\" về vị trí \"1-4\".\n<b>Bước 3:</b> Tiến hành đưa từ mã vào mạch chia lần lượt từng bit một bằng nút \"M_CLK\". Quá trình đưa từ mã vào, nếu muốn thêm lỗi vào bít nào, gạt switch \"e\" lên vị trí \"ON\" trước khi đưa bít đó vào sau đó gạt swith về \"OFF\". Ví dụ: Muốn thêm lỗi vào bít thứ 3, ta nhấn 2 lần phím M_CLK để đưa 2 bít đầu tiên không có lỗi. Gạt switch \"e\" lên vị trí \"ON\", nhận 1 lần M_CLK để cộng lỗi vào bít thứ 3. Gạt swith về \"OFF\", nhấn M_CLK thêm 4 lần để đưa 4 bít còn lại của từ mã vào mạch chia.\n<b>Bước 4:</b> Sau khi chia xong, quan sát trạng thái ô nhớ của mạch chia. Đó là kết quả phân dư. Khi bảng symdrome được cấu hình đúng. Mạch logic sẽ so sánh phần dư đó với bảng symdrome dể tìm ra vị trí bít bị sai và sửa lại.",
+          "align": "left"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Sử dụng phương pháp giải mã trên. Chọn đa thức sinh là g(x) = x<sup>3</sup> + x + 1. Tiến hành mã hoá bản tin u = [1 0 0 0]. Thêm lỗi vào vị trí thứ 1 và thứ 2. Từ mã sau khi giải mã thu được là",
+          "align": "left"
+        },
+        {
+          "type": "choice",
+          "options": [
+            {
+              "text": "1110010",
+              "correct": true
+            },
+            {
+              "text": "0010001",
+              "correct": false
+            },
+            {
+              "text": "1001000",
+              "correct": false
+            },
+            {
+              "text": "1010100",
+              "correct": false
+            }
+          ],
+          "shuffle": true
+        }
+      ]
+    }
+  ],
+  "test": {
+    "pick": 0,
+    "questions": [
+      {
+        "blocks": [
+          {
+            "type": "text",
+            "text": "Mã Cyclic (7, 4) là mã",
+            "align": "left"
+          },
+          {
+            "type": "choice",
+            "options": [
+              {
+                "text": "Mã hóa bản tin dài 4 bít thành từ mã dài 7 bít",
+                "correct": true
+              },
+              {
+                "text": "Thêm 4 bit vào bản tin dài 3 bít để tạo thành từ mã dài 7 bít",
+                "correct": false
+              }
+            ],
+            "shuffle": true
+          }
+        ]
+      },
+      {
+        "blocks": [
+          {
+            "type": "fill",
+            "text": "Mã Cyclic (7, 4) có khoảng cách hamming cực hiểu là {{1}}, có khả năng phát hiện {{2}} lỗi và có khả năng sửa {{3}} lỗi:",
+            "blanks": [
+              {
+                "answer": "3",
+                "kind": "number",
+                "tolerance": 0.1
+              },
+              {
+                "answer": "2",
+                "kind": "number",
+                "tolerance": 0.1
+              },
+              {
+                "answer": "1",
+                "kind": "number",
+                "tolerance": 0.1
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "blocks": [
+          {
+            "type": "text",
+            "text": "Quá trình mã hóa, từ xung nhịp 5-7, khóa “enable input” được gạt xuống vị trí đất để làm gì:",
+            "align": "left"
+          },
+          {
+            "type": "choice",
+            "options": [
+              {
+                "text": "Để đảm bảo 3 bít cuối cùng đưa vào mạch chia là “000”.",
+                "correct": true
+              },
+              {
+                "text": "Để tắt chức năng chia của mạch chia",
+                "correct": false
+              },
+              {
+                "text": "Để đầu vào mạch chia không bị đảo giá trị",
+                "correct": false
+              },
+              {
+                "text": "Để đầu vào mạch chia khi đó được đảo giá trị",
+                "correct": false
+              }
+            ],
+            "shuffle": true
+          }
+        ]
+      },
+      {
+        "blocks": [
+          {
+            "type": "text",
+            "text": "Quá trình mã hóa, từ xung nhịp 1-4, khóa chọn giá trị đầu ra được gạt xuống vị trí đất để làm gì:",
+            "align": "left"
+          },
+          {
+            "type": "choice",
+            "options": [
+              {
+                "text": "Để các bít đầu ra được lấy trực tiếp từ các bit đầu vào",
+                "correct": true
+              },
+              {
+                "text": "Để đảo giá trị các bit đầu ra",
+                "correct": false
+              },
+              {
+                "text": "Để giá trị các bit đầu ra không bị đảo",
+                "correct": false
+              },
+              {
+                "text": "Để đẩy giá trị các ô nhớ đệm trong mạch chia ra đầu ra",
+                "correct": false
+              }
+            ],
+            "shuffle": true
+          }
+        ]
+      },
+      {
+        "blocks": [
+          {
+            "type": "text",
+            "text": "Thực hành trên pannel thí nghiệm mã hóa bản tin u = 1010 với g(x) = 1 + x + x<sup>3</sup>. Kết quả từ mã thu được là:",
+            "align": "left"
+          },
+          {
+            "type": "choice",
+            "options": [
+              {
+                "text": "1100101",
+                "correct": true
+              },
+              {
+                "text": "1010101",
+                "correct": false
+              },
+              {
+                "text": "1010001",
+                "correct": false
+              },
+              {
+                "text": "1100101",
+                "correct": false
+              }
+            ],
+            "shuffle": true
+          }
+        ]
+      },
+      {
+        "blocks": [
+          {
+            "type": "text",
+            "text": "Để xây dựng bảng symdrome, giải sử từ mã cần truyền đi là c = 0000000, tiến hành đánh lỗi vào từng vị trí, ghi kết quả phép dư của bộ chia tương ưng e1, e2, ..., e7. Dùng phương pháp trên, với g(x) = 1 + x + x<sup>3</sup>, ta thu đươc e1 = (1), e2 = (2), e3 = (3):",
+            "align": "left"
+          },
+          {
+            "type": "choice",
+            "options": [
+              {
+                "text": "110",
+                "correct": true
+              },
+              {
+                "text": "011",
+                "correct": false
+              },
+              {
+                "text": "111",
+                "correct": false
+              },
+              {
+                "text": "101",
+                "correct": false
+              }
+            ],
+            "shuffle": true
+          }
+        ]
+      },
+      {
+        "blocks": [
+          {
+            "type": "text",
+            "text": "Bản symdrome dùng trên pannel thí nghiệm bị dịch so với bảng symdrome trên lý thuyết 3 bít (e1 theo lý thyết ứng với lỗi ở bít số 4, e2 ứng với lỗi ở bit thứ 5,...) là do:",
+            "align": "left"
+          },
+          {
+            "type": "choice",
+            "options": [
+              {
+                "text": "Mạch chia bị sai",
+                "correct": true
+              },
+              {
+                "text": "Mạch chia sử dụng trong bộ giải mã khác với mạch chia theo lý thuyết, số chia trong mạch chia này đã được tự động nhân với x3",
+                "correct": false
+              },
+              {
+                "text": "Mạch chia sử dụng trong bộ giải mã khác với mạch chia theo lý thuyết, số chia trong mạch chia theo lý thuyết đã được tự động nhân với x3",
+                "correct": false
+              }
+            ],
+            "shuffle": true
+          }
+        ]
+      },
+      {
+        "blocks": [
+          {
+            "type": "text",
+            "text": "Thực hành trên pannel thí nghiệm mã hóa bản tin u = 1010 với g(x) = 1 + x<sup>2</sup> + x<sup>3</sup>. Kết quả từ mã thu được là:",
+            "align": "left"
+          },
+          {
+            "type": "choice",
+            "options": [
+              {
+                "text": "1000101",
+                "correct": true
+              },
+              {
+                "text": "1010101",
+                "correct": false
+              },
+              {
+                "text": "1010001",
+                "correct": false
+              },
+              {
+                "text": "1100101",
+                "correct": false
+              }
+            ],
+            "shuffle": true
+          }
+        ]
+      },
+      {
+        "blocks": [
+          {
+            "type": "text",
+            "text": "Thực hành trên pannel thí nghiệm mã hóa bản tin u = 1011 với g(x) = 1 + x<sup>2</sup> + x<sup>3</sup>. Kết quả từ mã thu được là:",
+            "align": "left"
+          },
+          {
+            "type": "choice",
+            "options": [
+              {
+                "text": "1000101",
+                "correct": true
+              },
+              {
+                "text": "1011101",
+                "correct": false
+              },
+              {
+                "text": "1011011",
+                "correct": false
+              },
+              {
+                "text": "1101101",
+                "correct": false
+              }
+            ],
+            "shuffle": true
+          }
+        ]
+      },
+      {
+        "blocks": [
+          {
+            "type": "text",
+            "text": "Với g(x) = 1 + x<sup>2</sup> + x<sup>3</sup>, tiến hành giải mã từ mã c = 1010011, thu được bản tin u là:",
+            "align": "left"
+          },
+          {
+            "type": "choice",
+            "options": [
+              {
+                "text": "1100",
+                "correct": true
+              },
+              {
+                "text": "1101",
+                "correct": false
+              },
+              {
+                "text": "1001",
+                "correct": false
+              },
+              {
+                "text": "0101",
+                "correct": false
+              }
+            ],
+            "shuffle": true
+          }
+        ]
+      }
+    ]
+  }
+}

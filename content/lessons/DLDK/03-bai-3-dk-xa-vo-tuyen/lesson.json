@@ -1,0 +1,826 @@
+{
+  "format": "bmtt-lesson",
+  "version": 2,
+  "title": "Bài 3. ĐK xa Vô tuyến",
+  "pages": [
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "<b>I. MỤC ĐÍCH, YÊU CẦU</b>",
+          "align": "center"
+        },
+        {
+          "type": "text",
+          "text": "<b>1. Mục đích</b>\n- Bài thực hành giúp học viên hiểu về nguyên lý điều khiển xa qua vô tuyến, các mô-đun hỗ trợ cho điều khiển xa vô tuyến.\n- Thành thạo trong lập trình điều khiển xa vô tuyến sử dụng ATMEGA32 và Arduino-Nano.\n- Nâng cao được kỹ năng kết hợp giữa thiết kế phần cứng và phần mềm trong bài toán điều khiển.\n<b>2. Yêu cầu</b>\n- Học viên đã được trang bị các kiến thức về mạch điện tử.\n- Học viên đã được trang bị các kiến thức và kỹ năng về lập trình cho vi điều khiển ATMEGA32 và Arduino-Nano.\n- Học viên đã được trang bị các kiến thức an toàn khi làm việc với các thiết bị điện tử.",
+          "align": "left"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "<b>II. TÓM TẮT LÝ THUYẾT</b>",
+          "align": "center"
+        },
+        {
+          "type": "text",
+          "text": "<b>1. Cơ sở lý thuyết chung</b>\n<b>1.1. Tổng quan về mô-đun HC-05</b>\nMô-đun Bluetooth HC-05 là một thiết bị giao tiếp không dây đơn giản dựa trên giao thức Bluetooth. Mô-đun này dựa trên IC Bluetooth chip đơn BC417 tuân thủ tiêu chuẩn Bluetooth v2.0 và hỗ trợ cho cả giao diện UART và USB. Hình 1 thể hiện cấu tạo và sơ đồ chân của mô-đun HC-05. Chúng ta quan tâm đến 6 chân trên mô-đun là EN, +5V, GND, TX, RX và STATE.",
+          "align": "left"
+        },
+        {
+          "type": "image",
+          "src": "media/p003.png",
+          "width": 0.0,
+          "align": "center"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "<b>Chức năng của các chân như sau:</b>\n<b>- EN:</b> Đây là chân cho phép. Khi chân này được bỏ trống hoặc được kết nối với 3,3V, mô-đun được cho phép hoạt động. Nếu chân này được kết nối với GND, mô-đun bị vô hiệu hóa.\n- <b>+5V:</b> Đây là chân cấp nguồn nên được nối với +5V. Vì mô-đun có bộ điều chỉnh điện áp 3,3V trên bo mạch nên chúng ta có thể cung cấp nguồn +5V.\n- <b>GND:</b> Chân nối đất.\n- <b>TX:</b> Đây là chân truyền tín hiệu của giao tiếp UART.\n- <b>RX:</b> Đây là chân nhận tín hiệu của giao tiếp UART.\n- <b>STATE:</b> Đây là một chân chỉ báo trạng thái. Chân này ở mức THẤP khi mô-đun không được kết nối với bất kỳ thiết bị nào. Khi mô-đun được ghép nối với bất kỳ thiết bị nào, chân này sẽ ở mức CAO.\n   Mô-đun Bluetooth HC-05 có thể được cấu hình ở hai chế độ hoạt động: Chế độ lệnh (Command Mode) và Chế độ dữ liệu (Data Mode).\n   Trong Chế độ lệnh, chúng ta có thể giao tiếp với mô-đun Bluetooth thông qua các lệnh AT để định cấu hình các cài đặt và tham số khác nhau của mô-đun như xem thông tin firmware, thay đổi tốc độ UART, thay đổi tên mô-đun, set mô-đun hoặc là Master hoặc là Slave, v.v..",
+          "align": "left"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "   Một điểm quan trọng về mô-đun HC-05 là nó có thể được cấu hình là Master hoặc Slave trong một cặp giao tiếp. Để chọn một trong hai chế độ, chúng ta cần kích hoạt Chế độ lệnh và gửi các lệnh AT thích hợp.\n   Đối với Chế độ dữ liệu, ở chế độ này, mô-đun được sử dụng để liên lạc với thiết bị Bluetooth khác, tức là việc truyền dữ liệu xảy ra trong chế độ này.\n   Lưu ý: Đèn LED trên board mạch được sử dụng để biểu thị trạng thái của kết nối. Khi mô-đun không được kết nối, đèn LED nhấp nháy hoặc nhấp nháy liên tục. Khi mô-đun được kết nối, đèn LED nhấp nháy với thời gian khoảng 2 giây/lần.\nCài đặt mặc định của mô-đun HC-05 như sau:\n- Mật khẩu: 1234 (hoặc 0000)\n- Loại: Slave\n- Chế độ: Data\n- Tốc độ Baud: 9600 với 8 bit dữ liệu, không có bit parity và 1 bit stop",
+          "align": "left"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "<b>1.2. Tổng quan về mô-đun ESP8266</b>\nMạch thu phát Wifi ESP8266 Uart ESP-01 sử dụng IC Wifi SoC ESP8266 của hãng Espressif, được sử dụng để kết nối với vi điều khiển thực hiện chức năng truyền nhận dữ liệu qua Wifi, mạch có thiết kế nhỏ gọn, sử dụng giao tiếp UART với bộ thư viện và code mẫu rất nhiều từ cộng đồng. Mạch thu phát wifi ESP-01 được sử dụng trong các ứng dụng IoT và điều khiển thiết bị qua Wifi,… Mô-đun ESP8266 có khả năng xử lý và có bộ nhớ để lưu trữ trên bo mạch. Điều này cho phép mô-đun khả năng kết hợp với các cảm biến và thiết bị khác thông qua GPIO.\n<b>Thông số kỹ thuật của mô-đun như sau:</b>\n- Điện áp sử dụng: 3,3 VDC\n- Điện áp giao tiếp: 3,3 VDC\n- Dòng tiêu thụ: Tối đa 320 mA.\n- Hỗ trợ chuẩn 802.11 b/g/n.\n- Wi-Fi 2,4 GHz, hỗ trợ các chuẩn bảo mật như: OPEN, WEP, WPA_PSK, WPA2_PSK, WPA_WPA2_PSK.\n- Hỗ trợ cả 2 giao tiếp TCP và UDP.\n- Chuẩn giao tiếp UART với Firmware hỗ trợ bộ tập lệnh AT, tốc độ truyền nhận dữ liệu mặc định là 9600 hoặc 115200.\n- Có 3 chế độ hoạt động: Client, Access Point, Both Client and Access Point.\n- Kích thước: 24,8 x 14,3 mm",
+          "align": "left"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "<b>Sơ đồ chân của mô-đun ESP8266 được thể hiện như trên hình cụ thể như sau:</b>\n- <b>VCC:</b> 3,3V, dòng có thể lên 300 mA vì thế cần mạch nguồn riêng  sử dụng IC nguồn chuyên dụng AMS1117 để chuyển nguồn từ 5V thành 3,3V.\n- <b>GND:</b> 0V\n- <b>TX:</b> Chân TX của giao thức truyền nhận UART, kết nối đến chân RX của vi điều khiển.\n- <b>RX:</b> Chân RX của giao thức truyền nhận UART, kết nối đến chân TX của vi điều khiển.\n- <b>RST:</b>  Chân reset, kéo xuống GND để reset.\n- <b>CH_PD:</b> Chân này nếu được kéo lên mức cao mô-đun sẽ bắt đầu thu phát wifi, kéo xuống mức thấp mô-đun dừng phát wifi. Vì mô-đun ESP8266 khởi động hút dòng lớn nên chúng ta giữ chân này ở mức 0V khi khởi động hệ thống của mình, sau 2s hãy kéo chân CH_PD lên 3,3V để đảm bảo mô-đun hoạt động ổn định.\n- <b>GPIO0:</b> Kéo xuống thấp cho chế độ cập nhật firmware.\n- <b>GPIO2:</b> Không sử dụng.",
+          "align": "left"
+        },
+        {
+          "type": "image",
+          "src": "media/p007.png",
+          "width": 0.0,
+          "align": "center"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "<b>1.3. Tổng quan về công nghệ LORA</b>\n<b>1.3.1. Mô-đun LORA SX-1278</b>\nE32-TTL-1W là mô-đun thu phát không dây với công nghệ trải phổ LoRa, hoạt động tại dải tần 410~441MHz, dựa trên chip RFIC SX1278 được sản xuất bởi SEMTECH, có sẵn khả năng truyền nhận với mức logic TTL. Với khoảng cách thu phát lớn, mật độ năng lượng tập trung nên khả năng chống nhiễu tốt. Mô-đun có chức năng mã hóa và nén dữ liệu, nên cải thiện xác suất nhiễu, cải thiện độ tin cậy và hiệu quả truyền. Mô-đun cung cấp nhiều chế độ truyền tiết kiệm năng lượng, cũng cho phép tùy biến các mức công suất phát theo yêu cầu và khoảng cách truyền dẫn. Ngoài ra mô-đun còn có khả năng đánh địa chỉ với 65536 địa chỉ khác nhau cho phép ta dễ dàng cấu hình thành các mạng nội bộ.",
+          "align": "left"
+        },
+        {
+          "type": "image",
+          "src": "media/p008.png",
+          "width": 0.0,
+          "align": "center"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "<i>Thông số kỹ thuật</i>",
+          "align": "center"
+        },
+        {
+          "type": "image",
+          "src": "media/p009.png",
+          "width": 0.0,
+          "align": "center"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "<i>Thông số kỹ thuật</i>",
+          "align": "center"
+        },
+        {
+          "type": "image",
+          "src": "media/p010.png",
+          "width": 0.0,
+          "align": "center"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "<i>Thông số kỹ thuật</i>",
+          "align": "center"
+        },
+        {
+          "type": "image",
+          "src": "media/p011.png",
+          "width": 0.0,
+          "align": "center"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "<i>Thông số kỹ thuật</i>",
+          "align": "center"
+        },
+        {
+          "type": "image",
+          "src": "media/p012.png",
+          "width": 0.0,
+          "align": "center"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "<i>Định nghĩa và kích thước cơ khí của các chân</i>",
+          "align": "center"
+        },
+        {
+          "type": "image",
+          "src": "media/p013.png",
+          "width": 0.0,
+          "align": "center"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "<i>Mô tả các chân của mô-đun</i>",
+          "align": "center"
+        },
+        {
+          "type": "image",
+          "src": "media/p014.png",
+          "width": 0.0,
+          "align": "center"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "<i>Mô tả các chế độ hoạt động</i>",
+          "align": "center"
+        },
+        {
+          "type": "image",
+          "src": "media/p015.png",
+          "width": 0.0,
+          "align": "center"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "<b>1.3.2. Mô-đun LORA RA-01</b>\n   SX1278 Ra-01 là mô-đun thu phát không dây với công nghệ trải phổ LoRa, hoạt động tại dải tần 410~441MHz, dựa trên chip RFIC SX1278 được sản xuất bởi SEMTECH, có sẵn khả năng truyền nhận với mức logic TTL. Ưu điểm nổi bật của SX1278 Ra-01 là khả năng liên lạc ở cự ly xa, khả năng chống nhiễu cao nhờ kỹ thuật trải phổ, hiệu quả sử dụng năng lượng tốt và công suất tiêu thụ rất thấp. Chính nhờ vậy nên mô-đun SX1278 Ra-01 là lựa chọn tốt và phổ biến đối với các mạng cảm biến không dây nói chung.\n   Mô-đun có khả năng làm việc rất mềm dẻo. Ngoài dạng điều chế trải phổ CSS của LoRa, mô-đun cũng hỗ trợ các dạng điều chế khác như FSK, GFSK, MSK, GMSK, OOK. Ngoài ra, mô-đun cho phép lập trình để cấu hình các tham số nhằm ưu tiên cho tiêu chí độ tin cậy cao hay mức công suất thấp,… Mô-đun cũng cung cấp khả năng mã hóa và nén dữ liệu, nên cải thiện xác suất nhiễu, cải thiện độ tin cậy và hiệu quả truyền",
+          "align": "left"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Mô-đun LoRa SX1278 Ra-01 được thể hiện như hình bên dưới.\n<b>Các thông số kỹ thuật chính của mô-đun:</b>\n- Công nghệ điều chế trải phổ LoRa\n- Công suất sóng vô tuyến ở đầu ra: 18 dBm\n- Độ nhạy máy thu: -148 dBm\n- Khả năng chống nhiễu rất tốt\n- Có khả năng lập trình được với tốc độ dữ liệu tối đa 300 kbps\n- Hỗ trợ các dạng điều chế FSK, GFSK, MSK, GMSK, OOK\n- Dải động 127dB RSSI\n- Tự động phát hiện tín hiệu vô tuyến và CAD với bộ AFC rất nhanh\n- Có khả năng mã hoá tới 256 bytes với CRC",
+          "align": "left"
+        },
+        {
+          "type": "image",
+          "src": "media/p017.png",
+          "width": 0.0,
+          "align": "center"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "<b>1.4. Tổng quan về vi điều khiển ATMEGA32 và mô-đun Arduino-nano</b>\n<b>1.4.1. Tổng quan về vi điều khiển ATMEGA32</b>\n   AVR Atmega32 là một họ vi điều khiển do hãng Atmel sản xuất (Atmel cũng là nhà sản xuất dòng vi điều khiển 89C51). AVR là chip vi điều khiển 8 bits với cấu trúc tập lệnh đơn giản hóa-RISC (Reduced Instruction Set Computer), một kiểu cấu trúc đang thể hiện ưu thế trong các bộ xử lí.\n   Sơ đồ chân của ATMEGA32 được thể hiện như hình bên dưới.",
+          "align": "left"
+        },
+        {
+          "type": "image",
+          "src": "media/p018.jpg",
+          "width": 0.0,
+          "align": "center"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "<b>Atmega32 có những tính năng sau:</b>\n    Có thể sử dụng xung clock lên đến 16MHz, hoặc sử dụng xung clock nội lên đến 8 MHz (sai số 3%).\n- Bộ nhớ chương trình Flash có thể lập trình lại rất nhiều lần và dung lượng lớn, có SRAM (Ram tĩnh) lớn, và đặc biệt có bộ nhớ lưu trữ lập trình được EEPROM.\n- Nhiều ngõ vào ra (I/O PORT) 2 hướng (bi-directional).\n- 8 bits, 16 bits timer/counter tích hợp PWM.\n- Các bộ chuyển đổi từ tương tự sang số với độ phân giải 10 bits, nhiều kênh.\n- Có chức năng bộ so sánh tín hiệu tương tự.\n- Giao diện nối tiếp USART (tương thích chuẩn nối tiếp RS-232).\n- Giao diện nối tiếp hai dây (Two –Wire –Serial) (tương thích chuẩn I2C) Master và Slaver.\n- Giao diện nối tiếp Serial Peripheral Interface (SPI).\n<b>Mô tả chức năng các chân của Atmega32:</b>\n- VCC và GND 2 chân cấp nguồn cho vi điều khiển hoạt động.\n-  Reset đây là chân reset cứng khởi động lại mọi hoạt động của hệ thống.\n- 2 chân XTAL1, XTAL2 các chân tạo bộ dao động ngoài cho vi điều khiển, các chân này được nối với thạch anh (hay sử dụng loại 8MHz), tụ gốm (22pF/33pF).\nChân  Vref  thường  nối  lên  5V(Vcc),  nhưng  khi  sử  dụng  bộ  ADC  thì  chân này được sử dụng làm điện thế so sánh, khi đó chân này phải cấp cho nó điện áp cố định, có thể sử dụng đi-ốt zener.\n- Chân Avcc thường được nối lên Vcc nhưng khi sử dụng bộ ADC thì chân này được nối qua 1 cuộn cảm lên Vcc với mục đích ổn định điện áp cho bộ biến đổi.",
+          "align": "left"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "<b>1.4.2. Tổng quan về mô-đun Arduino-nano</b>\n   Arduino-nano USB Mini là board mạch sử dụng vi điều khiển ATmega328P hoặc ATmega168 tích hợp các chân I/O đơn giản nhỏ gọn dựa trên mã nguồn mở được phát triển bởi Arduino.cc, có lợi thế lớn về kích thước nhỏ gọn so với phiên bản Arduino Uno và Arduino Mega. Arduino-nano có thể hoạt động độc lập và tương tác hiệu quả với các thiết bị điện tử, cũng có thể giúp những người mới tìm hiểu về Arduino có thể kết nối với PC, phối hợp làm việc với với Flash, xử lý, Max / Msp, PD, và các phần mềm khác một cách dễ dàng. Điều này giúp Arduino-nano là sự lựa chọn ưa thích khi muốn thực hiện một dự án mà yêu cầu kết nối với các thiết bị ngoại vi ít và đơn giản.\n   Arduino-nano hoạt động với điện áp +5V. Tuy nhiên nguồn cấp điện áp đầu vào có thể thay đổi từ +7 đến +12V.\n   Arduino-nano bao gồm tất cả 14 chân số (Digital), 8 chân tương tự (Analog), 2 chân Reset và 6 chân Nguồn (Hình 6).\n   Mỗi chân Digital và Analog có thể thực hiện với nhiều chức năng khác nhau nhưng chức năng chính vẫn là được mặc định cấu hình làm đầu vào (Input) hoặc đầu ra (Output). Khi giao tiếp với cảm biến các chân số/tương tự đóng vai trò chân Input, và khi sử dụng để điều khiển động cơ, tạo xung, kích dẫn relay, thiết bị chuyển mạch thì các chân số/tương tự đóng vai trò là Output.\n   Các chân Analog có độ phân giải là 10 bit, giá trị thay đổi từ 0V đến 5V.\n   Arduino-nano tích hợp thạch anh dao động với tần số 16 MHz.\n   Board mạch Arduino-nano không sử dụng cổng USB chuẩn thường dùng để kết nối với máy tính, thay vào đó Arduino-nano chỉ hỗ trở cổng USB Mini để kết nối. Với kích thước nhỏ gọn và các tính năng giống với phiên bản Arduino Uno nên Arduino-nano trở thành một lựa chọn lý tưởng cho hầu hết các ứng dụng thực hiện các dự án trong đó kích thước của các thành phần điện tử được tối ưu.\n   Bộ nhớ flash là 32kB. Bộ nhớ flash được sử dụng để lưu trữ mã hóa dữ liệu. Bộ nhớ 2kB trong tổng số bộ nhớ flash được sử dụng cho chương trình khởi động gọi là Bootloader. Bộ nhớ SRAM có thể thay đổi từ 1kB hoặc 2kB và EEPROM là 1kB đối với Atmega168 và Atmega328.\n   Sử dụng phần mềm IDE để lập trình với cáp USB Mini giao tiếp với máy tính.",
+          "align": "left"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "<i>Sơ đồ chân của Arduino-nano</i>",
+          "align": "center"
+        },
+        {
+          "type": "image",
+          "src": "media/p021.png",
+          "width": 0.0,
+          "align": "center"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "<b>2. Quy trình, phương pháp thực hành</b>\n- Giáo viên giới thiệu về Panel thí nghiệm Đo lường điều khiển: thành phần đồng bộ, chức năng của Panel.\n-  Giáo viên giới thiệu vị trí và cấu tạo phần cứng của mạch điều khiển xa vô tuyến.\n- Học viên xác định cách thức điều khiển xa vô tuyến thông qua kết nối phần cứng giữa vi điều khiển và mạch điều khiển xa vô tuyến.\n- Học viên tiến hành lập trình điều khiển xa vô tuyến trên vi điều khiển AT32 và thử nghiệm kết quả.\n- Học viên tiến hành lập trình điều khiển xa vô tuyến trên Arduino-nano và thử nghiệm kết quả\n- Giáo viên nhận xét về buổi thực hành và hướng dẫn viết báo cáo thực hành cho các học viên.",
+          "align": "left"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "<b>III. NỘI DUNG THỰC HÀNH</b>",
+          "align": "center"
+        },
+        {
+          "type": "text",
+          "text": "- Kết nối panel thí nghiệm, giới thiệu mạch điều khiển xa vô tuyến trên panel thí nghiệm.\n- Thực hành lập trình điều khiển xa vô tuyến trên phần mềm CodeVision cho vi điều khiển ATMEGA 32.\n- Thực hành lập trình điều khiển xa vô tuyến trên phần mềm Arduino IDE cho bo mạch Arduino-nano.",
+          "align": "left"
+        },
+        {
+          "type": "text",
+          "text": "<b>IV. TRÌNH TỰ THỰC HÀNH</b>",
+          "align": "center"
+        },
+        {
+          "type": "text",
+          "text": "<b>1. Chuẩn bị thực hành</b>\n- Phòng thí nghiệm (PTN) đảm bảo về nguồn điện, ánh sáng.\n- Đảm bảo panel Đo lường điều khiển hoạt động tốt.\n- Đảm bảo đầy đủ đồng bộ phụ kiện đi kèm với panel thí nghiệm.\n- Đảm bảo đồng hồ vạn năng hoạt động tốt.",
+          "align": "left"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "<b>2. Tiến hành thực hành</b>\n<b>2.1. Giới thiệu về panel thí nghiệm</b>\nPanel thí nghiệm Đo lường điều khiển được thể hiện trên Hình 7 bao gồm các bài khảo sát tương ứng như sau:\n<b>Bài 1: Điều khiển động cơ DC</b>\n+ Lập trình điều khiển động cơ DC bằng ATMEGA32.\n+ Lập trình điều khiển động cơ DC bằng Arduino-Nano.\n<b>Bài 2: Điều khiển xa vô tuyến</b>\n+ Khảo sát điều khiển xa vô tuyến sử dụng Bluetooth HC-05.\n+ Khảo sát điều khiển xa vô tuyến sử dụng ESP8266.\n+ Khảo sát điều khiển xa vô tuyến sử dụng công nghệ LORA.\n<b>Bài 3: Điều khiển xa hữu tuyến</b>\n+ Lập trình điều khiển xa hữu tuyến bằng ATMEGA32.\n+ Lập trình điều khiển xa hữu tuyến bằng Arduino-Nano.\n<b>Bài 4: Đo lường cảm biến chất lượng môi trường</b>\n+ Lập trình đo lường các cảm biến bằng ATMEGA32.\n+ Lập trình đo lường các cảm biến bằng Arduino-Nano.",
+          "align": "left"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "<i>Panel mạch thí nghiệm</i>",
+          "align": "center"
+        },
+        {
+          "type": "image",
+          "src": "media/p025.jpg",
+          "width": 0.0,
+          "align": "center"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "<b>2.2. Tiến hành thực hành</b>\n   Sơ đồ liên kết Panel thí nghiệm với các thiết bị đo lường và ngoại vi được thể hiện như trên Hình 8. Trong đó, nguồn một chiều ổn định được lấy từ đế của Panel thí nghiệm, có nhiệm vụ cấp nguồn làm đầu vào cho Panel thí nghiệm làm việc, cụ thể cấp nguồn +5V và +12V cho mạch.\n   Máy tính sẽ gửi các lệnh điều khiển từ giao diện màn hình máy tính xuống mạch điện để thực hiện đóng/ngắt các chuyển mạch nhằm thay đổi các tham số/chế độ làm việc của mạch thí nghiệm.\n   Đồng hồ vạn năng được sử dụng để đo điện áp nguồn cung cấp và mức điện áp của các tín hiệu logic điều khiển.\n   Màn hình hiển thị được sử dụng để hiển thị các dữ liệu truyền và nhận.\n   Lưu ý: Trước khi lắp nối các bộ phận với panel cần đảm bảo không bật nguồn cấp cho panel.",
+          "align": "left"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "<i>Sơ đồ liên kết panel thí nghiệm với các thiết bị đo lường và ngoại vi để khảo sát điều khiển xa vô tuyến</i>",
+          "align": "center"
+        },
+        {
+          "type": "image",
+          "src": "media/p027.png",
+          "width": 0.0,
+          "align": "center"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Sơ đồ mạch thực tế trên panel của mạch điều khiể n xa vô tuyến được thể hiện trên hinh. Mạch gồm các mô-đun LORA RA-01, LORA SX-1278, ESP8266, Bluetooth HC-05 và các jack kết nối tới mạch xử lý trung tâm.",
+          "align": "left"
+        },
+        {
+          "type": "image",
+          "src": "media/p028.png",
+          "width": 0.0,
+          "align": "center"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Mạch xử lý trung tâm AT32 thể hiện vị trí của vi mạch xử lý trung tâm sử dụng ATMEGA32 trên panel thí nghiệm. Mạch bao gồm vi xử lý ATMEGA32, cổng nạp chương trình, các cổng giao tiếp vào ra số, tương tự và màn hình hiển thị LCD 20x4.",
+          "align": "left"
+        },
+        {
+          "type": "image",
+          "src": "media/p029.png",
+          "width": 0.0,
+          "align": "center"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Mạch xử lý trung tâm Arduino-nano thể hiện vị trí của vi mạch xử lý trung tâm sử dụng Arduino-nano trên panel thí nghiệm. Mạch bao gồm mô-đun Arduino-nano, cổng nạp chương trình, các cổng giao tiếp vào ra số, tương tự và màn hình hiển thị LCD 16x2.",
+          "align": "left"
+        },
+        {
+          "type": "image",
+          "src": "media/p030.png",
+          "width": 0.0,
+          "align": "center"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "<b>Quy trình thực hành</b>\n<b>Bước 1:</b> Học viên tìm hiểu kỹ về mô-đun Bluetooth HC-05.\n<b>Bước 2:</b> Kết nối các tín hiệu điều khiển từ mạch xử lý trung tâm tới mạch điều khiển xa sử dụng Bluetooth:",
+          "align": "left"
+        },
+        {
+          "type": "image",
+          "src": "media/p031.png",
+          "width": 0.0,
+          "align": "center"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "<b>Bước 3:</b> Kết nối bluetooth của điện thoại và mô-đun HC-05.\n<b>Bước 4:</b> Tạo một app điều khiển led trên điện thoại, lúc này app trên điện thoại sẽ giao tiếp với mô-đun bluetooth HC-05.\n<b>Bước 5:</b> Lập trình cho Arduino-nano:\n- Nhận dữ liệu từ mô-đun bluetooth HC-05 qua chân RX.\n- Điều khiển led.\n<b>Bước 6:</b> Bật công tắc nguồn trên panel; Điều khiển đóng chuyển mạch 2 từ phần mềm trên máy tính để cấp nguồn cho mạch xử lý trung tâm làm việc.\n<b>Bước 7:</b> Nạp chương trình cho Arduino-nano, kiểm tra hoạt động của mạch điều khiển xa sử dụng bluetooth, nếu mạch hoạt động theo các chức năng sau đây thì chương trình điều khiển làm việc tốt, nếu không thì cần chỉnh sửa chương trình điều khiển và thử lại:\n- Ấn nút ON trên app thì led sáng.\n- Ấn nút OFF trên app thì led tắt.\n<b>Bước 8:</b> Tắt công tắc nguồn, tháo các kết nối giữa mạch xử lý trung tâm và mạch điều khiển xa vô tuyến sử dụng bluetooth.",
+          "align": "left"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "<b>2.2.2. Lập trình điều khiển xa vô tuyến sử dụng wi-fi</b>\n<b>* Quy trình thực hành</b>\n<b>Bước 1:</b> Học viên tìm hiểu kỹ về mô-đun ESP8266.\n<b>Bước 2:</b> Kết nối các tín hiệu điều khiển từ mạch xử lý trung tâm tới mạch điều khiển xa sử dụng wi-fi:",
+          "align": "left"
+        },
+        {
+          "type": "image",
+          "src": "media/p033.png",
+          "width": 0.0,
+          "align": "center"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "<b>Bước 3:</b> Lập trình điều khiển trên phần mềm Arduino IDE:\n- Tạo hospot không dây bằng cách thiết lập SSID (tên WiFi) và PASSWORD (mật khẩu WiFi).\n- Lập trình giao diện trên server do Module tạo ra.\n- Lập trình truyền/nhận dữ liệu với server.\n<b>Bước 4:</b> Bật công tắc nguồn trên panel (đảm bảo các dây nguồn được kết nối đúng chiều); Điều khiển đóng chuyển mạch 2 từ phần mềm trên máy tính để cấp nguồn cho mạch xử lý trung tâm (Arduino-nano) làm việc.\n<b>Bước 5:</b> Nạp chương trình cho Arduino-nano, kiểm tra hoạt động của mạch điều khiển xa vô tuyến sử dụng wi-fi.\n<b>Bước 6:</b> Tắt công tắc nguồn, tháo các kết nối giữa mạch xử lý trung tâm và mạch điều khiển xa vô tuyến sử dụng wi-fi.",
+          "align": "left"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "<b>2.2.3. Lập trình điều khiển xa vô tuyến sử dụng LORA</b>\n<b>* Quy trình thực hành</b>\nĐiều khiển xa vô tuyến sử dụng LORA được thực hiện giữa 2 panel thí nghiệm. Cụ thể, LORA SX-1278 trên panel 1 sẽ giao tiếp với LORA SX-1278 trên panel 2 và LORA RA-01 trên panel 1 sẽ giao tiếp với LORA RA-01 trên panel 2.\n<b>Bước 1:</b> Học viên tìm hiểu kỹ về mô-đun LORA SX-1278 và RA-01.\n<b>Bước 2:</b> Kết nối các tín hiệu điều khiển từ mạch xử lý trung tâm tới mạch điều khiển xa sử dụng LORA:\n- Nối 1 chân phím trên Jack DK-DC1 (trên mạch điều khiển động cơ) với 1 chân I/O trên Jack OUT/OUT1 (sử dụng khi điều khiển xa qua LORA SX-1278).\n- Nối 1 chân phím trên Jack DK-DC1 (trên mạch điều khiển động cơ) với 1 chân I/O trên Jack OUT2 (sử dụng khi điều khiển xa qua LORA RA-01).\n- Nối 1 chân I/O trên Jack OUT/OUT1 với jack DK-LED.\n- Nối 1 chân I/O trên Jack OUT2 với jack DK-LED.",
+          "align": "left"
+        },
+        {
+          "type": "image",
+          "src": "media/p035.png",
+          "width": 0.0,
+          "align": "center"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "<b>Bước 3:</b> Kết nối jack LORA-SX1278 với mô-đun LORA SX-1278.\n<b>Bước 4:</b> Thiết lập tần số làm việc cho các LORA là 433 MHz.\n<b>Bước 5:</b> Lập trình điều khiển trên phần mềm CodeVision:\n- Thiết lập 2 chân I/O điều khiển các chân M0, M1 của LORA SX-1278 có mức logic thấp hoặc nối trực tiếp hai chân này xuống GND.\n- Lập trình phím bấm và điều khiển led.\n- Lập trình truyền/nhận dữ liệu cho LORA SX-1278 theo chuẩn UART.\n- Lập trình hiển thị LCD.\n<b>Bước 6:</b> Lập trình điều khiển trên phần mềm Arduino IDE:\n- Chèn thư viện SPI.h và LoRa.h vào chương trình điều khiển LORA.\n- Lập trình điều khiển truyền nhận qua LORA RA-01 theo chuẩn SPI.\n- Lập trình hiển thị LCD.\n<b>Bước 7:</b> Bật công tắc nguồn trên 2 panel (đảm bảo các dây nguồn được kết nối đúng chiều); Điều khiển đóng chuyển mạch 1 và 2 từ phần mềm trên máy tính để cấp nguồn cho các mạch xử lý trung tâm làm việc.\n<b>Bước 8:</b> Nạp chương trình cho ATMEGA32 và Arduino-nano, kiểm tra hoạt động của mạch điều khiển xa vô tuyến sử dụng LORA, nếu mạch hoạt động theo các chức năng sau đây thì chương trình điều khiển làm việc tốt, nếu không thì cần chỉnh sửa chương trình điều khiển và thử lại:\n- Ấn phím, dữ liệu truyền từ ATMEGA32 -> LORA SX1278 (trên panel 1) -> LORA SX1278 (trên panel 2) -> ATMEGA32.\n- Ấn phím, dữ liệu truyền từ Arduino-nano -> LORA RA-01 (trên panel 1) -> LORA RA-01 (trên panel 2) -> Arduino-nano.\n- Dữ liệu truyền bằng LORA SX-1278 được nhận chính xác bằng LORA SX-1278, biểu thị bằng màn hình hiển thị LCD và led đơn.\n- Dữ liệu truyền bằng LORA RA-01 được nhận chính xác bằng LORA RA-01, biểu thị bằng màn hình hiển thị LCD và led đơn.\n<b>Bước 9:</b> Tắt công tắc nguồn, tháo các kết nối giữa mạch xử lý trung tâm và mạch điều khiển xa vô tuyến sử dụng LORA.",
+          "align": "left"
+        }
+      ]
+    }
+  ],
+  "test": {
+    "pick": 0,
+    "questions": [
+      {
+        "blocks": [
+          {
+            "type": "text",
+            "text": "Câu 1: Tần số làm việc của mô-đun Bluetooth HC-05 là:",
+            "align": "left"
+          },
+          {
+            "type": "choice",
+            "options": [
+              {
+                "text": "2,4 GHz",
+                "correct": true
+              },
+              {
+                "text": "2. 5 GHz",
+                "correct": false
+              },
+              {
+                "text": "Cả 2,4 GHz và 5 GHz",
+                "correct": false
+              },
+              {
+                "text": "900 MHz",
+                "correct": false
+              }
+            ],
+            "shuffle": true
+          }
+        ]
+      },
+      {
+        "blocks": [
+          {
+            "type": "text",
+            "text": "Câu 2: Khoảng cách giao tiếp của mô-đun Bluetooth HC-05 là:",
+            "align": "left"
+          },
+          {
+            "type": "choice",
+            "options": [
+              {
+                "text": "100m",
+                "correct": true
+              },
+              {
+                "text": "10m",
+                "correct": false
+              },
+              {
+                "text": "1m",
+                "correct": false
+              },
+              {
+                "text": "0,1m",
+                "correct": false
+              }
+            ],
+            "shuffle": true
+          }
+        ]
+      },
+      {
+        "blocks": [
+          {
+            "type": "text",
+            "text": "Câu 3: Phương thức làm việc của mô-đun Bluetooth HC-05:",
+            "align": "left"
+          },
+          {
+            "type": "choice",
+            "options": [
+              {
+                "text": "Kết nối bluetooth với mô-đun HC-05 khác",
+                "correct": true
+              },
+              {
+                "text": "Kết nối bluetooth với điện thoại",
+                "correct": false
+              },
+              {
+                "text": "Giao tiếp theo chuẩn UART với vi điều khiển",
+                "correct": false
+              },
+              {
+                "text": "Tất cả các đáp án",
+                "correct": false
+              }
+            ],
+            "shuffle": true
+          }
+        ]
+      },
+      {
+        "blocks": [
+          {
+            "type": "text",
+            "text": "Câu 4: Tốc độ giao tiếp dữ liệu mặc định của mô-đun Bluetooth HC-05 là:",
+            "align": "left"
+          },
+          {
+            "type": "choice",
+            "options": [
+              {
+                "text": "4800",
+                "correct": true
+              },
+              {
+                "text": "9600",
+                "correct": false
+              },
+              {
+                "text": "19200",
+                "correct": false
+              },
+              {
+                "text": "38400",
+                "correct": false
+              }
+            ],
+            "shuffle": true
+          }
+        ]
+      },
+      {
+        "blocks": [
+          {
+            "type": "text",
+            "text": "Câu 5: Vai trò chân KEY/EN của mô-đun Bluetooth HC-05 là:",
+            "align": "left"
+          },
+          {
+            "type": "choice",
+            "options": [
+              {
+                "text": "Thiết lập mô-đun HC-05 giao tiếp dữ liệu qua bluetooth",
+                "correct": true
+              },
+              {
+                "text": "Thiết lập mô-đun HC-05 giao tiếp dữ liệu qua cổng nối tiếp",
+                "correct": false
+              },
+              {
+                "text": "Lựa chọn chế độ giao tiếp dữ liệu cho mô-đun HC-05",
+                "correct": false
+              },
+              {
+                "text": "Tất cả đáp án",
+                "correct": false
+              }
+            ],
+            "shuffle": true
+          }
+        ]
+      },
+      {
+        "blocks": [
+          {
+            "type": "text",
+            "text": "Câu 6: Tần số làm việc của mô-đun ESP8266 là:",
+            "align": "left"
+          },
+          {
+            "type": "choice",
+            "options": [
+              {
+                "text": "2,4 GHz",
+                "correct": true
+              },
+              {
+                "text": "5 GHz",
+                "correct": false
+              },
+              {
+                "text": "Cả 2,4 GHz và 5 GHz",
+                "correct": false
+              },
+              {
+                "text": "900 MHz",
+                "correct": false
+              }
+            ],
+            "shuffle": true
+          }
+        ]
+      },
+      {
+        "blocks": [
+          {
+            "type": "text",
+            "text": "Câu 7: Chế độ làm việc nào không phải của mô-đun ESP8266:",
+            "align": "left"
+          },
+          {
+            "type": "choice",
+            "options": [
+              {
+                "text": "Server",
+                "correct": true
+              },
+              {
+                "text": "Client",
+                "correct": false
+              },
+              {
+                "text": "Access Point",
+                "correct": false
+              },
+              {
+                "text": "Không có chế độ nào",
+                "correct": false
+              }
+            ],
+            "shuffle": true
+          }
+        ]
+      },
+      {
+        "blocks": [
+          {
+            "type": "text",
+            "text": "Câu 8: Tần số làm việc của LORA SX-1278 cố định ở 433 MHz đúng hay sai:",
+            "align": "left"
+          },
+          {
+            "type": "choice",
+            "options": [
+              {
+                "text": "Sai",
+                "correct": true
+              },
+              {
+                "text": "Đúng",
+                "correct": false
+              }
+            ],
+            "shuffle": true
+          }
+        ]
+      },
+      {
+        "blocks": [
+          {
+            "type": "text",
+            "text": "Câu 9: Khoảng cách truyền của LORA tỷ lệ như thế nào với tốc độ truyền:",
+            "align": "left"
+          },
+          {
+            "type": "choice",
+            "options": [
+              {
+                "text": "Nghịch",
+                "correct": true
+              },
+              {
+                "text": "Thuận",
+                "correct": false
+              }
+            ],
+            "shuffle": true
+          }
+        ]
+      },
+      {
+        "blocks": [
+          {
+            "type": "text",
+            "text": "Câu 10: Chân M0, M1 của LORA SX-1278 phải được nối GND:",
+            "align": "left"
+          },
+          {
+            "type": "choice",
+            "options": [
+              {
+                "text": "Sai",
+                "correct": true
+              },
+              {
+                "text": "Đúng",
+                "correct": false
+              }
+            ],
+            "shuffle": true
+          }
+        ]
+      },
+      {
+        "blocks": [
+          {
+            "type": "text",
+            "text": "Câu 11: Giao thức truyền nhận của LORA SX-1278 là:",
+            "align": "left"
+          },
+          {
+            "type": "choice",
+            "options": [
+              {
+                "text": "UART",
+                "correct": true
+              },
+              {
+                "text": "SPI",
+                "correct": false
+              },
+              {
+                "text": "I2C",
+                "correct": false
+              },
+              {
+                "text": "Không đáp án nào đúng",
+                "correct": false
+              }
+            ],
+            "shuffle": true
+          }
+        ]
+      },
+      {
+        "blocks": [
+          {
+            "type": "text",
+            "text": "Câu 12: Giao thức truyền nhận của LORA RA-01 là:",
+            "align": "left"
+          },
+          {
+            "type": "choice",
+            "options": [
+              {
+                "text": "SPI",
+                "correct": true
+              },
+              {
+                "text": "I2C",
+                "correct": false
+              },
+              {
+                "text": "UART",
+                "correct": false
+              },
+              {
+                "text": "Không đáp án nào đúng",
+                "correct": false
+              }
+            ],
+            "shuffle": true
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,796 @@
+{
+  "format": "bmtt-lesson",
+  "version": 2,
+  "title": "Bài 1. ĐK Động cơ",
+  "pages": [
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "<b>I. MỤC ĐÍCH, YÊU CẦU</b>",
+          "align": "center"
+        },
+        {
+          "type": "text",
+          "text": "<b>1. Mục đích</b>\n- Bài thực hành giúp học viên hiểu về động cơ DC, cấu tạo và nguyên lý hoạt động của động cơ DC, nguyên lý điều khiển động cơ DC.\n- Thành thạo trong lập trình điều khiển động cơ DC sử dụng ATMEGA32 và Arduino-Nano.\n- Nâng cao được kỹ năng kết hợp giữa thiết kế phần cứng và phần mềm trong bài toán điều khiển.\n<b>2. Yêu cầu</b>\n- Học viên đã được trang bị các kiến thức về mạch điện tử.\n- Học viên đã được trang bị các kiến thức và kỹ năng về lập trình cho vi điều khiển ATMEGA32 và Arduino-Nano.\n- Học viên đã được trang bị các kiến thức an toàn khi làm việc với các thiết bị điện tử.",
+          "align": "left"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "<b>II. TÓM TẮT LÝ THUYẾT</b>",
+          "align": "center"
+        },
+        {
+          "type": "text",
+          "text": "<b>1. Cơ sở lý thuyết chung</b>\n<b>1.1. Tổng quan về động cơ điện một chiều</b>\n<b>1.1.1. Cấu tạo của động cơ điện một chiều</b>\nĐộng cơ điện một chiều có thể phân thành hai phần chính là phần tĩnh và phần động.\n<b>a. Phần tĩnh</b>\nĐược gọi là stator hay là phần kích từ động cơ, là bộ phận sinh ra từ trường nó gồm có:\nMạch từ và dây cuốn kích từ lồng ngoài mạch từ (nếu động cơ được kích từ bằng nam châm điện), mạch từ được làm bằng sắt từ (thép đúc, thép đặc). Dây quấn kích thích hay còn gọi là dây quấn kích từ được làm bằng dây điện từ, các cuộn dây điện từ được mắc nối tiếp với nhau.\n<b>Cực từ chính:</b> Là bộ phận sinh ra từ trường gồm có lõi sắt cực từ và dây quấn kích từ lồng ngoài lõi sắt cực từ. Lõi sắt cực từ làm bằng những lá thép kỹ thuật điện hay thép cacbon dày 0,5 đến 1mm ép lại và tán chặt. Trong động cơ điện nhỏ có thể dùng thép khối. Cực từ được gắn chặt vào vỏ máy nhờ các bulông. Dây quấn kích từ được quấn bằng dây đồng bọc cách điện và mỗi cuộn dây đều được bọc cách điện kỹ thành một khối, tẩm sơn cách điện trước khi đặt trên các cực từ. Các cuộn dây kích từ được đặt trên các cực từ này được nối tiếp với nhau.\n<b>Cực từ phụ:</b> Cực từ phụ được đặt trên các cực từ chính. Lõi thép của cực từ phụ thường làm bằng thép khối và trên thân cực từ phụ có đặt dây quấn mà cấu tạo giống như dây quấn cực từ chính. Cực từ phụ được gắn vào vỏ máy nhờ những bulong.\n<b>Gông từ:</b> Gông từ dùng làm mạch từ nối liền các cực từ, đồng thời làm vỏ máy. Trong động cơ điện nhỏ và vừa thường dùng thép dày uốn và hàn lại, trong máy điện lớn thường dùng thép đúc. Có khi trong động cơ điện nhỏ dùng gang làm vỏ máy.",
+          "align": "left"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "<i>Cấu tạo của động cơ điện một chiều</i>",
+          "align": "center"
+        },
+        {
+          "type": "image",
+          "src": "media/p004.png",
+          "width": 0.0,
+          "align": "center"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "<b>Các bộ phận khác</b>\n+ Nắp máy: Để bảo vệ máy khỏi những vật ngoài rơi vào làm hư hỏng dây quấn và an toàn cho người khỏi chạm vào điện. Trong máy điện nhỏ và vừa nắp máy còn có tác dụng làm giá đỡ ổ bi. Trong trường hợp này nắp máy thường làm bằng gang.\n+ Cơ cấu chổi than: Để đưa dòng điện từ phần quay ra ngoài. Cơ cấu chổi than bao gồm có chổi than đặt trong hộp chổi than nhờ một lò xo tì chặt lên cổ góp. Hộp chổi than được cố định trên giá chổi than và cách điện với giá. Giá chổi than có thể quay được để điều chỉnh vị trí chổi than cho đúng chỗ, sau khi điều chỉnh xong thì dùng vít cố định lại.\n<b>b. Phần động (phần quay)</b>\nĐược gọi là rotor: bao gồm những bộ phận chính sau\nPhần sinh ra sức điện động gồm có:\n- Mạch từ được làm bằng vật liệu sắt từ (lá thép kĩ thuật) xếp lại với nhau. Trên mạch từ có các rãnh để lồng dây quấn phần ứng.\n- Cuộn dây phần ứng: Gồm nhiều bối dây nối với nhau theo một qui luật nhất định. Mỗi bối dây gồm nhiều vòng dây, các đầu dây của bối dây được nối với các phiến đồng gọi là phiến góp, các phiến góp đó được ghép cách điện với nhau và cách điện với trục gọi là cổ góp hay vành góp.\n- Tỳ trên cổ góp là cặp trổi than làm bằng than graphit và được ghép sát vào thành cổ góp nhờ lò xo.",
+          "align": "left"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Lõi sắt phần ứng: Dùng để dẫn từ, thường dùng những tấm thép kỹ thuật điện dày 0,5 mm phủ cách điện mỏng ở hai mặt rồi ép chặt lại để giảm tổn hao do dòng điện xoáy gây nên. Trên lá thép có dập hình dạng rãnh để sau khi ép lại thì đặt dây quấn vào. Trong những động cơ trung bình trở lên người ta còn dập những lỗ thông gió để khi ép lại thành lõi sắt có thể tạo được những lỗ thông gió dọc trục. Trong những động cơ điện lớn hơn thì lõi sắt thường chia thành những đoạn nhỏ, giữa những đoạn ấy có để một khe hở gọi là khe hở thông gió. Khi máy làm việc gió thổi qua các khe hở làm nguội dây quấn và lõi sắt. Trong động cơ điện một chiều nhỏ, lõi sắt phần ứng được ép trực tiếp vào trục. Trong động cơ điện lớn, giữa trục và lõi sắt có đặt giá rotor. Dùng giá roto có thể tiết kiệm thép kỹ thuật điện và giảm nhẹ trọng lượng rotor.\nDây quấn phần ứng: Dây quấn phần ứng là phần phát sinh ra suất điện động và có dòng điện chạy qua, dây quấn phần ứng thường làm bằng dây đồng có bọc cách điện. Trong máy điện nhỏ có công suất dưới vài kW thường dùng dây có tiết diện tròn. Trong máy điện vừa và lớn thường dùng dây tiết diện chữ nhật, dây quấn được cách điện cẩn thận với rãnh của lõi thép. Để tránh khi quay bị văng ra do lực li tâm, ở miệng rãnh có dùng nêm để đè chặt hoặc đai chặt dây quấn. Nêm có thể làm bằng tre, gỗ hay bakelit.\nCổ góp: Cổ góp gồm nhiều phiến đồng được mạ cách điện với nhau bằng lớp mica dày từ 0,4 đến 1,2mm và hợp thành một hình trục tròn. Hai đầu trục tròn dùng hai hình ốp hình chữ V ép chặt lại. Giữa vành ốp và trụ tròn cũng cách điện bằng mica. Đuôi vành góp cao lên một ít để hàn các đầu dây của các phần tử dây quấn và các phiến góp được dễ dàng.",
+          "align": "left"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "<b>1.1.2. Phân loại động cơ điện một chiều</b>\nKhi xem xét động cơ điện một chiều cũng như máy phát điện một chiều người ta phân loại theo cách kích thích từ các động cơ. Theo đó ta có 4 loại động cơ điện một chiều thường sử dụng:\nĐộng cơ điện một chiều kích từ độc lập: Phần ứng và phần kích từ được cung cấp từ hai nguồn riêng rẽ.\nĐộng cơ điện một chiều kích từ song song: Cuộn dây kích từ được mắc song song với phần ứng.\nĐộng cơ điện một chiều kích từ nối tiếp: Cuộn dây kích từ được mắc nối tiếp với phần ứng.\nĐộng cơ điện một chiều kích từ hỗn hợp: Gồm có 2 cuộn dây kích từ, một cuộn mắc song song với phần ứng và một cuộn mắc nối tiếp với phần ứng.\n<b>1.1.3. Ưu nhược điểm của động cơ điện một chiều</b>\nDo tính ưu việt của hệ thống điện xoay chiều: để sản xuất, để truyền tải..., cả máy phát và động cơ điện xoay chiều đều có cấu tạo đơn giản và công suất lớn, dễ vận hành... mà máy điện (động cơ điện) xoay chiều ngày càng được sử dụng rộng rãi và phổ biến. Tuy nhiên động cơ điện một chiều vẫn giữ một vị trí nhất định trong công nghiệp giao thông vận tải, và nói chung ở các thiết bị cần điều khiển tốc độ quay liên tục trong phạm vi rộng (như trong máy cán thép, máy công cụ lớn, đầu máy điện...). Mặc dù so với động cơ không đồng bộ để chế tạo động cơ điện một chiều cùng cỡ thì giá thành đắt hơn do sử dụng nhiều kim loại màu hơn, chế tạo bảo quản cổ góp phức tạp hơn. Nhưng do những ưu điểm của nó mà máy điện một chiều vẫn không thể thiếu trong nền sản xuất hiện đại.\nƯu điểm của động cơ điện một chiều là có thể dùng làm động cơ điện hay máy phát điện trong những điều kiện làm việc khác nhau. Song ưu điểm lớn nhất của động cơ điện một chiều là điều chỉnh tốc độ và khả năng quá tải. Nếu như bản thân động cơ không đồng bộ không thể đáp ứng được hoặc nếu đáp ứng được thì phải chi phí các thiết bị biến đổi đi kèm (như bộ biến tần....) rất đắt tiền thì động cơ điện một chiều không những có thể điều chỉnh rộng và chính xác mà cấu trúc mạch lực, mạch điều khiển đơn giản hơn đồng thời lại đạt chất lượng cao.\nNhược điểm chủ yếu của động cơ điện một chiều là có hệ thống cổ góp - chổi than nên vận hành kém tin cậy và không an toàn trong các môi trường rung chấn, dễ cháy nổ.",
+          "align": "left"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "<b>1.1.4. Nguyên lý làm việc của động cơ điện một chiều</b>\nKhi cho điện áp một chiều vào thì trong dây quấn phần ứng có điện. Các thanh dẫn có dòng điện nằm trong từ trường sẽ chịu lực tác dụng làm rotor quay, chiều của lực được xác định bằng quy tắc bàn tay trái. Khi phần ứng quay được nửa vòng, vị trí các thanh dẫn đổi chỗ cho nhau. Do có phiếu góp nên chiều dòng điện giữ nguyên làm cho chiều lực từ tác dụng không thay đổi. Khi quay, các thanh dẫn cắt từ trường sẽ cảm ứng với suất điện động E, chiều của suất điện động được xác định theo quy tắc bàn tay phải, ở động cơ chiều suất điện động E ngược chiều dòng điện I nên E được gọi là sức phản điện động. Khi đó ta có phương trình: U = E + R.",
+          "align": "left"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "<b>1.2. Tổng quan về mạch cầu H</b>\nMạch cầu H (H-Bridge) là một loại mạch điện tử được sử dụng để điều khiển động cơ DC. Nó bao gồm bốn công tắc điện tử (thường là transistor hoặc MOSFET) được kết hợp thành một cấu trúc hình chữ H, cho phép điều khiển luân chuyển dòng điện theo hướng thuận và hướng ngược một cách độc lập. Nguyên lý hoạt động của mạch cầu H được thể hiện như trên hình.\nMạch cầu H cho phép kiểm soát và thay đổi hướng chuyển động của động cơ bằng cách tắt và bật các công tắc điện tử tương ứng. Khi hai công tắc cùng một phía được bật, dòng điện sẽ chảy qua động cơ theo một hướng. Khi hai công tắc trên phía ngược lại được bật, dòng điện sẽ chảy theo hướng ngược lại. Bằng cách kết hợp các trạng thái công tắc, mạch cầu H cho phép điều khiển động cơ di chuyển theo cả hai hướng và dừng lại.\nIC điều khiển động cơ DC: sử dụng IC điều khiển động cơ DC chuyên dụng L298N.\nIC L298 là một vi mạch tích hợp được sử dụng rộng rãi để điều khiển động cơ DC hai chiều. Nó là một mạch cầu H kép, điều khiển động cơ bằng cách điều chỉnh dòng điện và hướng chuyển động của động cơ.\nMô-đun L298N được thiết kế để chịu được dòng điện cao và có khả năng điều khiển động cơ với nguồn cấp tối đa lên đến 46V và dòng điện tối đa lên đến 2A cho mỗi kênh động cơ. Nó hỗ trợ các chức năng như tăng tốc (PWM) và đảo hướng chuyển động của động cơ.",
+          "align": "left"
+        },
+        {
+          "type": "image",
+          "src": "media/p009.png",
+          "width": 0.0,
+          "align": "center"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "L298N có các chân đầu vào điều khiển từ vi điều khiển như chỉnh dòng điện và hướng chuyển động của động cơ. Nó cũng cung cấp các chân đầu ra để kết nối với động cơ và nguồn cấp. Một số tham số kỹ thuật chính của IC :\n- Điện áp đầu ra động cơ : (5 ÷ 35)V\n- Điện áp đầu ra động cơ khuyến cáo : (7 ÷ 12)V\n- Điện áp đầu vào logic: (5 ÷ 7)V\n- Dòng tối đa trên mỗi kênh: 2A\n- Công suất tiêu thụ cực đại: 25W\nSơ đồ chân Mô-đun điều khiển động cơ DC L298N\nSơ đồ chân của mô-đun điều khiển động cơ sử dụng IC L298N được thể hiện như trên hình.\nChân nguồn cấp cho động cơ (Power Pins)\nMô-đun điều khiển động cơ DC L298N có 3 chân cấp nguồn đầu vào là VS, VSS và GND.\n- VS: Chân này dùng để cung cấp cấp nguồn cho mạch cầu H bên trong của IC. Nguồn điện áp đầu vào từ 5 đến 12V.\n- VSS: Chân này được sử dụng để cấp nguồn cho mạch logic bên trong IC L298N và điện áp nằm trong khoảng từ 5V đến 7V.\n- GND: Chân này dùng để nối đất.\nChân đầu ra (Output Pins)\nCác kênh đầu ra của mô-đun điều khiển động cơ L298N thứ tự: OUT1 và OUT2 cho động cơ A và OUT3 và OUT4 động cơ B. Chúng ta có thể sử dụng hai động cơ DC 5-12V.\nĐầu ra trên mô-đun L298N có thể chịu tải tới 2A cho mỗi động cơ DC. Tuy nhiên, nó còn phụ thuộc vào công suất của nguồn điện cấp động cơ.\nChân điều khiển hướng di chuyển (Direction Control Pins)\nCác chân trên mô-đun cho phép bạn có thể thay đổi hướng chuyển động của động cơ, ví dụ như đi thẳng hoặc lùi. Nguyên lý hoạt động này dựa vào việc điều khiển các công tắc của mạch cầu H bên trong IC L298N.\nMô-đun điều khiển động cơ L298N có hai chân điều khiển hướng. IN1, IN2 chân điều khiển chiều chuyển động của động cơ A và IN3, IN4 điều khiển hướng chuyển động của động cơ B. Có thể điều khiển hướng chuyển động của động cơ bằng cách áp dụng logic ở mức CAO (5V) hoặc logic ở mức THẤP (GND).",
+          "align": "left"
+        },
+        {
+          "type": "image",
+          "src": "media/p010.png",
+          "width": 0.0,
+          "align": "center"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Thông số dưới đây sẽ cho chúng ta thấy được các chuyển động khi kết hợp các cặp đầu vào với nhau.\nChân điều khiển tốc độ (Speed Control Pins)\nCác chân điều khiển tốc độ ENA và ENB được sử dụng để bật/tắt động cơ và kiểm soát tốc độ quay của chúng.\nKhi đặt các chân này ở mức CAO sẽ làm cho động cơ quay, khi đặt ở mức THẤP sẽ dừng lại. Tuy nhiên, với việc sử dụng PWM chúng ta có thể kiểm soát được tốc độ của động cơ.\nTrên mô-đun L298N sẽ có một jump chốt đi kèm, khi có jump này các động cơ sẽ quay với tốc độ tối đa. Nếu chúng ta muốn điều khiển tốc độ của động cơ theo chương trình thì tháo các jump này ra và nối các chân hỗ trợ PWM trên vi điều khiển.",
+          "align": "left"
+        },
+        {
+          "type": "image",
+          "src": "media/p011.png",
+          "width": 0.0,
+          "align": "center"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "<b>IC ổn áp 5V 78M05</b>\nMô-đun tích hợp một IC ổn áp 5V 78M05 và có thể bật/tắt thông qua một jump bên dưới.\nKhi jump được cắm, IC ổn áp 78M05 hoạt động, chân VSS được cấp nguồn sử dụng từ VS của động cơ. Trong trường hợp này, đầu vào 5V đóng vai trò là chân đầu ra cấp nguồn 5V 0,5A. Khi tháo jump, IC 78M05 bị tắt và chúng ta phải cung cấp nguồn riêng 5V thông qua chân VSS.\n<b>1.3. Tổng quan về vi điều khiển ATMEGA32 và mô-đun Arduino-nano</b>\n<b>1.3.1. Tổng quan về vi điều khiển ATMEGA32</b>\nAVR Atmega32 là một họ vi điều khiển do hãng Atmel sản xuất (Atmel cũng là nhà sản xuất dòng vi điều khiển 89C51). AVR là chip vi điều khiển 8 bits với cấu trúc tập lệnh đơn giản hóa-RISC (Reduced Instruction Set Computer), một kiểu cấu trúc đang thể hiện ưu thế trong các bộ xử lí.",
+          "align": "left"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "<i>Sơ đồ chân của ATMEGA32</i>",
+          "align": "center"
+        },
+        {
+          "type": "image",
+          "src": "media/p013.jpg",
+          "width": 0.0,
+          "align": "center"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "<b>Atmega32 có những tính năng sau:</b>\n- Có thể sử dụng xung clock lên đến 16MHz, hoặc sử dụng xung clock nội lên đến 8 MHz (sai số 3%).\n- Bộ nhớ chương trình Flash có thể lập trình lại rất nhiều lần và dung lượng lớn, có SRAM (Ram tĩnh) lớn, và đặc biệt có bộ nhớ lưu trữ lập trình được EEPROM.\nNhiều ngõ vào ra (I/O PORT) 2 hướng (bi-directional).\n- 8 bits, 16 bits timer/counter tích hợp PWM.\n- Các bộ chuyển đổi từ tương tự sang số với độ phân giải 10 bits, nhiều kênh.\n- Có chức năng bộ so sánh tín hiệu tương tự.\n- Giao diện nối tiếp USART (tương thích chuẩn nối tiếp RS-232).\n- Giao diện nối tiếp hai dây (Two –Wire –Serial) (tương thích chuẩn I2C) Master và Slaver.\n- Giao diện nối tiếp Serial Peripheral Interface (SPI).\n<b>Mô tả chức năng các chân của Atmega32:</b>\n-  Vcc và GND 2 chân cấp nguồn cho vi điều khiển hoạt động.\n-  Reset đây là chân reset cứng khởi động lại mọi hoạt động của hệ thống.\n- 2 chân XTAL1, XTAL2 các chân tạo bộ dao động ngoài cho vi điều khiển, các chân này được nối với thạch anh (hay sử dụng loại 8MHz), tụ gốm (22pF/33pF).\nChân  Vref  thường  nối  lên  5V(Vcc),  nhưng  khi  sử  dụng  bộ  ADC  thì  chân này được sử dụng làm điện thế so sánh, khi đó chân này phải cấp cho nó điện áp cố định, có thể sử dụng đi-ốt zener.\nChân Avcc thường được nối lên Vcc nhưng khi sử dụng bộ ADC thì chân này được nối qua 1 cuộn cảm lên Vcc với mục đích ổn định điện áp cho bộ biến đổi.",
+          "align": "left"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "<b>1.3.2. Tổng quan về mô-đun Arduino-nano</b>\nArduino-nano USB Mini là board mạch sử dụng vi điều khiển ATmega328P hoặc ATmega168 tích hợp các chân I/O đơn giản nhỏ gọn dựa trên mã nguồn mở được phát triển bởi Arduino.cc, có lợi thế lớn về kích thước nhỏ gọn so với phiên bản Arduino Uno và Arduino Mega. Arduino-nano có thể hoạt động độc lập và tương tác hiệu quả với các thiết bị điện tử, cũng có thể giúp những người mới tìm hiểu về Arduino có thể kết nối với PC, phối hợp làm việc với với Flash, xử lý, Max / Msp, PD, và các phần mềm khác một cách dễ dàng. Điều này giúp Arduino-nano là sự lựa chọn ưa thích khi muốn thực hiện một dự án mà yêu cầu kết nối với các thiết bị ngoại vi ít và đơn giản.\nArduino-nano hoạt động với điện áp +5V. Tuy nhiên nguồn cấp điện áp đầu vào có thể thay đổi từ +7 đến +12V.\nArduino-nano bao gồm tất cả 14 chân số (Digital), 8 chân tương tự (Analog), 2 chân Reset và 6 chân Nguồn (Hình 5).\nMỗi chân Digital và Analog có thể thực hiện với nhiều chức năng khác nhau nhưng chức năng chính vẫn là được mặc định cấu hình làm đầu vào (Input) hoặc đầu ra (Output). Khi giao tiếp với cảm biến các chân số/tương tự đóng vai trò chân Input, và khi sử dụng để điều khiển động cơ, tạo xung, kích dẫn relay, thiết bị chuyển mạch thì các chân số/tương tự đóng vai trò là Output.\nCác chân Analog có độ phân giải là 10 bit, giá trị thay đổi từ 0V đến 5V.\nArduino-nano tích hợp thạch anh dao động với tần số 16 MHz.\nBoard mạch Arduino-nano không sử dụng cổng USB chuẩn thường dùng để kết nối với máy tính, thay vào đó Arduino-nano chỉ hỗ trở cổng USB Mini để kết nối. Với kích thước nhỏ gọn và các tính năng giống với phiên bản Arduino Uno nên Arduino-nano trở thành một lựa chọn lý tưởng cho hầu hết các ứng dụng thực hiện các dự án trong đó kích thước của các thành phần điện tử được tối ưu.\nBộ nhớ flash là 32kB. Bộ nhớ flash được sử dụng để lưu trữ mã hóa dữ liệu. Bộ nhớ 2kB trong tổng số bộ nhớ flash được sử dụng cho chương trình khởi động gọi là Bootloader. Bộ nhớ SRAM có thể thay đổi từ 1kB hoặc 2kB và EEPROM là 1kB đối với Atmega168 và Atmega328.\nSử dụng phần mềm IDE để lập trình với cáp USB Mini giao tiếp với máy tính.",
+          "align": "left"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "<i>Sơ đồ chân của Arduino-nano</i>",
+          "align": "center"
+        },
+        {
+          "type": "image",
+          "src": "media/p016.png",
+          "width": 0.0,
+          "align": "center"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "<b>1.4. Nguyên lý tạo xung PWM từ vi điều khiển ATMEGA</b>\nTrong các vi xử lý, chúng ta sẽ sử dụng chức năng PWM (Pulse Width Modulation) – điều chế độ rộng xung, để tạo dao động. PWM là tín hiệu xung mà thường thì chu kỳ (Time period) của nó được cố định còn duty cycle (thời gian tín hiệu ở mức HIGH) của nó có thể được thay đổi như được thể hiện trên hình: Giản đồ xung tạo xung PWM",
+          "align": "left"
+        },
+        {
+          "type": "image",
+          "src": "media/p017.png",
+          "width": 0.0,
+          "align": "center"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Trong đó, ta có:\n- T: chu kỳ của xung.\n- T1: là thời gian xung ở mức cao.\n- Hệ số điều chỉnh D(%): D = T1/T.\n- Điện áp lớn nhất cấp cho tải: Udmax\n- Điện áp trung bình cấp cho tải khi có PWM: Ud = Udmax.D\nĐể tạo dao động, chúng ta sẽ sử dụng tính năng tạo tín hiệu PWM từ Timer1 của Atmega32. Bộ Timer1 của Atmega32 cung cấp cho chúng ta 2 kênh tạo xung điều rộng PWM:\n- Kênh A: tín hiệu ra ở OC1A (PORTD.5)\n- Kênh B: tín hiệu ra ở OC1B (PORTD.4)\nAtmega có nhiều chế độ tạo PWM khác nhau (tham khảo thêm ở Datasheet). Trong bài thí nghiệm này, chúng ta sẽ tìm hiểu về chế độ Fast PWM, mode 14 (Kênh A). Đây là chế độ tạo tín hiệu PWM với các đặc điểm:\n- Dạng tín hiệu PWM ra được thiết lập trên thanh ghi TCCR1A.\n- Khi hoạt động, ban đầu chân OC1A ở mức cao (tùy vào dạng tín hiệu PWM chúng ta chọn ở trên), TCNT1 tăng giá trị từ 0 cho đến khi bằng giá trị trên thanh ghi OCR1A thì chân OC1A được xóa về 0. TCNT1 vẫn tiếp tục tăng đến khi bằng giá trị trong thanh ghi ICR1 thì TCNT1 reset về 0 và chân OC1A được kéo lên mức cao",
+          "align": "left"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Tạo tín hiệu PWM trong chế độ Fast PWM như được thể hiện trên hình vẽ.\nVì vậy ở đây, chúng ta có thể thiết lập tín hiệu PWM như sau:\n- Giá trị của ICR1: là chu kỳ xung.\n- Giá trị của OCR1A: là thời gian xung ở mức cao.\nĐể tạo dao động tín hiệu chuẩn (duty-cycle = 50%) thì giá trị của OCR1A được thiết lập bằng ½ giá trị của ICR1",
+          "align": "left"
+        },
+        {
+          "type": "image",
+          "src": "media/p019.png",
+          "width": 0.0,
+          "align": "center"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "<b>2. Quy trình, phương pháp thực hành</b>\n- Giáo viên giới thiệu về Panel thí nghiệm Đo lường điều khiển: thành phần đồng bộ, chức năng của Panel.\n-  Giáo viên giới thiệu vị trí và cấu tạo phần cứng của mạch điều khiển động cơ DC sử dụng mạch cầu H.\n- Học viên xác định cách thức điều khiển động cơ DC thông qua kết nối phần cứng giữa vi điều khiển và mạch điều khiển động cơ.\n- Học viên tiến hành lập trình điều khiển động cơ trên vi điều khiển AT32 và thử nghiệm kết quả.\n- Học viên tiến hành lập trình điều khiển động cơ trên Arduino-Nano và thử nghiệm kết quả\n- Giáo viên nhận xét về buổi thực hành và hướng dẫn viết báo cáo thực hành cho các học viên.",
+          "align": "left"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "<b>III. NỘI DUNG THỰC HÀNH</b>",
+          "align": "center"
+        },
+        {
+          "type": "text",
+          "text": "- Kết nối panel thí nghiệm, giới thiệu mạch điều khiển động cơ trên panel thí nghiệm.\n- Thực hành lập trình điều khiển động cơ DC sử dụng mạch cầu H trên vi điều khiển ATMEGA 32.\n- Thực hành lập trình điều khiển động cơ DC sử dụng mạch cầu H trên bo mạch Arduino-nano.",
+          "align": "left"
+        },
+        {
+          "type": "text",
+          "text": "<b>IV. TRÌNH TỰ THỰC HÀNH</b>",
+          "align": "center"
+        },
+        {
+          "type": "text",
+          "text": "<b>1. Chuẩn bị thực hành</b>\n- Phòng thí nghiệm (PTN) đảm bảo về nguồn điện, ánh sáng.\n- Đảm bảo panel Đo lường điều khiển hoạt động tốt.\n- Đảm bảo đầy đủ đồng bộ phụ kiện đi kèm với panel thí nghiệm.\n- Đảm bảo đồng hồ vạn năng và máy hiện sóng ô-xi-lô hoạt động tốt.",
+          "align": "left"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "<b>2. Tiến hành thực hành</b>\n<b>2.1. Giới thiệu về panel thí nghiệm</b>\nPanel thí nghiệm Đo lường điều khiển  bao gồm các bài khảo sát tương ứng như sau:\n<b>Bài 1: Điều khiển động cơ DC</b>\n+ Lập trình điều khiển động cơ DC bằng ATMEGA32.\n+ Lập trình điều khiển động cơ DC bằng Arduino-Nano.\n<b>Bài 2: Điều khiển xa vô tuyến</b>\n+ Khảo sát điều khiển xa vô tuyến sử dụng Bluetooth HC-05.\n+ Khảo sát điều khiển xa vô tuyến sử dụng ESP8266.\n+ Khảo sát điều khiển xa vô tuyến sử dụng công nghệ LORA.\n<b>Bài 3: Điều khiển xa hữu tuyến</b>\n+ Lập trình điều khiển xa hữu tuyến bằng ATMEGA32.\n+ Lập trình điều khiển xa hữu tuyến bằng Arduino-Nano.\n<b>Bài 4: Đo lường cảm biến chất lượng môi trường</b>\n+ Lập trình đo lường các cảm biến bằng ATMEGA32.\n+ Lập trình đo lường các cảm biến bằng Arduino-nano.",
+          "align": "left"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "<i>Panel thí nghiệm đo lường điều khiển</i>",
+          "align": "center"
+        },
+        {
+          "type": "image",
+          "src": "media/p023.jpg",
+          "width": 0.0,
+          "align": "center"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "<b>2.2. Tiến hành thực hành</b>\nSơ đồ liên kết Panel thí nghiệm với các thiết bị đo lường và ngoại vi được thể hiện như trên Hình 9. Trong đó, nguồn một chiều ổn định được lấy từ đế của Panel thí nghiệm, có nhiệm vụ cấp nguồn làm đầu vào cho Panel thí nghiệm làm việc, cụ thể cấp nguồn +5V và +12V cho mạch.\nMáy tính sẽ gửi các lệnh điều khiển từ giao diện màn hình máy tính xuống mạch điện để thực hiện đóng/ngắt các chuyển mạch nhằm thay đổi các tham số/chế độ làm việc của mạch thí nghiệm.",
+          "align": "left"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Sơ đồ liên kết panel thí nghiệm với các thiết bị đo lường và ngoại vi để khảo sát điều khiển động cơ DC",
+          "align": "left"
+        },
+        {
+          "type": "image",
+          "src": "media/p025.png",
+          "width": 0.0,
+          "align": "center"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Động cơ DC RS395 12V nắp sắt trục 2,3mm tốc độ quay 20.000V/phút được sử dụng.\nĐồng hồ vạn năng được sử dụng để đo điện áp nguồn cung cấp và mức điện áp của các tín hiệu logic điều khiển động cơ DC.\nMáy hiện sóng được sử dụng để đo và kiểm tra tần số của xung PWM được tạo ra từ vi điều khiển/Arduino-nano để điều khiển động cơ.\nLưu ý: Trước khi lắp nối các bộ phận với panel cần đảm bảo không bật nguồn cấp cho panel.",
+          "align": "left"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "<b>2.2.1. Lập trình điều khiển động cơ DC bằng ATMEGA32</b>\nSơ đồ mạch thực tế trên panel của mạch điều khiển động cơ DC được thể hiện trên hình. Mạch gồm hai jack-4 kết nối với mạch xử lý trung tâm, các phím bấm cho điều khiển các trạng thái bắt đầu, đảo chiều, tăng/giảm tốc độ của động cơ DC và mô-đun điều khiển động cơ chuyên dụng L298.",
+          "align": "left"
+        },
+        {
+          "type": "image",
+          "src": "media/p027.png",
+          "width": 0.0,
+          "align": "center"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Mạch xử lý trung tâm AT32 thể hiện vị trí của vi mạch xử lý trung tâm trên panel thí nghiệm. Mạch bao gồm vi xử lý ATMEGA32, cổng nạp chương trình, các cổng giao tiếp vào ra số, tương tự và màn hình hiển thị LCD 20x4.",
+          "align": "left"
+        },
+        {
+          "type": "image",
+          "src": "media/p028.png",
+          "width": 0.0,
+          "align": "center"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "<b>Quy trình thực hành</b>\n<b>Bước 1:</b> Học viên tìm hiểu kỹ về mô-đun điều khiển động cơ L298.\n<b>Bước 2:</b> Kết nối các tín hiệu điều khiển từ mạch xử lý trung tâm tới mạch điều khiển động cơ DC:",
+          "align": "left"
+        },
+        {
+          "type": "image",
+          "src": "media/p029.png",
+          "width": 0.0,
+          "align": "center"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "<b>Bước 3:</b> Nối chân A+, A- với động cơ DC 12V; Nối chân RL1 trên jack DK-OUT với 1 chân trên jack OUT/OUT1.\n<b>Bước 4:</b> Lập trình điều khiển trên phần mềm Codevision:\n- Điều khiển đóng rơ-le 10A để cấp nguồn 12V cho động cơ.\n- Lập trình tạo xung điều khiển tốc độ quay của động cơ PWM, sử dụng ô-xi-lô để đo kiểm tra.\n- Lập trình với các phím bấm để điều khiển trạng thái của động cơ DC: quay/dừng, tăng/giảm tốc độ, đảo chiều quay.\n- Lập trình hiển thị trạng thái của động cơ DC lên LCD 20x4.\n<b>Bước 5:</b> Bật công tắc nguồn trên panel; Điều khiển đóng chuyển mạch 1 từ phần mềm trên máy tính để cấp nguồn cho mạch xử lý trung tâm (ATMEGA32) làm việc.\n<b>Bước 6:</b> Nạp chương trình cho ATMEGA32, kiểm tra hoạt động của mạch điều khiển động cơ, nếu mạch hoạt động theo các chức năng sau đây thì chương trình điều khiển làm việc tốt, nếu không thì cần chỉnh sửa chương trình điều khiển và thử lại:\n- Ấn phím EN1 lần thứ nhất động cơ quay, ấn lần thứ 2 động cơ dừng và cứ lặp lại như vậy.\n- Ấn phím ĐẢO 1: động cơ đảo chiều quay.\n- Ấn phím TĂNG 1: tốc độ quay của động cơ tăng lên.\n- Ấn phím GIẢM 1: tốc độ quay của động cơ giảm xuống.\n<b>Bước 7:</b> Tắt công tắc nguồn, tháo các kết nối giữa mạch xử lý trung tâm và mạch điều khiển động cơ, tháo động cơ DC.",
+          "align": "left"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "<b>2.2.2. Lập trình điều khiển động cơ DC bằng Arduino-Nano</b>\nHình 12 thể hiện vị trí của vi mạch xử lý trung tâm trên panel thí nghiệm. Mạch bao gồm mô-đun Arduino-nano, cổng nạp chương trình, các cổng giao tiếp vào ra số, tương tự và màn hình hiển thị LCD 16x2.",
+          "align": "left"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "<i>Mạch xử lý trung tâm Arduino-nano</i>",
+          "align": "center"
+        },
+        {
+          "type": "image",
+          "src": "media/p032.png",
+          "width": 0.0,
+          "align": "center"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "<b>* Quy trình thực hành</b>\n<b>Bước 1:</b> Học viên tìm hiểu kỹ về mô-đun điều khiển động cơ L298.\n<b>Bước 2:</b> Kết nối các tín hiệu điều khiển từ mạch xử lý trung tâm tới mạch điều khiển động cơ DC:",
+          "align": "left"
+        },
+        {
+          "type": "image",
+          "src": "media/p033.png",
+          "width": 0.0,
+          "align": "center"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "<b>Bước 3:</b> Nối chân B+, B- với động cơ DC 12V; Nối chân RL1 trên jack DK-OUT với 1 chân trên jack OUT2/OUT3.\n<b>Bước 4:</b> Lập trình điều khiển trên phần mềm Arduino IDE:\n- Điều khiển đóng rơ-le 10A để cấp nguồn 12V cho động cơ.\n- Lập trình tạo xung điều khiển tốc độ quay của động cơ PWM, sử dụng ô-xi-lô để đo kiểm tra.\n- Lập trình với các phím bấm để điều khiển trạng thái của động cơ DC: quay/dừng, tăng/giảm tốc độ, đảo chiều quay.\n- Lập trình hiển thị trạng thái của động cơ DC lên LCD 16x2.\n<b>Bước 5:</b> Bật công tắc nguồn trên panel; Điều khiển đóng chuyển mạch 2 từ phần mềm trên máy tính để cấp nguồn cho mạch xử lý trung tâm (Arduino-nano) làm việc.\n<b>Bước 6:</b> Nạp chương trình cho Arduino-nano, kiểm tra hoạt động của mạch điều khiển động cơ, nếu mạch hoạt động theo các chức năng sau đây thì chương trình điều khiển làm việc tốt, nếu không thì cần chỉnh sửa chương trình điều khiển và thử lại:\n- Ấn phím EN2 lần thứ nhất động cơ quay, ấn lần thứ 2 động cơ dừng và cứ lặp lại như vậy.\n- Ấn phím ĐẢO 2: động cơ đảo chiều quay.\n- Ấn phím TĂNG 2: tốc độ quay của động cơ tăng lên.\n- Ấn phím GIẢM 2: tốc độ quay của động cơ giảm xuống.\n<b>Bước 7:</b> Tắt công tắc nguồn, tháo các kết nối giữa mạch xử lý trung tâm và mạch điều khiển động cơ, tháo động cơ DC.",
+          "align": "left"
+        }
+      ]
+    }
+  ],
+  "test": {
+    "pick": 0,
+    "questions": [
+      {
+        "blocks": [
+          {
+            "type": "text",
+            "text": "Với chế độ Fast PWM, tần số của Timer 1 là 1MHz, để tạo ra xung đồng hồ 8kHz thì giá trị thiết lập cho thanh ghi ICR1 là:",
+            "align": "left"
+          },
+          {
+            "type": "choice",
+            "options": [
+              {
+                "text": "250",
+                "correct": true
+              },
+              {
+                "text": "125",
+                "correct": false
+              },
+              {
+                "text": "64",
+                "correct": false
+              },
+              {
+                "text": "32",
+                "correct": false
+              }
+            ],
+            "shuffle": true
+          }
+        ]
+      },
+      {
+        "blocks": [
+          {
+            "type": "text",
+            "text": "Với chế độ Fast PWM, tần số của Timer 1 là 1MHz, để tạo ra xung đồng hồ 8kHz thì giá trị thiết lập cho thanh ghi OCR1A là:",
+            "align": "left"
+          },
+          {
+            "type": "choice",
+            "options": [
+              {
+                "text": "125",
+                "correct": true
+              },
+              {
+                "text": "64",
+                "correct": false
+              },
+              {
+                "text": "32",
+                "correct": false
+              },
+              {
+                "text": "16",
+                "correct": false
+              }
+            ],
+            "shuffle": true
+          }
+        ]
+      },
+      {
+        "blocks": [
+          {
+            "type": "text",
+            "text": "Vị trí chân đầu ra cho kênh A của tín hiệu PWM sử dụng Timer1 là:",
+            "align": "left"
+          },
+          {
+            "type": "choice",
+            "options": [
+              {
+                "text": "18",
+                "correct": true
+              },
+              {
+                "text": "19",
+                "correct": false
+              },
+              {
+                "text": "20",
+                "correct": false
+              },
+              {
+                "text": "21",
+                "correct": false
+              }
+            ],
+            "shuffle": true
+          }
+        ]
+      },
+      {
+        "blocks": [
+          {
+            "type": "text",
+            "text": "Vị trí chân đầu ra cho kênh B của tín hiệu PWM sử dụng Timer1 là:",
+            "align": "left"
+          },
+          {
+            "type": "choice",
+            "options": [
+              {
+                "text": "18",
+                "correct": true
+              },
+              {
+                "text": "19",
+                "correct": false
+              },
+              {
+                "text": "20",
+                "correct": false
+              },
+              {
+                "text": "21",
+                "correct": false
+              }
+            ],
+            "shuffle": true
+          }
+        ]
+      },
+      {
+        "blocks": [
+          {
+            "type": "text",
+            "text": "Atmega32 là vi điều khiển:",
+            "align": "left"
+          },
+          {
+            "type": "choice",
+            "options": [
+              {
+                "text": "8 bit",
+                "correct": true
+              },
+              {
+                "text": "16 bit",
+                "correct": false
+              },
+              {
+                "text": "32 bit",
+                "correct": false
+              },
+              {
+                "text": "Không đáp án nào đúng",
+                "correct": false
+              }
+            ],
+            "shuffle": true
+          }
+        ]
+      },
+      {
+        "blocks": [
+          {
+            "type": "text",
+            "text": "Mô-đun Arduino-nano sử dụng vi xử lý:",
+            "align": "left"
+          },
+          {
+            "type": "choice",
+            "options": [
+              {
+                "text": "Atmega 32",
+                "correct": true
+              },
+              {
+                "text": "Atmega 168",
+                "correct": false
+              },
+              {
+                "text": "Atmega 328",
+                "correct": false
+              },
+              {
+                "text": "Atmega 8",
+                "correct": false
+              }
+            ],
+            "shuffle": true
+          }
+        ]
+      },
+      {
+        "blocks": [
+          {
+            "type": "text",
+            "text": "Chân PWM trên mô-đun Arduino-nano là:",
+            "align": "left"
+          },
+          {
+            "type": "choice",
+            "options": [
+              {
+                "text": "Chân số 3, 6, 9, 10",
+                "correct": true
+              },
+              {
+                "text": "Chân số 1, 6, 9, 10",
+                "correct": false
+              },
+              {
+                "text": "Chân số 2, 3, 9, 10",
+                "correct": false
+              },
+              {
+                "text": "Chân số 2, 3, 4, 9",
+                "correct": false
+              }
+            ],
+            "shuffle": true
+          }
+        ]
+      },
+      {
+        "blocks": [
+          {
+            "type": "text",
+            "text": "Trong lập trình cho arduino, hàm nào tạo tín hiệu PWM:",
+            "align": "left"
+          },
+          {
+            "type": "choice",
+            "options": [
+              {
+                "text": "DigitalWrite ()",
+                "correct": true
+              },
+              {
+                "text": "Pinmode ()",
+                "correct": false
+              },
+              {
+                "text": "AnalogWrite ()",
+                "correct": false
+              },
+              {
+                "text": "Không đáp án nào đúng",
+                "correct": false
+              }
+            ],
+            "shuffle": true
+          }
+        ]
+      },
+      {
+        "blocks": [
+          {
+            "type": "text",
+            "text": "Trong lập trình cho arduino, hàm nào thiết lập chân điều khiển là đầu vào/đầu ra:",
+            "align": "left"
+          },
+          {
+            "type": "choice",
+            "options": [
+              {
+                "text": "DigitalWrite ()",
+                "correct": true
+              },
+              {
+                "text": "Pinmode ()",
+                "correct": false
+              },
+              {
+                "text": "AnalogWrite ()",
+                "correct": false
+              },
+              {
+                "text": "Không đáp án nào đúng",
+                "correct": false
+              }
+            ],
+            "shuffle": true
+          }
+        ]
+      },
+      {
+        "blocks": [
+          {
+            "type": "text",
+            "text": "Trong lập trình cho arduino, hàm nào thiết lập giá trị cho chân điều khiển:",
+            "align": "left"
+          },
+          {
+            "type": "choice",
+            "options": [
+              {
+                "text": "DigitalWrite ()",
+                "correct": true
+              },
+              {
+                "text": "Pinmode ()",
+                "correct": false
+              },
+              {
+                "text": "AnalogWrite ()",
+                "correct": false
+              },
+              {
+                "text": "Không đáp án nào đúng",
+                "correct": false
+              }
+            ],
+            "shuffle": true
+          }
+        ]
+      },
+      {
+        "blocks": [
+          {
+            "type": "text",
+            "text": "Trạng thái của động cơ DC khi các tín hiệu điều khiển trên mô-đun L298 có IN1 = 0, IN2 = 1:",
+            "align": "left"
+          },
+          {
+            "type": "choice",
+            "options": [
+              {
+                "text": "Quay trái",
+                "correct": true
+              },
+              {
+                "text": "Quay phải",
+                "correct": false
+              },
+              {
+                "text": "Dừng",
+                "correct": false
+              },
+              {
+                "text": "Không đáp án nào đúng",
+                "correct": false
+              }
+            ],
+            "shuffle": true
+          }
+        ]
+      },
+      {
+        "blocks": [
+          {
+            "type": "text",
+            "text": "Tốc độ quay của động cơ DC lớn nhất trong trường hợp:",
+            "align": "left"
+          },
+          {
+            "type": "choice",
+            "options": [
+              {
+                "text": "Duty-cycle = 90%",
+                "correct": true
+              },
+              {
+                "text": "Duty-cycle = 80%",
+                "correct": false
+              },
+              {
+                "text": "Duty-cycle = 50%",
+                "correct": false
+              },
+              {
+                "text": "Duty-cycle = 20%",
+                "correct": false
+              }
+            ],
+            "shuffle": true
+          }
+        ]
+      }
+    ]
+  }
+}

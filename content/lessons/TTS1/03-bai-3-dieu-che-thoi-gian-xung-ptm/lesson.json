@@ -1,0 +1,1746 @@
+{
+  "format": "bmtt-lesson",
+  "version": 2,
+  "title": "Bài 3. Điều chế thời gian xung PTM",
+  "pages": [
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "<b>I. MỤC ĐÍCH, YÊU CẦU</b>",
+          "align": "center"
+        },
+        {
+          "type": "text",
+          "text": "<b>1. Mục đích</b>\nSau khi hoàn thành bài thí nghiệm này, học viên sẽ có thể:\n- Giải thích và mô tả cách thức tạo ra tín hiệu PSK.\n- Hiểu và mô tả được cách thức tách sóng đồng bộ tín hiệu PSK.\n- Sử dụng thành thạo các phương tiện đo để kiểm tra các tín hiệu.\n<b>2. Yêu cầu</b>\n- Học viên đã được trang bị các kiến thức về mạch điện tử.\n- Học viên đã được trang bị các kiến thức về thông tin số, về điều chế và giải điều chế tín hiệu PSK.\n- Học viên đã được trang bị các kiến thức an toàn khi làm việc với các thiết bị điện tử.",
+          "align": "left"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "<b>II. TÓM TẮT LÝ THUYẾT</b>",
+          "align": "center"
+        },
+        {
+          "type": "text",
+          "text": "<b>1. Lý thuyết chung</b>\nPSK là một dạng điều chế mà trong đó pha của sóng mang bị xê dịch mỗi khi tín hiệu thông tin thay đổi trạng thái.\nNhư ta thấy trên hình vẽ, ngay sau khi tín hiệu NRZ thay đổi từ cao xuống thấp, tín hiệu PSK tại 0<sup>o</sup> và đồng pha với sóng mang.",
+          "align": "left"
+        },
+        {
+          "type": "image",
+          "src": "media/p003.png",
+          "width": 0.0,
+          "align": "center"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": " Góc pha của tín hiệu PSK là bao nhiêu ngay sau khi tín hiệu NRZ thay đổi trạng thái từ thấp lên cao?",
+          "align": "left"
+        },
+        {
+          "type": "choice",
+          "options": [
+            {
+              "text": "180<sup>o</sup>",
+              "correct": true,
+              "feedback": "Pha của tín hiệu PSK là 180<sup>o</sup> sau khi NRZ thay đổi từ thấp đến cao"
+            },
+            {
+              "text": "90<sup>o</sup>",
+              "correct": false,
+              "feedback": "Xác định góc pha của tín hiệu PSK sau khi NRZ thay đổi từ thấp đến cao"
+            },
+            {
+              "text": "0<sup>o</sup>",
+              "correct": false,
+              "feedback": "Xác định góc pha của tín hiệu PSK sau khi NRZ thay đổi từ thấp đến cao"
+            },
+            {
+              "text": "270<sup>o</sup>",
+              "correct": false,
+              "feedback": "Xác định góc pha của tín hiệu PSK sau khi NRZ thay đổi từ thấp đến cao"
+            }
+          ],
+          "shuffle": true
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": " Với việc tham chiếu tới tín hiệu sóng mang, pha của tín hiệu PSK dịch 0<sup>o</sup> khi NRZ  chuyển xuống trạng thái thấp và dịch 180<sup>o</sup> khi NRZ chuyển lên trạng thái cao.",
+          "align": "left"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Giữa hai bít nào trong hình vẽ trên đây mà tín hiệu PSK không thay đổi pha?",
+          "align": "left"
+        },
+        {
+          "type": "choice",
+          "options": [
+            {
+              "text": "4 và 5",
+              "correct": true,
+              "feedback": "NRZ cao cả hai bit thời gian, kể từ khi dữ liệu không đổi, pha tín hiệu PSK không dịch"
+            },
+            {
+              "text": "2 và 3",
+              "correct": false
+            },
+            {
+              "text": "1 và 2",
+              "correct": false
+            }
+          ],
+          "shuffle": true
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Hình vẽ sau đây cho thấy tín hiệu thông tin đã được điều chế PSK như thế nào trong bo mạch.",
+          "align": "left"
+        },
+        {
+          "type": "image",
+          "src": "media/p007.png",
+          "width": 0.0,
+          "align": "center"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Tín hiệu số đầu vào có mức logic 0V và 5 V. Bộ chuyển mức sẽ thay đổi mức logic thành –5V và +5V.\n Tín hiệu bù DC lúc này được nhân với sóng mang trong bộ điều chế cân bằng để tạo ra tín hiệu PSK.",
+          "align": "left"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Tín hiệu PSK có sự sai khác như thế nào so với tín hiệu sóng mang?",
+          "align": "left"
+        },
+        {
+          "type": "choice",
+          "options": [
+            {
+              "text": "Một số chu kỳ của tín hiệu PSK bị dịch pha.",
+              "correct": true,
+              "feedback": "Một vài chu kỳ PSK dịch, tùy thuộc vào sự tương xứng giữa mức cao và thấp của tín hiệu số"
+            },
+            {
+              "text": "Tất cả các chu kỳ của tín hiệu PSK đều bị dịch pha.",
+              "correct": false,
+              "feedback": "Không phải mọi chu kỳ đều dịch"
+            },
+            {
+              "text": "Không có gì khác biệt.",
+              "correct": false,
+              "feedback": "So sánh tín hiệu sóng mang và tín hiệu PSK"
+            }
+          ],
+          "shuffle": true
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Trong giải điều chế một tín hiệu PSK, cần phải tái tạo lại sóng mang tại đầu cuối thu. Điều này được thực hiện bằng cách tách tín hiệu sóng mang từ tín hiệu PSK thu với một bộ đồng bộ sóng mang bao gồm bộ nhân đôi tần số, một bộ PLL, một bộ chia 2 và mạch dịch pha 90<sup>o</sup>.",
+          "align": "left"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": " Tín hiệu sóng mang tái tạo được kết hợp với tín hiệu PSK trong một bộ tách sóng.\n Đầu ra bộ tách sóng được lọc thông thấp, và các xung kết quả được định dạng bởi một bộ so sánh điện áp để khôi phục lại tín hiệu thông tin số ban đầu từ tín hiệu thu.",
+          "align": "left"
+        },
+        {
+          "type": "image",
+          "src": "media/p011.png",
+          "width": 0.0,
+          "align": "center"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "<b>1.1. Lý thuyết chung về điều chế PSK</b>\nĐể điều chế một tín hiệu thông tin cho việc truyền PSK, bước đầu tiên cần thực hiện bởi bo mạch Thông tin số 2 là dịch các mức logic.\n Tín hiệu ban đầu có một mức thấp 0 V và một mức cao 5 V. Các mức sau khi dịch sẽ tương ứng là -5 V cho mức thấp và +5 V cho mức cao.",
+          "align": "left"
+        },
+        {
+          "type": "image",
+          "src": "media/p012.png",
+          "width": 0.0,
+          "align": "center"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "1. Tại đầu ra bộ dịch mức, 0 V thể hiện mức logic:",
+          "align": "left"
+        },
+        {
+          "type": "choice",
+          "options": [
+            {
+              "text": "Không có đáp án đúng.",
+              "correct": true,
+              "feedback": "0V là mức giữa hai mức logic"
+            },
+            {
+              "text": "Thấp",
+              "correct": false,
+              "feedback": "Mức logic thấp là -5V"
+            },
+            {
+              "text": "Cao",
+              "correct": false,
+              "feedback": "Mức logic cao là +5V"
+            }
+          ],
+          "shuffle": true
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Tín hiệu số lưỡng cực được nhân với một sóng mang dạng sin trong một bộ điều chế cân bằng.\n Hình vẽ sau đây cho thấy tín hiệu số lưỡng cực kết hợp với tín hiệu sóng mang như thế nào để tạo tín hiệu PSK.\n Khi dữ liệu là 1, sóng mang được nhân với một điện áp dương. Tín hiệu PSK đồng pha với sóng mang trong suốt khoảng thời gian bit.\n Khi dữ liệu là 0, tín hiệu sóng mang được nhân với một số âm.",
+          "align": "left"
+        },
+        {
+          "type": "image",
+          "src": "media/p014.png",
+          "width": 0.0,
+          "align": "center"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "2. Tín hiệu PSK trong suốt khoảng thời gian này là?",
+          "align": "left"
+        },
+        {
+          "type": "choice",
+          "options": [
+            {
+              "text": "Lệch pha 180 độ.",
+              "correct": true,
+              "feedback": "Nhân với một điện áp âm làm pha dịch đi 180 độ"
+            },
+            {
+              "text": "Lệch pha 90 độ.",
+              "correct": false,
+              "feedback": "Pha dịch lớn hơn 90 độ"
+            },
+            {
+              "text": "Cùng pha với tín hiệu sóng mang.",
+              "correct": false,
+              "feedback": "Tín hiệu PSK và sóng mang cùng pha chỉ khi dữ liệu ở mức 1"
+            }
+          ],
+          "shuffle": true
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Điều chế PSK có thể chỉ được sử dụng cùng với dạng khác của mã hoá. Hình vẽ sau đây cho thấy một tín hiệu RZ, một sóng mang, và tín hiệu PSK là kết quả của phép nhân hai tín hiệu này trong bộ điều chế cân bằng.",
+          "align": "left"
+        },
+        {
+          "type": "image",
+          "src": "media/p016.png",
+          "width": 0.0,
+          "align": "center"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Hình vẽ sau đây là một dạng sóng của tín hiệu mã hoá Manchester.",
+          "align": "left"
+        },
+        {
+          "type": "image",
+          "src": "media/p017.png",
+          "width": 0.0,
+          "align": "center"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "3. Sự dịch pha của tín hiệu điều chế xảy ra tại:",
+          "align": "left"
+        },
+        {
+          "type": "choice",
+          "options": [
+            {
+              "text": "Mọi chuyển đổi trạng thái của tín hiệu số.",
+              "correct": true,
+              "feedback": "Mỗi sự truyền tín hiệu số làm thay đổi cực của điện áp bằng cách nhân tín hiệu sóng mang, do đó thay đổi pha của tín hiệu PSK"
+            },
+            {
+              "text": "Các bit time khác",
+              "correct": false,
+              "feedback": "Tại một vài thời gian bit, pha của tín hiệu PSK không đổi"
+            },
+            {
+              "text": "Tất cả các bit time",
+              "correct": false,
+              "feedback": "Tại một vài thời gian bit, pha của tín hiệu PSK không đổi"
+            }
+          ],
+          "shuffle": true
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "<b>1.2. Lý thuyết chung về tách sóng PSK</b>\nHình vẽ sau đây cho thấy các thành phần của bộ đồng bộ sóng mang  để tái tạo lại tín hiệu sóng mang từ tín hiệu PSK thu được.\n Khâu đầu tiên là bộ nhân đôi tín hiệu PSK thu được.\nĐể cho mạch PLL khoá pha với tín hiệu PSK, tần số ra VCO chỉ cần gấp đôi tần số tín hiệu PSK.\n Khâu cuối cùng của khối đồng bộ sóng mang chia tín hiệu tại đầu ra của PLL cho 2 và dịch đi 90<sup>o</sup> để tái tạo tín hiệu sóng mang.",
+          "align": "left"
+        },
+        {
+          "type": "image",
+          "src": "media/p019.png",
+          "width": 0.0,
+          "align": "center"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Tín hiệu sóng mang tái tạo có tần số:",
+          "align": "left"
+        },
+        {
+          "type": "choice",
+          "options": [
+            {
+              "text": "Bằng với tần số của tín hiệu PSK",
+              "correct": true
+            },
+            {
+              "text": "Bằng nửa tần số của tín hiệu PSK",
+              "correct": false
+            },
+            {
+              "text": "Gấp đôi tần số của tín hiệu PSK.",
+              "correct": false
+            }
+          ],
+          "shuffle": true
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Trong sơ đồ nguyên lý đơn giản của mạch nhân đôi, tín hiệu PSK được nối tới đầu vào của bộ chỉnh lưu toàn phần. Đầu ra của bộ chỉnh lưu có số đỉnh giống nhau, nhưng tất cả chúng được sắp xếp theo một chiều giống nhau. Chính vì thế, thông tin dịch pha (chính là thông tin dữ liệu) được rút ra từ dạng sóng.\nMột bộ lọc thông dải sẽ chuyển đổi tín hiệu đã chỉnh lưu về sóng dạng sin với tần số gấp đôi tín hiệu ban đầu.\nSơ đồ nguyên lý đơn giản của khối PLL và khối dịch pha bên dưới cho thấy một cầu nối hai điểm được cài đặt cho chế độ điều chế PSK.",
+          "align": "left"
+        },
+        {
+          "type": "image",
+          "src": "media/p021.png",
+          "width": 0.0,
+          "align": "center"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Tín hiệu CARRIER IN luôn luôn được nhân đôi tần số.\n Khối PLL đưa ra một tín hiệu có tần số bằng với tần số tín hiệu đầu vào nhưng dịch pha 90<sup>o</sup>.\nD flip-flop chia tần số cho 2, sẽ có kết quả là một tín hiệu có tần số như sóng mang ban đầu.\nTrong khối mạch dịch pha (PHASE SHIFTER), Đầu ra của PLL có một cổng XOR với tín hiệu đã chia đôi để tạo ra sự dịch pha 90<sup>o</sup>, ngược với dịch pha của PLL.",
+          "align": "left"
+        },
+        {
+          "type": "image",
+          "src": "media/p022.png",
+          "width": 0.0,
+          "align": "center"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Tín hiệu tại điểm kiểm tra 90<sup>o</sup> so với tín hiệu vào PLL:",
+          "align": "left"
+        },
+        {
+          "type": "choice",
+          "options": [
+            {
+              "text": "Đồng pha",
+              "correct": true
+            },
+            {
+              "text": "Lệch pha 180<sup>o</sup>",
+              "correct": false
+            },
+            {
+              "text": "Lệch pha 90<sup>o</sup>",
+              "correct": false
+            }
+          ],
+          "shuffle": true
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Khâu cuối cùng của khối PHASE SHIFT là một bộ khuyếch đại đảo để khử tín hiệu cho tương thích với các mạch trộn.\n Sơ đồ khối sau đây cho thấy toàn bộ khối mạch SYNC DETECTOR đã được cấu hình để giải điều chế PSK.\n Tín hiệu PSK và đầu ra bộ dịch pha đựơc kết hợp trong bộ trộn.",
+          "align": "left"
+        },
+        {
+          "type": "image",
+          "src": "media/p024.png",
+          "width": 0.0,
+          "align": "center"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Đầu ra của bộ dịch pha là tín hiệu nào:",
+          "align": "left"
+        },
+        {
+          "type": "choice",
+          "options": [
+            {
+              "text": "Tín hiệu sóng mang tái tạo",
+              "correct": true
+            },
+            {
+              "text": "Tín hiệu sóng mang ban đầu",
+              "correct": false
+            },
+            {
+              "text": "Tín hiệu PSK với tần số nhân đôi",
+              "correct": false
+            }
+          ],
+          "shuffle": true
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Các phần tử còn lại của khối mạch SYNC DETECTOR là bộ lọc thông thấp và bộ so sánh điện áp với dạng cuối cùng của các xung.\n Những tín hiệu PSK chỉ có thể được phát hiện một cách đồng bộ. Bởi vì bộ tách sóng không đồng bộ không phát hiện được sự xê dịch pha.\n Kỹ thuật điều chế PSK được sử dụng trong bo mạch có hai pha phân biệt với sự xê dịch 180<sup>o</sup>. Trong thực tế, có một số hệ thống có thể có nhiều hơn hai pha khác nhau với những giá trị xê dịch pha khác với 180<sup>o</sup>",
+          "align": "left"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "<b>2. Quy trình, phương pháp thực hành</b>\n- Giáo viên giới thiệu về Panel thí nghiệm Thông tin số 2: thành phần đồng bộ, chức năng của Panel.\n-  Giáo viên giới thiệu vị trí và cấu tạo của mạch điều chế, giải điều chế tín hiệu PSK trên panel thí nghiệm.\n- Học viên tiến hành khảo sát chức năng điều chế tín hiệu PSK trên panel thí nghiệm.\n- Học viên tiến hành khảo sát chức năng giải điều chế tín hiệu PSK trên panel thí nghiệm.\n- Giáo viên nhận xét về buổi thực hành và hướng dẫn viết báo cáo thực hành cho các học viên.",
+          "align": "left"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "<b>III. NỘI DUNG THỰC HÀNH</b>",
+          "align": "center"
+        },
+        {
+          "type": "text",
+          "text": "- Kết nối panel thí nghiệm.\n- Thực hành đo kiểm tra tín hiệu điều chế PSK.\n- Thực hành đo kiểm tra tín hiệu giải điều chế PSK.",
+          "align": "left"
+        },
+        {
+          "type": "text",
+          "text": "<b>IV. TRÌNH TỰ THỰC HÀNH</b>",
+          "align": "center"
+        },
+        {
+          "type": "text",
+          "text": "<b>1. Chuẩn bị thực hành</b>\n- Phòng thí nghiệm (PTN) đảm bảo về nguồn điện, ánh sáng.\n- Đảm bảo panel Thông tin số 2 hoạt động tốt.\n- Đảm bảo đầy đủ đồng bộ phụ kiện đi kèm với panel thí nghiệm.\n- Đảm bảo đồng hồ vạn năng và máy hiện sóng ô-xi-lô hoạt động tốt.",
+          "align": "left"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "<b>2. Tiến hành thực hành</b>\n<b>2.1. Điều chế PSK</b>\n1. Trong khối mạch MODULATOR hãy nối tín hiệu NRZ với đầu vào khối ASK/PSK bằng một cầu nối hai điểm.\n2. Dùng một cầu nối để chọn chế độ điều chế PSK.\n3. Xoay núm OFFSET về hết cỡ ngược chiều kim đồng hồ và núm BAL về điểm giữa.\n4. Nối dây đo CH1 vào NRZ và dây đo CH2 vào điểm kiểm tra ASK/PSK.\nTín hiệu số lưỡng cực lúc này được ghép với một sóng mang hình sin trong bộ điều chế cân bằng.",
+          "align": "left"
+        },
+        {
+          "type": "image",
+          "src": "media/p029.png",
+          "width": 0.0,
+          "align": "center"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Đây là nguyên lý đơn giản của khối ASK/PSK.\nMột đầu vào bộ điều chế cân bằng là một phần của tín hiệu sóng mang mà điện áp tham chiếu một chiều đc điều khiển bởi núm BAL. Một đầu vào khác được chọn bởi cầu nối tới điểm A (ASK) hay điểm P (PSK).\n Với lựa chọn P, tín hiệu số được đưa qua một bộ dịch mức trước khi đưa vào bộ điều chế cân bằng.",
+          "align": "left"
+        },
+        {
+          "type": "image",
+          "src": "media/p030.png",
+          "width": 0.0,
+          "align": "center"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Dạng tín hiệu số nào có thể đưa tới đầu vào?",
+          "align": "left"
+        },
+        {
+          "type": "choice",
+          "options": [
+            {
+              "text": "NRZ, RZ, hoặc Manchester",
+              "correct": true,
+              "feedback": "Bạn có thể kết nối NRZ với bộ kết nối hai đầu, hoặc bạn có thể nối RZ hoặc Manchester bằng dây nối"
+            },
+            {
+              "text": "Chỉ một dạng NRZ",
+              "correct": false,
+              "feedback": "NRZ chỉ có thể kết hợp với bộ kết nối hai đầu. Tuy nhiên, những tín hiệu khác có thể được nối bằng dây nối"
+            }
+          ],
+          "shuffle": true
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Khi chọn A, một điện áp tham chiếu điều chế điều khiển bởi núm OFFSET, được cộng vào tín hiệu số trước khi đưa vào bộ điều chế cân bằng.\nCác đầu ra bình thường và đầu ra đảo của bộ điều chế cân bằng được đưa tới các điểm kiểm tra. Đầu ra “+” của bộ điều chế chỉ dùng để điều khiển đệm cho các khối mạch khác.",
+          "align": "left"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Trong vị trí nào của cầu nối thì bộ điều chế cân bằng được nối tới bộ dịch mức?",
+          "align": "left"
+        },
+        {
+          "type": "choice",
+          "options": [
+            {
+              "text": "P",
+              "correct": true
+            },
+            {
+              "text": "A",
+              "correct": false
+            }
+          ],
+          "shuffle": true
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "5. So sánh tín hiệu NRZ (CH1) và tín hiệu PSK (CH2) trên màn hiển thị. Tín hiệu PSK khác với tín hiệu NRZ  như thế nào?",
+          "align": "left"
+        },
+        {
+          "type": "choice",
+          "options": [
+            {
+              "text": "Tất cả các đáp án.",
+              "correct": true
+            },
+            {
+              "text": "Tín hiệu PSK có dạng đơn cực",
+              "correct": false
+            },
+            {
+              "text": "Tín hiệu PSK được đảo ngược.",
+              "correct": false
+            }
+          ],
+          "shuffle": true
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "6. Quan sát màn hiện sóng khi chuyển dây đo CH2 tới đầu ra “+” rồi sau đó tới đầu ra “-”.",
+          "align": "left"
+        },
+        {
+          "type": "image",
+          "src": "media/p035.png",
+          "width": 0.0,
+          "align": "center"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Đầu ra nào dịch 0<sup>o</sup> ngay sau khi NRZ chuyển sang mức thấp?",
+          "align": "left"
+        },
+        {
+          "type": "choice",
+          "options": [
+            {
+              "text": "+",
+              "correct": true
+            },
+            {
+              "text": "-",
+              "correct": false
+            }
+          ],
+          "shuffle": true
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "7.  Chuyển dây CH2 tới đầu ra ASK/PSK.\n8. Quan sát tín hiệu ra trên màn hiển thị khi xoay núm BAL hết cỡ ngược chiều kim đồng hồ sau đó hết cỡ thuận chiều đồng hồ. Tham số nào của tín hiệu PSK thay đổi khi xoay núm BAL?",
+          "align": "left"
+        },
+        {
+          "type": "choice",
+          "options": [
+            {
+              "text": "Mức trung bình",
+              "correct": true
+            },
+            {
+              "text": "Pha",
+              "correct": false
+            },
+            {
+              "text": "Tần số",
+              "correct": false
+            }
+          ],
+          "shuffle": true
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "9.  Núm  POT thực hiện việc bù cho mạch không cân bằng.Để có các kết quả tốt nhất, hãy điều chỉnh núm cho đến khi các đỉnh của các chu kỳ sóng sin lên cao đều.\n10. Tháo bỏ cầu nối NRZ từ đầu vào khối ASK/PSK.\n11. Dùng một dây nối từ RZ tới đầu vào khối ASK/PSK.",
+          "align": "left"
+        },
+        {
+          "type": "image",
+          "src": "media/p038.png",
+          "width": 0.0,
+          "align": "center"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "12. Chuyển dây đo CH1 tới đầu vào bộ  điều chế cân bằng.\n13. Điều chỉnh máy đo để nhìn thấy dạng sóng như hình vẽ.",
+          "align": "left"
+        },
+        {
+          "type": "image",
+          "src": "media/p039.png",
+          "width": 0.0,
+          "align": "center"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Chúng ta xác định được những xê dịch pha tại các chuyển đổi của tín hiệu số. Có bao nhiêu xê dịch pha?",
+          "align": "left"
+        },
+        {
+          "type": "choice",
+          "options": [
+            {
+              "text": "Hai",
+              "correct": true,
+              "feedback": "Tại các sườn âm của RZ"
+            },
+            {
+              "text": "Ba",
+              "correct": false,
+              "feedback": "Tại các sườn dương của RZ"
+            },
+            {
+              "text": "Năm",
+              "correct": false,
+              "feedback": "Tại mỗi chuyển đổi trạng thái của RZ"
+            }
+          ],
+          "shuffle": true
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "14.  Chuyển dây nối từ RZ tới MAN.\n15. Điều chỉnh máy đo để có dạng sóng như hình vẽ.\nCó thể thấy rằng ngay cả khi ta thay đổi nguyên lý mã hoá, sự xê dịch pha chỉ xảy ra khi có chuyển đổi trạng thái của tín hiệu số.",
+          "align": "left"
+        },
+        {
+          "type": "image",
+          "src": "media/p041.png",
+          "width": 0.0,
+          "align": "center"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "16.  Mở rộng thang đo về 50µs / DIV và điều chỉnh máy đo để thấy dạng sóng như hình vẽ. Chúng ta có thể thấy tín hiệu PSK dịch pha 180<sup>o</sup> ngay sau khi tín hiệu số chuyển xuống mức thấp.",
+          "align": "left"
+        },
+        {
+          "type": "image",
+          "src": "media/p042.png",
+          "width": 0.0,
+          "align": "center"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": " Sau một chu kỳ, và pha trở về 180<sup>o</sup> khi tín hiệu số chuyển lên mức cao. Pha của tín hiệu PSK như thế nào ngay sau khi chuyển đổi trạng thái?",
+          "align": "left"
+        },
+        {
+          "type": "choice",
+          "options": [
+            {
+              "text": "0<sup>o</sup>",
+              "correct": true
+            },
+            {
+              "text": "90<sup>o</sup>",
+              "correct": false
+            },
+            {
+              "text": "180<sup>o</sup>",
+              "correct": false
+            }
+          ],
+          "shuffle": true
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": " Trong bo mạch thí nghiệm, dùng các xê dịch pha 0<sup>o</sup> và 180<sup>o</sup> tại các chuyển đổi trạng thái của tín hiệu số.\n Các giá trị lựa chọn ở đây để đảm bảo tính liên tục của dạng sóng điều chế và để có tính kháng nhiễu tối đa.",
+          "align": "left"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "<b>Như vậy:</b>\n- Chúng ta đã tạo một tín hiệu PSK bằng cách dịch pha của sóng mang với mỗi thay đổi mức của tín hiệu số.\n- Hai pha riêng biệt được sử dụng trong điều chế PSK, mỗi pha ứng với một mức của tín hiệu số.\n- Bo mạch thí nghiệm tạo tín hiệu PSK bằng cách ghép tín hiệu số với tín hiệu sóng mang hình sin trong bộ điều chế cân bằng.\n- Chúng ta có thể điều chế PSK với tín hiệu RZ, NRZ, hay Manchester.",
+          "align": "left"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "<b>2.2. Giải điều chế tín hiệu ASK</b>\nTrong phần này, học viên sẽ dùng bộ đồng bộ sóng mang để tái tạo tín hiệu sóng mang từ tín hiệu PSK thu được và kiểm tra các kết quả bằng máy hiện sóng.\n1. Trong khối mạch MODULATORS, dùng các cầu nối để chọn tín hiệu vào là NRZ và chế độ điều chế là PSK\n2. Dùng một dây nối từ đầu ra PSK tới đầu vào CHANNEL và nối đầu ra CHANNEL tới SYNC DETECTOR bằng một cầu nối.\n3. Dùng các cầu nối để đặt mạch SYNC DETECTOR ở chế độ giải điều chế PSK.\n4. Điều chỉnh máy đo để thấy hai bit đầu tiên của dữ liệu NRZ trên màn hiển thị.\n5. Nối CH2 vào điểm kiểm tra CARRIER trong khối mạch MODULATORS.",
+          "align": "left"
+        },
+        {
+          "type": "image",
+          "src": "media/p046.png",
+          "width": 0.0,
+          "align": "center"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "fill",
+          "text": "Bao nhiêu chu kỳ sóng mang có trong mỗi bit time?\n   số chu kỳ ={{1}}",
+          "blanks": [
+            {
+              "answer": "2",
+              "kind": "number",
+              "tolerance": 0.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "6. Chuyển CH1 tới điểm CARRIER và CH2 tới đầu ra CHANNEL. Vặn núm NOISE hết cỡ ngược chiều đồng hồ để giảm nhiễu đến tối thiểu.\n7. Điều chỉnh máy đo và núm BAL trong khối mạch MODULATORS để thấy sóng mang và tín hiệu PSK như trên hình dưới đây.\nLưu ý: Tín hiệu NRZ thấy ở đây là để tham chiếu chứ không giống với trên màn hiển thị.",
+          "align": "left"
+        },
+        {
+          "type": "image",
+          "src": "media/p048.png",
+          "width": 0.0,
+          "align": "center"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Ở mức logic nào của tín hiệu NRZ thì tín hiệu PSK sẽ trùng pha với tín hiệu sóng mang?",
+          "align": "left"
+        },
+        {
+          "type": "choice",
+          "options": [
+            {
+              "text": "Mức cao",
+              "correct": true
+            },
+            {
+              "text": "Mức thấp",
+              "correct": false
+            }
+          ],
+          "shuffle": true
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "8. Chuyển CH1 tới đầu ra RECT trong khối DOUBLER",
+          "align": "left"
+        },
+        {
+          "type": "image",
+          "src": "media/p050.png",
+          "width": 0.0,
+          "align": "center"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "9. So sánh tín hiệu PSK (CH1) và đầu ra bộ chỉnh lưu (CH2) trên màn hiện sóng.",
+          "align": "left"
+        },
+        {
+          "type": "image",
+          "src": "media/p051.png",
+          "width": 0.0,
+          "align": "center"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Phát biểu nào sau đây là đúng ?",
+          "align": "left"
+        },
+        {
+          "type": "choice",
+          "options": [
+            {
+              "text": "Các đỉnh PSK dương chuyển thành các đỉnh âm",
+              "correct": true
+            },
+            {
+              "text": "Cực tính của tất cả các đỉnh PSK đều đảo ngược",
+              "correct": false
+            },
+            {
+              "text": "Các đỉnh PSK âm chuyển thành các đỉnh dương",
+              "correct": false
+            }
+          ],
+          "shuffle": true
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Cái gì được bộ tách sóng loại bỏ khỏi tín hiệu PSK?",
+          "align": "left"
+        },
+        {
+          "type": "choice",
+          "options": [
+            {
+              "text": "Tất cả các đáp án.",
+              "correct": true
+            },
+            {
+              "text": "Thông tin (dữ liệu)",
+              "correct": false
+            },
+            {
+              "text": "Thông tin dịch pha",
+              "correct": false
+            }
+          ],
+          "shuffle": true
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Khi mục đích của bộ đồng bộ sóng mang chỉ là tái tạo lại sóng mang thì thông tin dịch pha không cần thiết tại điểm này.",
+          "align": "left"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "10. Chuyển CH1 tới điểm CARRIER và CH2 tới đầu ra DOUBLER.",
+          "align": "left"
+        },
+        {
+          "type": "image",
+          "src": "media/p055.png",
+          "width": 0.0,
+          "align": "center"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Tham số nào của sóng mang được nhân đôi bởi bộ DOUBLER?",
+          "align": "left"
+        },
+        {
+          "type": "choice",
+          "options": [
+            {
+              "text": "Tần số",
+              "correct": true
+            },
+            {
+              "text": "Chu kỳ",
+              "correct": false
+            }
+          ],
+          "shuffle": true
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "11. Chuyển CH2 tới VCO trong khối PLL. Đầu ra của VCO có tần số bằng với",
+          "align": "left"
+        },
+        {
+          "type": "choice",
+          "options": [
+            {
+              "text": "Đầu ra DOUBLER",
+              "correct": true
+            },
+            {
+              "text": "Sóng mang",
+              "correct": false
+            }
+          ],
+          "shuffle": true
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "12. Chuyển CH2 tới VCD (VCO sau khi chia)\n13. So sánh sóng mang với dạng sóng VCD trên màn hiện sóng.\nVCD là tín hiệu VCO chia 2. Có thể thấy rằng hai tín hiệu trên màn hiện sóng có cùng tần số nhưng khác pha.",
+          "align": "left"
+        },
+        {
+          "type": "image",
+          "src": "media/p058.png",
+          "width": 0.0,
+          "align": "center"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Sự lệch pha giữa sóng mang hình sin và sóng vuông VCD là bao nhiêu?",
+          "align": "left"
+        },
+        {
+          "type": "choice",
+          "options": [
+            {
+              "text": "90<sup>o</sup>",
+              "correct": true
+            },
+            {
+              "text": "0<sup>o</sup>",
+              "correct": false
+            },
+            {
+              "text": "180<sup>o</sup>",
+              "correct": false
+            }
+          ],
+          "shuffle": true
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Để tái tạo sóng mang, những việc còn lại là dịch pha tín hiệu VCD 90<sup>o</sup>  để tìm được pha ban đầu của tín hiệu sóng mang.",
+          "align": "left"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "14. Chuyển CH2 đến điểm cuối 90<sup>o</sup>  trong khối mạch PHASE SHIFTER.\nChúng ta rút ra điều gì khi so sánh tín hiệu sóng mang với tín hiệu dịch pha 90<sup>o</sup>?",
+          "align": "left"
+        },
+        {
+          "type": "choice",
+          "options": [
+            {
+              "text": "Tín hiệu sóng mang đã được tái tạo từ tín hiệu PSK",
+              "correct": true
+            },
+            {
+              "text": "Thông tin đã được khôi phục từ tín hiệu PSK.",
+              "correct": false
+            },
+            {
+              "text": "Cả hai điều trên.",
+              "correct": false
+            }
+          ],
+          "shuffle": true
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "15. Chuyển CH2 tới đầu ra bộ dịch pha suy giảm (để đưa tới đầu vào của bộ trộn MIXER)\nTín hiệu nào được đưa tới đầu vào khác của bộ trộn?",
+          "align": "left"
+        },
+        {
+          "type": "choice",
+          "options": [
+            {
+              "text": "PSK",
+              "correct": true
+            },
+            {
+              "text": "Sóng mang",
+              "correct": false
+            },
+            {
+              "text": "VCD",
+              "correct": false
+            }
+          ],
+          "shuffle": true
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "16.  Tăng độ nhạy lên 50mV/DIV để thấy đầu ra bộ dich pha đã suy giảm. điều chỉnh vị trí chiều đứng của CH2 để trùng lên sóng mang (CH1) để kiểm tra tần số và pha của hai tín hiệu này. Cực tính của tín hiệu ra từ bộ dịch pha như thế nào?",
+          "align": "left"
+        },
+        {
+          "type": "choice",
+          "options": [
+            {
+              "text": "Lưỡng cực",
+              "correct": true
+            },
+            {
+              "text": "Đơn cực",
+              "correct": false
+            }
+          ],
+          "shuffle": true
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "17. Chuyển CH1 tới điểm PSK tại đầu vào MIXER.\nHình vẽ bên trên cho thấy các tín hiệu vào đưa tới bộ trộn.\nBộ trộn là một bộ điều chế cân bằng mà đầu ra của nó là kết quả từ hai tín hiệu đầu vào.\nĐầu ra của bộ dịch pha là một tín hiệu lưỡng cực. Vì thế, bộ trộn nhân tín hiệu PSK với một số dương cho các xung dịch pha cao và với số âm cho các xung dịch pha thấp.",
+          "align": "left"
+        },
+        {
+          "type": "image",
+          "src": "media/p064.png",
+          "width": 0.0,
+          "align": "center"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": " Ví dụ đỉnh PSK âm đầu tiên được nhân với một số âm (xung dịch pha ở mức 0V) mà kết quả cho một đỉnh dương tại đầu ra bộ trộn.\nĐỉnh PSK dương đầu tiên được nhân với một số dương (xung dịch pha cao hơn 0V) cũng cho kết quả cũng cho một đỉnh dương tại đầu ra bộ trộn.",
+          "align": "left"
+        },
+        {
+          "type": "image",
+          "src": "media/p065.png",
+          "width": 0.0,
+          "align": "center"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Dạng sóng nào thể hiện kết quả đúng với  tín hiệu PSK và tín hiệu ra của bộ dịch pha như trên hình vẽ trên?",
+          "align": "left"
+        },
+        {
+          "type": "choice",
+          "options": [
+            {
+              "text": "C",
+              "correct": true
+            },
+            {
+              "text": "B",
+              "correct": false
+            },
+            {
+              "text": "A",
+              "correct": false
+            },
+            {
+              "text": "D",
+              "correct": false
+            }
+          ],
+          "shuffle": true
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "18. Chuyển CH2 tới đầu ra MIXER\n19. Điều chỉnh máy đo và núm BAL trong khối MIXER để có được dạng sóng như trên hình bên dưới.",
+          "align": "left"
+        },
+        {
+          "type": "image",
+          "src": "media/p067.png",
+          "width": 0.0,
+          "align": "center"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Đầu ra MIXER có một số đỉnh dương theo sau một số đỉnh âm. Khi nào cực tính của các đỉnh thay đổi trong mối liên quan đến tín hiệu PSK?",
+          "align": "left"
+        },
+        {
+          "type": "choice",
+          "options": [
+            {
+              "text": "Khi tín hiệu PSK dịch pha.",
+              "correct": true
+            },
+            {
+              "text": "Mỗi khi đỉnh tín hiệu PSK thay đổi cực tính",
+              "correct": false
+            },
+            {
+              "text": "Tại mỗi khi tín hiệu PSK đi qua điểm zero",
+              "correct": false
+            }
+          ],
+          "shuffle": true
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "20. Chuyển CH1 tới đầu ra bộ lọc thông thấp LP. Thay đổi thang đo về 0.5V/DIV. Qua dạng sóng trên CH1 có thể thấy rằng bộ lọc thông thấp:",
+          "align": "left"
+        },
+        {
+          "type": "choice",
+          "options": [
+            {
+              "text": "Làm suy giảm tần số sóng mang",
+              "correct": true
+            },
+            {
+              "text": "Cho qua tần số sóng mang",
+              "correct": false
+            }
+          ],
+          "shuffle": true
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "21. Chuyển CH2 tới đầu ra bộ so sánh điện áp VOLT COMP. Xoay núm POSITIVE SUPPLY trên mặt panel thí nghiệm hết tầm ngược chiều đồng hồ.\n22. Xoay chậm núm POSITIVE SUPPLY thuận chiều đồng hồ cho đến khi nhận được dạng tín hiệu như trên hình vẽ. (nhớ rằng POSITIVE SUPPLY thiết lập ngưỡng so sánh điện áp).",
+          "align": "left"
+        },
+        {
+          "type": "image",
+          "src": "media/p070.png",
+          "width": 0.0,
+          "align": "center"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Các chức năng của bộ so sánh điện áp là:",
+          "align": "left"
+        },
+        {
+          "type": "choice",
+          "options": [
+            {
+              "text": "Sửa dạng xung",
+              "correct": true
+            },
+            {
+              "text": "Lọc thông thấp",
+              "correct": false
+            },
+            {
+              "text": "Kiểm tra kết quả",
+              "correct": false
+            }
+          ],
+          "shuffle": true
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "23. Chuyển CH1 tới điểm NRZ.\n24. Điều chỉnh TIME/DIV và V/DIV để có dạng sóng như hình vẽ.",
+          "align": "left"
+        },
+        {
+          "type": "image",
+          "src": "media/p072.png",
+          "width": 0.0,
+          "align": "center"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Dạng sóng quan sát được cho thấy rằng khối SYNC DETECTOR có thể",
+          "align": "left"
+        },
+        {
+          "type": "choice",
+          "options": [
+            {
+              "text": "Giải điều chế một tín hiệu PSK",
+              "correct": true
+            },
+            {
+              "text": "Giải mã một tín hiệu NRZ",
+              "correct": false
+            },
+            {
+              "text": "Cả hai điều trên.",
+              "correct": false
+            }
+          ],
+          "shuffle": true
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "<b>Như vậy:</b>\n- Tín hiệu PSK có thể tách sóng một cách đồng bộ chứ không thể không đồng bộ\n- Bộ đồng bộ sóng mang tái tạo lại tín hiệu sóng mang từ tín hiệu PSK thu được.\n- Tín hiệu sóng mang được tái tạo có tần số và pha trùng với sóng mang ban đầu.\n- Sóng mang tái tạo và tín hiệu PSK được kết hợp trong bộ trộn để khôi phục lại thông tin số.\n- Tín hiệu ra của bộ trộn được lọc thông thấp và sửa dạng để tạo lại tín hiệu số ban đầu.",
+          "align": "left"
+        }
+      ]
+    }
+  ],
+  "test": {
+    "pick": 0,
+    "questions": [
+      {
+        "blocks": [
+          {
+            "type": "text",
+            "text": "1. Dạng sóng nào  trên hình vẽ là  tín hiệu điều chế PSK của  tín hiệu NRZ",
+            "align": "left"
+          },
+          {
+            "type": "image",
+            "src": "media/t002.png",
+            "width": 0.0,
+            "align": "center"
+          },
+          {
+            "type": "choice",
+            "options": [
+              {
+                "text": "A",
+                "correct": true
+              },
+              {
+                "text": "B",
+                "correct": false
+              },
+              {
+                "text": "C",
+                "correct": false
+              },
+              {
+                "text": "Không có",
+                "correct": false
+              }
+            ],
+            "shuffle": true
+          }
+        ]
+      },
+      {
+        "blocks": [
+          {
+            "type": "text",
+            "text": "2. Tín hiệu PSK có thể tách sóng",
+            "align": "left"
+          },
+          {
+            "type": "choice",
+            "options": [
+              {
+                "text": "Đồng bộ",
+                "correct": true
+              },
+              {
+                "text": "Không đồng bộ",
+                "correct": false
+              },
+              {
+                "text": "Cả hai điều trên",
+                "correct": false
+              },
+              {
+                "text": "Không phải các điều trên",
+                "correct": false
+              }
+            ],
+            "shuffle": true
+          }
+        ]
+      },
+      {
+        "blocks": [
+          {
+            "type": "text",
+            "text": "3. Một mạch điện được dùng để tái tạo sóng mang từ tín hiệu PSK thu được gọi là:",
+            "align": "left"
+          },
+          {
+            "type": "choice",
+            "options": [
+              {
+                "text": "Bộ đồng bộ sóng mang",
+                "correct": true
+              },
+              {
+                "text": "Tách sóng đường bao",
+                "correct": false
+              },
+              {
+                "text": "Tách sóng không đồng bộ",
+                "correct": false
+              },
+              {
+                "text": "Bộ giải điều chế",
+                "correct": false
+              }
+            ],
+            "shuffle": true
+          }
+        ]
+      },
+      {
+        "blocks": [
+          {
+            "type": "text",
+            "text": "4. Mối quan hệ giữa tín hiệu sóng mang tái tạo với tín hiệu sóng mang ban đầu thế nào?",
+            "align": "left"
+          },
+          {
+            "type": "choice",
+            "options": [
+              {
+                "text": "Trùng tần số , lệch pha 90<sup>o</sup>",
+                "correct": true
+              },
+              {
+                "text": "Gấp đôi tần số, không lệch pha",
+                "correct": false
+              },
+              {
+                "text": "Bằng nửa tần số, không lệch pha.",
+                "correct": false
+              },
+              {
+                "text": "Trùng tần số và trùng pha.",
+                "correct": false
+              }
+            ],
+            "shuffle": true
+          }
+        ]
+      },
+      {
+        "blocks": [
+          {
+            "type": "text",
+            "text": "5. Phần tử nào trong bộ đồng bộ sóng mang được dùng như là một bộ chia tần?",
+            "align": "left"
+          },
+          {
+            "type": "image",
+            "src": "media/t006.png",
+            "width": 0.0,
+            "align": "center"
+          },
+          {
+            "type": "choice",
+            "options": [
+              {
+                "text": "PLL",
+                "correct": true
+              },
+              {
+                "text": "Cổng XOR",
+                "correct": false
+              },
+              {
+                "text": "D flip-flop",
+                "correct": false
+              },
+              {
+                "text": "Bộ khuyếch đại thuật toán",
+                "correct": false
+              }
+            ],
+            "shuffle": true
+          }
+        ]
+      },
+      {
+        "blocks": [
+          {
+            "type": "text",
+            "text": "6. Mục đích của bộ đồng bộ sóng mang trong bộ tách sóng đồng bộ PSK là gì?",
+            "align": "left"
+          },
+          {
+            "type": "choice",
+            "options": [
+              {
+                "text": "Để khử tín hiệu sóng mang",
+                "correct": true
+              },
+              {
+                "text": "Để tái tạo tín hiệu sóng mang  từ tín hiệu PSK thu",
+                "correct": false
+              },
+              {
+                "text": "Để điều chế tín hiệu thông tin",
+                "correct": false
+              },
+              {
+                "text": "Giải điều chế tín hiệu thông tin",
+                "correct": false
+              }
+            ],
+            "shuffle": true
+          }
+        ]
+      },
+      {
+        "blocks": [
+          {
+            "type": "text",
+            "text": "7. Dạng sóng nào thể hiện tín hiệu sóng mang tái tạo từ tín hiệu sóng mang ban đầu?",
+            "align": "left"
+          },
+          {
+            "type": "image",
+            "src": "media/t008.png",
+            "width": 0.0,
+            "align": "center"
+          },
+          {
+            "type": "choice",
+            "options": [
+              {
+                "text": "A",
+                "correct": true
+              },
+              {
+                "text": "B",
+                "correct": false
+              },
+              {
+                "text": "C",
+                "correct": false
+              },
+              {
+                "text": "D",
+                "correct": false
+              }
+            ],
+            "shuffle": true
+          }
+        ]
+      },
+      {
+        "blocks": [
+          {
+            "type": "text",
+            "text": "8. Kiểu mã hoá nào có thể được điều chế theo kỹ thuật PSK?",
+            "align": "left"
+          },
+          {
+            "type": "choice",
+            "options": [
+              {
+                "text": "RZ",
+                "correct": true
+              },
+              {
+                "text": "NRZ",
+                "correct": false
+              },
+              {
+                "text": "Manchester",
+                "correct": false
+              },
+              {
+                "text": "Tất cả các dạng trên",
+                "correct": false
+              }
+            ],
+            "shuffle": true
+          }
+        ]
+      },
+      {
+        "blocks": [
+          {
+            "type": "text",
+            "text": "9. Hình vẽ sau cho thấy một tín hiệu PSK và đầu ra bộ trộn là kết quả kết hợp nó với sóng mang tái tạo. Mạch nào có thể được dùng để khôi phục thông tin số từ tín hiệu đầu ra bộ trộn?",
+            "align": "left"
+          },
+          {
+            "type": "image",
+            "src": "media/t010.png",
+            "width": 0.0,
+            "align": "center"
+          },
+          {
+            "type": "choice",
+            "options": [
+              {
+                "text": "Bộ lọc thông thấp",
+                "correct": true
+              },
+              {
+                "text": "Bộ lọc thông cao",
+                "correct": false
+              },
+              {
+                "text": "Bộ chia tần",
+                "correct": false
+              },
+              {
+                "text": "Bộ nhân tần",
+                "correct": false
+              }
+            ],
+            "shuffle": true
+          }
+        ]
+      },
+      {
+        "blocks": [
+          {
+            "type": "text",
+            "text": "10. Trong điều chế PSK, pha của tín hiệu thu thể hiện điều gì?",
+            "align": "left"
+          },
+          {
+            "type": "choice",
+            "options": [
+              {
+                "text": "Tần số của tín hiệu số",
+                "correct": true
+              },
+              {
+                "text": "Trạng thái logic của tín hiệu số",
+                "correct": false
+              },
+              {
+                "text": "Phương pháp mã hoá tín hiệu số",
+                "correct": false
+              },
+              {
+                "text": "Không phải các điều trên",
+                "correct": false
+              }
+            ],
+            "shuffle": true
+          }
+        ]
+      }
+    ]
+  }
+}

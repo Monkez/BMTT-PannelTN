@@ -1,0 +1,2851 @@
+{
+  "format": "bmtt-lesson",
+  "version": 2,
+  "title": "Bài 1. Điều chế biên độ - xung PAM",
+  "pages": [
+    {
+      "section": "1.1. Cơ sở lý thuyết chung về điều chế biên độ xung",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "<b>CƠ SỞ LÝ THUYẾT CHUNG VỀ ĐIỀU CHẾ BIÊN ĐỘ - XUNG</b>",
+          "align": "center"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "<b>I. MỤC ĐÍCH, YÊU CẦU</b>",
+          "align": "center"
+        },
+        {
+          "type": "text",
+          "text": "<b>1. Mục đích</b>\nSau khi hoàn thành bài thí nghiệm này, học viên sẽ có thể tạo ra một tín hiệu điều chế biên độ - xung và giải điều chế tín hiệu PAM bằng cách sử dụng khối mạch PAM ở trên bảng mạch thông tin số 1.\n<b>2. Yêu cầu</b>\n- Học viên đã được trang bị các kiến thức về mạch điện tử.\n- Học viên đã được trang bị các kiến thức về điều chế biên độ - xung PAM.\n- Học viên đã được trang bị các kiến thức an toàn khi làm việc với các thiết bị điện tử.",
+          "align": "left"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "<b>II. TÓM TẮT LÝ THUYẾT</b>",
+          "align": "center"
+        },
+        {
+          "type": "text",
+          "text": "<b>1. Lý thuyết chung về điều chế biên độ - xung</b>\nMột tín hiệu thông tin tương tự, ví dụ như âm thanh, có các giá trị biên độ và tần số liên tục biến đổi theo thời gian.\nCác hệ thống liên lạc tương tự phát dạng sóng tương tự hoàn toàn. Thay vì phát dạng sóng tương tự, có thể phát các xung đại diện cho dạng sóng của các tín hiệu thông tin.\nCác mẫu của tín hiệu thông tin tương tự có thể được lấy mẫu ở các khoảng thời gian nhất định.",
+          "align": "left"
+        },
+        {
+          "type": "image",
+          "src": "media/p004.png",
+          "width": 0.0,
+          "align": "center"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Trong điều chế biên độ - xung (PAM), biên độ của mỗi xung lấy mẫu tỷ lệ thuận với biên độ của tín hiệu thông tin tại thời điểm lấy mẫu.\nTín hiệu PAM, thay cho các tín hiệu thông tin tương tự, được phát tới một máy thu.\nMáy thu PAM giải điều chế (khôi phục lại) tín hiệu PAM thành tín hiệu thông tin tương tự ban đầu.",
+          "align": "left"
+        },
+        {
+          "type": "image",
+          "src": "media/p005.png",
+          "width": 0.0,
+          "align": "center"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Có hai ưu điểm của việc phát các tín hiệu PAM hơn là các tín hiệu hoàn toàn tương tự là:\n\n- Độ rộng của xung PAM nhỏ, năng lượng cần thiết để phát các xung thấp hơn rất nhiều so năng lượng cần thiết để phát các tín hiệu tương tự.\n- Khoảng thời gian giữa các xung PAM có thể lấp đầy với các mẫu của các tin khác, điều này cho phép một vài tin được phát liên tục trên 1 kênh; kỹ thuật này được gọi là ghép kênh theo thời gian (TDM).\nCâu 1: Đặc tính nào của tín hiệu PAM có chứa thông tin của tín hiệu thông tin?",
+          "align": "left"
+        },
+        {
+          "type": "image",
+          "src": "media/p006.png",
+          "width": 0.0,
+          "align": "center"
+        },
+        {
+          "type": "choice",
+          "options": [
+            {
+              "text": "Biên độ",
+              "correct": true
+            },
+            {
+              "text": "Tần số",
+              "correct": false
+            },
+            {
+              "text": "Độ rộng xung",
+              "correct": false
+            }
+          ],
+          "shuffle": true
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Để giải điều chế tín hiệu PAM thành các tín hiệu thông tin ban đầu, tín hiệu PAM cần phải được tạo ra bằng một tần số xung lấy mẫu (fs) lớn hơn hai lần so với tần số tối đa của tần số tín hiệu thông tin (fm).\n\nHai lần của fm là tần số Nyquist. Tần số Nyquist = (2 x fm).\n\nTần số Nyquist là tần số lấy mẫu lý thuyết tối thiểu để tạo ra một tín hiệu điều chế xung (PAM, PWM, PCM, v.v…) đặc trưng cho một tín hiệu tương tự.\n\nTuy nhiên, để khôi phục lại các tín hiệu thông tin đặc trưng cho tín hiệu thông tin ban đầu từ một tín hiệu PAM, fs phải lớn hơn tần số Nyquist.\n\nfs > (2 x fm)",
+          "align": "left"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "fill",
+          "text": "Câu 2: Khi tín hiệu thông tin có tần số cao nhất fm là 3 kHz, tần số Nyquist phải như thế nào ?\nTần số Nyquist =  {{1}}kHz .",
+          "blanks": [
+            {
+              "answer": "6",
+              "kind": "number",
+              "tolerance": 0.0
+            }
+          ]
+        },
+        {
+          "type": "image",
+          "src": "media/p008.png",
+          "width": 0.0,
+          "align": "center"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Để hiểu tại sao tần số xung fs lại phải lớn hơn hai lần tần số tín hiệu thông tin cao nhất fm, làm quen với các đặc tính xung sau:\n- Miền thời gian Time domain",
+          "align": "left"
+        },
+        {
+          "type": "image",
+          "src": "media/p009.png",
+          "width": 0.0,
+          "align": "center"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Để hiểu tại sao tần số xung fs lại phải lớn hơn hai lần tần số tín hiệu thông tin cao nhất fm, làm quen với các đặc tính xung sau:\n- Miền tần số Frequency Domain",
+          "align": "left"
+        },
+        {
+          "type": "image",
+          "src": "media/p010.png",
+          "width": 0.0,
+          "align": "center"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Quan sát các đặc tính miền thời gian của một xung với một ôxilô:\n\n- Biên độ\n- Chu kỳ\n- Độ rộng",
+          "align": "left"
+        },
+        {
+          "type": "image",
+          "src": "media/p011.png",
+          "width": 0.0,
+          "align": "center"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "fill",
+          "text": "Câu 3: Chu kỳ (T) của một xung là 0,125 ms thì tần số (f) là bao nhiêu?\nf= 1/T = {{1}}kHz .",
+          "blanks": [
+            {
+              "answer": "8",
+              "kind": "number",
+              "tolerance": 0.0
+            }
+          ]
+        },
+        {
+          "type": "image",
+          "src": "media/p012.png",
+          "width": 0.0,
+          "align": "center"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "fill",
+          "text": "Câu 4: Độ rộng xung (PW) là 0,0125 ms và chu kỳ (T) là 0,125 ms, độ chứa (PW/T) của xung lấy mẫu là bao nhiêu? \nĐộ chứa của xung = PW/T= {{1}}",
+          "blanks": [
+            {
+              "answer": "0.1",
+              "kind": "number",
+              "tolerance": 0.0
+            }
+          ]
+        },
+        {
+          "type": "image",
+          "src": "media/p013.png",
+          "width": 0.0,
+          "align": "center"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Miền tần số của một tín hiệu xung được mô tả ở hình vẽ.\n\nMiền tần số cho biết mức năng lượng của các tần số thành phần trong một tín hiệu; một máy phân tích quang phổ có thể được sử dụng để quan sát miền tần số của tín hiệu.\n\nCùng với tần số cơ bản của xung (fs) đang có mặt, các tần số sóng hài cũng xuất hiện.\n\nCác mức năng lượng sóng hài đạt mức tối thiểu ở các giai đoạn thông thường phụ thuộc vào độ rộng và chu kỳ xung.",
+          "align": "left"
+        },
+        {
+          "type": "image",
+          "src": "media/p014.png",
+          "width": 0.0,
+          "align": "center"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Phổ tần số của một tín hiệu PAM được chỉ trên hình vẽ.\n\nTần số của tín hiệu thông tin (fm) được biểu thị bằng cách thêm vào một số các phổ hài; chỉ có ba phổ hài được thể hiện trong hình vẽ.",
+          "align": "left"
+        },
+        {
+          "type": "image",
+          "src": "media/p015.png",
+          "width": 0.0,
+          "align": "center"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Các tần số phổ hài được đặt xung quanh các tần số cơ bản và tần số hài của xung lấy mẫu bằng cách cộng và trừ một khoảng tương đương với (fm).\n\nTrong một tín hiệu PAM, các (fs) và tần số sóng hài ( 2(fs) và 3(fs) ) có thể có các mức năng lượng bằng không.\n\nPhổ hài đầu tiên bị loại bỏ trong khi giải điều chế, tất cả các phổ hài khác cũng được lọc bỏ.\nCác phổ tần số ở hình dưới sẽ chỉ ra (fm) và các tần số bản lặp đầu tiên,(fs) - (fm) và (fs) + (fm).",
+          "align": "left"
+        },
+        {
+          "type": "image",
+          "src": "media/p016.png",
+          "width": 0.0,
+          "align": "center"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Quá trình tách, hay khoảng bảo vệ, giữa (fs - fm) trong phổ hài đầu tiên và (fm) là mối quan tâm chính trong khi giải điều chế tín hiệu PAM.\nCâu 5: Nếu fs = 2 x fm (tần số Nyquist), fs - fm bằng bao nhiêu?",
+          "align": "left"
+        },
+        {
+          "type": "image",
+          "src": "media/p017.png",
+          "width": 0.0,
+          "align": "center"
+        },
+        {
+          "type": "choice",
+          "options": [
+            {
+              "text": "fm",
+              "correct": true
+            },
+            {
+              "text": "2 x fm",
+              "correct": false
+            }
+          ],
+          "shuffle": true
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Một bộ lọc thông thấp khôi phục tín hiệu thông tin bằng cách loại bỏ tất cả các tần số trong tín hiệu PAM ngoại trừ tần số của tín hiệu thông tin.",
+          "align": "left"
+        },
+        {
+          "type": "image",
+          "src": "media/p018.png",
+          "width": 0.0,
+          "align": "center"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Bộ lọc thông thấp có đáp ứng tần số đủ nhọn để vượt qua tần số tín hiệu thông tin lớn nhất (fm) và loại bỏ tần số biên thấp hơn (fs - fm) của phổ hài đầu tiên.",
+          "align": "left"
+        },
+        {
+          "type": "image",
+          "src": "media/p019.png",
+          "width": 0.0,
+          "align": "center"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Giả sử một tín hiệu PAM được tạo ra từ một tín hiệu thông tin với một tần số cực đại (fm) là 3 kHz và một tín hiệu lấy mẫu 8 kHz (fs).\nCâu 6: Để khôi phục chính xác thông tin từ tín hiệu PAM này, tần số cắt của bộ lọc thông thấp với đáp ứng tần số nhọn là bao nhiêu",
+          "align": "left"
+        },
+        {
+          "type": "image",
+          "src": "media/p020.png",
+          "width": 0.0,
+          "align": "center"
+        },
+        {
+          "type": "choice",
+          "options": [
+            {
+              "text": "3.5 kHz",
+              "correct": true
+            },
+            {
+              "text": "6 kHz",
+              "correct": false
+            },
+            {
+              "text": "8 kHz",
+              "correct": false
+            }
+          ],
+          "shuffle": true
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "<b>2. Các thuật ngữ mới</b>\n\n<b>Sự trồng phổ</b>: Một điều kiện trong một tín hiệu PAM, ở đó tần số biên thấp hơn (fs - fm) nhỏ hơn tần số tín hiệu thông tin cực đại (fm); sự trồng phổ cũng được gọi là méo trồng phổ.\n<b>Tần số cắt</b>: tần số tại mà tại đó biên độ đầu ra của (bộ lọc) bị suy giảm khoảng -3 dB (0,707 so với đầu vào).\n<b>Độ chứa của xung (PW/T)</b>: tỷ số giữa độ rộng xung (PW) và chu kỳ (T).\n<b>Các tín hiệu PAM bằng đầu</b>: là một kiểu lấy mẫu, trong đó biên độ của mẫu còn lại không đổi trong suốt thời gian lấy mẫu.\n<b>Miền tần số</b>: biên độ của tín hiệu là hàm số của tần số tín hiệu.\n<b>Đường cong đáp ứng tần số</b>: biểu diễn hình học đáp ứng của mạch với các tần số khác nhau nằm trong dải làm việc.\n<b>Tần số cơ bản</b>: thành phần tần số chủ yếu của tín hiệu xung dạng sóng; tần số với biên độ lớn nhất.\n<b>Các tần số hài</b>: một thành phần tần số của các tín hiệu xung dạng sóng theo chu kỳ; tần số của mỗi sóng hài là một bội số của tần số cơ bản.\n<b>Các tín hiệu PAM tự nhiên</b>: một kiểu lấy mẫu mà trong đó biên độ của mỗi mẫu đồng dạng với biên độ của tín hiệu thông tin tại thời điểm lấy mẫu.\n<b>Tốc độ Nyquist</b>: tốc độ lấy mẫu lý thuyết cực tiểu để tạo ra một tín hiệu điều chế xung (PAM, PWM, PPM, PCM, v.v.) biểu diễn một tín hiệu tương tự. Tốc độ Nyquist tương ứng với hai lần tần số cực đại của tín hiệu thông tin.",
+          "align": "left"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "<b>Điều chế biên độ-xung (PAM)</b>: một phương pháp điều chế trong đó biên độ của mỗi xung lấy mẫu tỷ lệ với biên độ của tín hiệu thông tin tại thời điểm lấy mẫu.\n<b>Phổ hài</b>: các tần số cực đại được đặt xung quanh tần số cơ bản của xung (fs) và các tần số hài bằng cách cộng hay trừ một khoảng tương ứng với tần số tín hiệu lấy mẫy (fm).\n<b>Mạch lấy/giữ mẫu</b>: một mạch giữ biên độ mỗi xung đầu vào ở một mức không đổi giữa các khoảng thời gian lấy mẫu đầu vào.\n<b>Máy phân tích phổ</b>: một mạch trong đó đầu ra là một dẫy các giá trị (xung) rời rạc biểu diễn giá trị của đầu vào tại thời điểm lấy mẫu, chỉ ra tương ứng phân bố công suất của tín hiệu là hàm của tần số.\n<b>Các tín hiệu PAM bậc thang</b>: các tín hiệu là đầu ra từ một mạch lấy/ giữ mẫu; biên độ của mỗi xung đầu ra còn lại ở mức không đổi trong các khoảng thời gian lấy mẫu đầu vào.\n<b>Miền thời gian</b>: một biên độ của xung là một hàm của thời gian.\n<b>Ghép kênh theo thời gian (TDM)</b>: một phương pháp phát nhiều tín hiệu thông tin số trên cùng một đường truyền bằng cách gán các khe thời gian đồng thời trên các đầu thu và phát cuối.",
+          "align": "left"
+        }
+      ]
+    },
+    {
+      "section": "1.2. Tạo tín hiệu PAM",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "<b>Bài thực hành 1</b>\n<b>TẠO TÍN HIỆU PAM</b>",
+          "align": "center"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "<b>I. MỤC ĐÍCH, YÊU CẦU</b>",
+          "align": "center"
+        },
+        {
+          "type": "text",
+          "text": "<b>1. Mục đích</b>\nKhi hoàn thành bài thí nghiệm này, học viên có thể:\nMô tả quá trình và các mạch tạo ra tín hiệu PAM.\nMô tả các đặc tính của tín hiệu PAM.\nChứng minh ảnh hưởng của tốc độ xung lấy mẫu tới các tín hiệu PAM.\nTính năng lượng của một tín hiệu PAM.\nSử dụng ôxilô để quan sát và đo đạc.\n<b>2. Yêu cầu</b>\n- Học viên đã được trang bị các kiến thức về mạch điện tử.\n- Học viên đã được trang bị các kiến thức về điều chế biên độ - xung PAM.\n- Học viên đã được trang bị các kiến thức an toàn khi làm việc với các thiết bị điện tử.",
+          "align": "left"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "<b>II. TÓM TẮT LÝ THUYẾT</b>",
+          "align": "center"
+        },
+        {
+          "type": "text",
+          "text": "<b>II.1. Lý thuyết chung về điều chế biên độ - xung</b>\n- Trong điều chế biên độ-xung (PAM), một tín hiệu xung lấy mẫu theo chu kỳ một tín hiệu thông tin tương tự.\n- Kết quả là một chuỗi các xung có độ rộng không đổi (các tín hiệu PAM) với các biên độ tỷ lệ với biên độ của tín hiệu thông tin tại thời điểm lấy mẫu.\n- Tín hiệu xung lấy mẫu làm cho một mạch lấy mẫu hay khóa điện tử đóng hay mở.\n\n- Khi tín hiệu xung lấy mẫu xuất hiện, bộ lấy mẫu đóng và tạo ra các tín hiệu PAM tự nhiên.\n- Khi đỉnh của các xung PAM giống với độ cong của tín hiệu thông tin, quá trình là lấy mẫu tự nhiên.",
+          "align": "left"
+        },
+        {
+          "type": "image",
+          "src": "media/p025.png",
+          "width": 0.0,
+          "align": "center"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Để tạo ra các tín hiệu PAM bằng đầu, một mạch lấy/giữ mẫu phía trước mạch lấy mẫu giữ biên độ của mỗi xung ở một mức không đổi trong thời gian lấy mẫu đầu vào.\nCác tín hiệu PAM bậc thang là đầu ra từ mạch lấy/giữ mẫu, và các mạch lấy mẫu biến chúng thành các tín hiệu PAM bằng đầu.\n\nTần số Nyquist bằng hai lần tần số cực đại (fm) của tín hiệu thông tin.\n\nTần số của các xung lấy mẫu (fs) phải lớn hơn tần số Nyquist để tạo ra một tín hiệu PAM biểu diễn rõ ràng tín hiệu thông tin",
+          "align": "left"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "1. fm là 3.5 kHz, fs phải là bao nhiêu để tạo ra một tín hiệu PAM biểu diễn rõ ràng tín hiệu thông tin?",
+          "align": "left"
+        },
+        {
+          "type": "choice",
+          "options": [
+            {
+              "text": "8 kHz",
+              "correct": true
+            },
+            {
+              "text": "7 kHz",
+              "correct": false
+            },
+            {
+              "text": "4 kHz",
+              "correct": false
+            }
+          ],
+          "shuffle": true
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "2. Nhiễu có ảnh hưởng đến các tín hiệu PAM không?",
+          "align": "left"
+        },
+        {
+          "type": "choice",
+          "options": [
+            {
+              "text": "không",
+              "correct": true
+            },
+            {
+              "text": "có",
+              "correct": false
+            }
+          ],
+          "shuffle": true
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "'",
+          "align": "left"
+        },
+        {
+          "type": "image",
+          "src": "media/p029.png",
+          "width": 0.0,
+          "align": "center"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "'",
+          "align": "left"
+        },
+        {
+          "type": "image",
+          "src": "media/p030.png",
+          "width": 0.0,
+          "align": "center"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "'",
+          "align": "left"
+        },
+        {
+          "type": "image",
+          "src": "media/p031.png",
+          "width": 0.0,
+          "align": "center"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "fill",
+          "text": "Vrms(p)=  {{1}} Vrms",
+          "blanks": [
+            {
+              "answer": "2.5",
+              "kind": "number",
+              "tolerance": 0.0
+            }
+          ]
+        },
+        {
+          "type": "image",
+          "src": "media/p032.png",
+          "width": 0.0,
+          "align": "center"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "fill",
+          "text": "Pp = {{1}}mW",
+          "blanks": [
+            {
+              "answer": "6.25",
+              "kind": "number",
+              "tolerance": 0.0
+            }
+          ]
+        },
+        {
+          "type": "image",
+          "src": "media/p033.png",
+          "width": 0.0,
+          "align": "center"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "'",
+          "align": "left"
+        },
+        {
+          "type": "image",
+          "src": "media/p034.png",
+          "width": 0.0,
+          "align": "center"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "'",
+          "align": "left"
+        },
+        {
+          "type": "image",
+          "src": "media/p035.png",
+          "width": 0.0,
+          "align": "center"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "'",
+          "align": "left"
+        },
+        {
+          "type": "image",
+          "src": "media/p036.png",
+          "width": 0.0,
+          "align": "center"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "<b> III. TRÌNH TỰ THỰC HÀNH </b>",
+          "align": "center"
+        },
+        {
+          "type": "text",
+          "text": "Phần thí nghiệm sau đây được chia thành hai phần:\n\n        - Lấy mẫu một tín hiệu mang tin để tạo ra một tín hiệu PAM.\n        - Năng lượng tín hiệu PAM.\nMỗi phần bắt đầu với một hướng dẫn về các tín hiệu mà sẽ quan sát và các thông số đo đạc và tính toán.\n\n<b>III.1. Lấy mẫu một tín hiệu mang tin để tạo ra một tín hiệu PAM </b>\nTrong phần thí nghiệm này, chúng ta sẽ quan sát các tín hiệu PAM tạo ra bằng cách lấy mẫu các tín hiệu xung tại các tần số khác nhau trong mối liên hệ với tần số của tín hiệu thông tin.",
+          "align": "left"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "1. Trong khối mạch PAM, thêm vào một bộ kết nối hai chân ở giữa cổng tín hiệu thông tin M2 và đầu vào bộ lấy mẫu.\n\nĐặt kênh 1 của ôxilô ở 2 V/ DIV, và độ quét là 0,1 ms/ DIV. Trigơ ở kênh 1.",
+          "align": "left"
+        },
+        {
+          "type": "image",
+          "src": "media/p038.png",
+          "width": 0.0,
+          "align": "center"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "2. Nối đầu dò kênh 1 tới cổng thử ở đầu vào của bộ lấy mẫu M2\nTín hiệu thông tin (M2) có biên độ và tần số là 5 V(pk-pk) và 2 kHz có đúng không?",
+          "align": "left"
+        },
+        {
+          "type": "image",
+          "src": "media/p039.png",
+          "width": 0.0,
+          "align": "center"
+        },
+        {
+          "type": "choice",
+          "options": [
+            {
+              "text": "Đúng",
+              "correct": true
+            },
+            {
+              "text": "Sai",
+              "correct": false
+            }
+          ],
+          "shuffle": true
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "fill",
+          "text": "3. Với một tín hiệu thông tin 2 kHz, tần số Nyquist cho tín hiệu xung lấy mẫu là bao nhiêu?\n\nTần số Nyquist = {{1}} kHz",
+          "blanks": [
+            {
+              "answer": "4",
+              "kind": "number",
+              "tolerance": 0.0
+            }
+          ]
+        },
+        {
+          "type": "image",
+          "src": "media/p040.png",
+          "width": 0.0,
+          "align": "center"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "4. Đặt kênh 1 của ôxilô ở 2 V/ DIV, và đặt vị trí đứng của ôxilô ở ALT (hay DUAL).\nNối đầu dò kênh 2 với đầu vào SP (xung lấy mẫu) tới bộ lấy mẫu.",
+          "align": "left"
+        },
+        {
+          "type": "image",
+          "src": "media/p041.png",
+          "width": 0.0,
+          "align": "center"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "5. Quan sát được tín hiệu gì trên kênh 2?",
+          "align": "left"
+        },
+        {
+          "type": "image",
+          "src": "media/p042.png",
+          "width": 0.0,
+          "align": "center"
+        },
+        {
+          "type": "choice",
+          "options": [
+            {
+              "text": "Các tín hiệu xung lấy mẫu",
+              "correct": true
+            },
+            {
+              "text": "Các tín hiệu xung PAM",
+              "correct": false
+            }
+          ],
+          "shuffle": true
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "fill",
+          "text": "6. Đặt độ quét của ôxilô ở mức 20 µs/DIV. Đo chu kỳ (T) của các xung lấy mẫu trên kênh 2. \nT = {{1}}",
+          "blanks": [
+            {
+              "answer": "0.125",
+              "kind": "number",
+              "tolerance": 0.1
+            }
+          ]
+        },
+        {
+          "type": "image",
+          "src": "media/p043.png",
+          "width": 0.0,
+          "align": "center"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "fill",
+          "text": "7. Với một chu kỳ là T = 0.125 ms tính tần số của xung lấy mẫu. fs = 1/T = {{1}}",
+          "blanks": [
+            {
+              "answer": "8",
+              "kind": "number",
+              "tolerance": 0.0
+            }
+          ]
+        },
+        {
+          "type": "image",
+          "src": "media/p044.png",
+          "width": 0.0,
+          "align": "center"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "8. Đã biết tần số Nyquist của một tín hiệu thông tin 2 kHz là 4 kHz.\nMột xung lấy mẫu 8 kHz có đủ để tạo ra một tín hiệu PAM đặc trưng cho tín hiệu thông tin?",
+          "align": "left"
+        },
+        {
+          "type": "image",
+          "src": "media/p045.png",
+          "width": 0.0,
+          "align": "center"
+        },
+        {
+          "type": "choice",
+          "options": [
+            {
+              "text": "Có",
+              "correct": true
+            },
+            {
+              "text": "Không",
+              "correct": false
+            }
+          ],
+          "shuffle": true
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "9. Đặt độ quét của ôxilô ở mức 0.1 ms/DIV. Nối đầu dò kênh 2 với đầu ra của bộ lấy mẫu. Điều chỉnh ôxilô để có tín hiệu trong nhờ núm điều chỉnh mức.\nTín hiệu trên kênh 2 là loại gì?",
+          "align": "left"
+        },
+        {
+          "type": "image",
+          "src": "media/p046.png",
+          "width": 0.0,
+          "align": "center"
+        },
+        {
+          "type": "choice",
+          "options": [
+            {
+              "text": "Tín hiệu PAM",
+              "correct": true
+            },
+            {
+              "text": "Tín hiệu SP",
+              "correct": false
+            },
+            {
+              "text": "Tín hiệu thông tin M2",
+              "correct": false
+            }
+          ],
+          "shuffle": true
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "10. Tín hiệu trên kênh 2 là một tín hiệu PAM tự nhiên hay phẳng đầu?",
+          "align": "left"
+        },
+        {
+          "type": "image",
+          "src": "media/p047.png",
+          "width": 0.0,
+          "align": "center"
+        },
+        {
+          "type": "choice",
+          "options": [
+            {
+              "text": "Tự nhiên",
+              "correct": true
+            },
+            {
+              "text": "Phẳng đầu",
+              "correct": false
+            }
+          ],
+          "shuffle": true
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "11. Nối đầu dò trigơ ngoài với đầu ra của bộ lấy mẫu. Trigơ ở EXT. Nối đầu dò kênh 1 tới cổng SP, quan sát các tín hiệu xung lấy mẫu trên kênh 1 và các tín hiệu PAM trên kênh 2. Có một xung PAM tương ứng với các xung lấy mẫu không?",
+          "align": "left"
+        },
+        {
+          "type": "image",
+          "src": "media/p048.png",
+          "width": 0.0,
+          "align": "center"
+        },
+        {
+          "type": "choice",
+          "options": [
+            {
+              "text": "Có",
+              "correct": true
+            },
+            {
+              "text": "Không",
+              "correct": false
+            }
+          ],
+          "shuffle": true
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "12. Nối đầu dò kênh 1 tới đầu vào của bộ lấy mẫu. Trigơ trên kênh 1. Đặt các kênh 1 và 2 ở GND. Điều chỉnh đường đất chuẩn về giữa màn ôxilô.",
+          "align": "left"
+        },
+        {
+          "type": "image",
+          "src": "media/p049.png",
+          "width": 0.0,
+          "align": "center"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "13. Đặt kênh 1 và 2 ở AC. Tín hiệu thông tin có thể trùng với các tín hiệu PAM như hình vẽ. So sánh tín hiệu PAM với tín hiệu thông tin. Biên độ của các tín hiệu PAM có trùng với biên độ của tín hiệu thông tin không?",
+          "align": "left"
+        },
+        {
+          "type": "image",
+          "src": "media/p050.png",
+          "width": 0.0,
+          "align": "center"
+        },
+        {
+          "type": "choice",
+          "options": [
+            {
+              "text": "Có",
+              "correct": true
+            },
+            {
+              "text": "Không",
+              "correct": false
+            }
+          ],
+          "shuffle": true
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "14. Các tín hiệu PAM tạo ra từ một tín hiệu thông tin 2 kHz và một xung lấy mẫu 8 kHz có đặc trưng cho dạng sóng của tín hiệu thông tin không?",
+          "align": "left"
+        },
+        {
+          "type": "image",
+          "src": "media/p051.png",
+          "width": 0.0,
+          "align": "center"
+        },
+        {
+          "type": "choice",
+          "options": [
+            {
+              "text": "Có",
+              "correct": true
+            },
+            {
+              "text": "Không",
+              "correct": false
+            }
+          ],
+          "shuffle": true
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "15. Tần số SP sẽ tăng từ 8 kHz lên 16 kHz khi bạn đóng mạch CM4. Trong khi quan sát quan sát ôxilô, đóng mạch CM4.\n\nTín hiệu PAM với tần số lấy mẫu cao hơn là 16 kHz có biểu diễn tốt hơn tín hiệu thông tin 2 kHz không?",
+          "align": "left"
+        },
+        {
+          "type": "image",
+          "src": "media/p052.png",
+          "width": 0.0,
+          "align": "center"
+        },
+        {
+          "type": "choice",
+          "options": [
+            {
+              "text": "Có",
+              "correct": true
+            },
+            {
+              "text": "Không",
+              "correct": false
+            }
+          ],
+          "shuffle": true
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "16. Tần số của xung lấy mẫu sẽ giảm từ 16 kHz xuống còn 4 kHz sau khi mở mạch CM3. Nhưng trước hết, reset lại CM4.\n\nTín hiệu thông tin với tần số SP 4 kHz có là một biểu diễn tốt của tín hiệu thông tin 2 kHz không?",
+          "align": "left"
+        },
+        {
+          "type": "image",
+          "src": "media/p053.png",
+          "width": 0.0,
+          "align": "center"
+        },
+        {
+          "type": "choice",
+          "options": [
+            {
+              "text": "không",
+              "correct": true
+            },
+            {
+              "text": "Có",
+              "correct": false
+            }
+          ],
+          "shuffle": true
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "17. Với tần số của tín hiệu lấy mẫu là 4 kHz và một tín hiệu thông tin 2 kHz, A hay B biểu diễn phổ tần số của tín hiệu PAM?",
+          "align": "left"
+        },
+        {
+          "type": "image",
+          "src": "media/p054.png",
+          "width": 0.0,
+          "align": "center"
+        },
+        {
+          "type": "choice",
+          "options": [
+            {
+              "text": "B",
+              "correct": true
+            },
+            {
+              "text": "A",
+              "correct": false
+            }
+          ],
+          "shuffle": true
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "18. Tần số xung lấy mẫu sẽ tăng từ 4 kHz lên 8 kHz và tín hiệu PAM sẽ biến đổi thành các xung PAM bậc thang sau khi bạn mở mạch CM 5. Trong khi quan sát màn ôxilô, reset CM 3, sau đó mở mạch CM 5.\nKhi tín hiệu thông tin được lấy mẫu, mạch nào tạo nên tín hiệu PAM bậc thang?",
+          "align": "left"
+        },
+        {
+          "type": "image",
+          "src": "media/p055.png",
+          "width": 0.0,
+          "align": "center"
+        },
+        {
+          "type": "choice",
+          "options": [
+            {
+              "text": "Lấy và giữ mẫu",
+              "correct": true
+            },
+            {
+              "text": "Bộ lấy mẫu",
+              "correct": false
+            },
+            {
+              "text": "Bộ lọc thông thấp",
+              "correct": false
+            }
+          ],
+          "shuffle": true
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Reset CM 5.",
+          "align": "left"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "<b>III.2. Năng lượng tín hiệu PAM </b>\nTrong phần thực hành này, chúng ta sẽ đo và tính phần trăm công suất trong một tín hiệu PAM so với tín hiệu thông tin tương tự.\nMột tín hiệu PAM là một dãy các xung với các biên độ khác nhau.Ở trong hình là một tín hiệu PAM chứa bốn xung PAM lặp.\n\nMỗi xung (P1 và P2) có một chu kỳ Tp giữa các biên độ âm và dương; với xung PAM ở trên, Tp là 2*T, chu kỳ của tín hiệu PAM.",
+          "align": "left"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Các xung dương là hình ảnh phản chiếu của các xung âm.\n\nĐể xác định giá trị rms của tín hiệu PAM, chúng ta chỉ quan tâm đến các xung dương, các xung âm sẽ có giá trị rms giống như các xung dương.\n\n:",
+          "align": "left"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "'",
+          "align": "left"
+        },
+        {
+          "type": "image",
+          "src": "media/p059.png",
+          "width": 0.0,
+          "align": "center"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "'",
+          "align": "left"
+        },
+        {
+          "type": "image",
+          "src": "media/p060.png",
+          "width": 0.0,
+          "align": "center"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Trong các phần thí nghiệm tiếp theo, chúng ta sẽ tính năng lượng của một tín hiệu PAM tạo nên bởi một tín hiệu thông tin 5V(pk-pk), 2 kHz với một xung lấy mẫu 2 kHz.",
+          "align": "left"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "19. Nối mạch và đầu dò ôxilô như hình vẽ. Đặt kênh 1 và 2 ở 2 V/DIV và đặt chế độ quét ở 0,1 ms/DIV. Đặt hệ đứng ở ALT (hay DUAL), và trigơ trên kênh 1. Tín hiệu mang tin (CH1) và tín hiệu PAM (CH2) sẽ xuất hiện",
+          "align": "left"
+        },
+        {
+          "type": "image",
+          "src": "media/p062.png",
+          "width": 0.0,
+          "align": "center"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "20. Đặt hệ đứng ở kênh 2, vì thế chỉ có tín hiệu PAM xuất hiện. Đặt kênh 2 ở 1 V/DIV và độ quét ở 50 µs/DIV. Điều chỉnh ôxilô để tín hiệu PAM xuất hiện như trong hình vẽ.",
+          "align": "left"
+        },
+        {
+          "type": "image",
+          "src": "media/p063.png",
+          "width": 0.0,
+          "align": "center"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "fill",
+          "text": "21. Đặt ôxilô ở độ quét 20 µs/DIV. Tín hiệu PAM sẽ xuất hiện như hình vẽ. Đo độ rộng xung của một tín hiệu PAM. PW=  {{1}} ms",
+          "blanks": [
+            {
+              "answer": "0.016",
+              "kind": "number",
+              "tolerance": 0.4
+            }
+          ]
+        },
+        {
+          "type": "image",
+          "src": "media/p064.png",
+          "width": 0.0,
+          "align": "center"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "fill",
+          "text": "22. Đặt ôxilô ở độ quét 50 µs/DIV. Tín hiệu PAM sẽ xuất hiện như hình vẽ.\n\nĐo chu kỳ xung (Tp) của xung PAM P1. Chu kỳ này lớn hơn hai lần so với chu kỳ tín hiệu SP 8 kHz. Tp =  {{1}}ms",
+          "blanks": [
+            {
+              "answer": "0.25",
+              "kind": "number",
+              "tolerance": 0.2
+            }
+          ]
+        },
+        {
+          "type": "image",
+          "src": "media/p065.png",
+          "width": 0.0,
+          "align": "center"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "fill",
+          "text": "23. Tính độ chứa xung (PW/Tp). (Lấy kết quả ở bước 21&22)\n\nCác xung P1 và P2 có cùng tỷ số PW/Tp, PW/Tp= 0.01600/0.25000 =.{{1}}ms",
+          "blanks": [
+            {
+              "answer": "0.064",
+              "kind": "number",
+              "tolerance": 0.4
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "fill",
+          "text": "24. Đo hiệu thế của xung PAM P1 như hình vẽ: V1 ={{1}} V",
+          "blanks": [
+            {
+              "answer": "2.4",
+              "kind": "number",
+              "tolerance": 0.25
+            }
+          ]
+        },
+        {
+          "type": "image",
+          "src": "media/p067.png",
+          "width": 0.0,
+          "align": "center"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "fill",
+          "text": "25. Đo hiệu thế của xung PAM P2 như hình vẽ: V2 ={{1}} V",
+          "blanks": [
+            {
+              "answer": "0.7",
+              "kind": "number",
+              "tolerance": 0.25
+            }
+          ]
+        },
+        {
+          "type": "image",
+          "src": "media/p068.png",
+          "width": 0.0,
+          "align": "center"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "fill",
+          "text": "26. Tính Vrms(p) = {{1}} V",
+          "blanks": [
+            {
+              "answer": "0.632",
+              "kind": "number",
+              "tolerance": 0.2
+            }
+          ]
+        },
+        {
+          "type": "image",
+          "src": "media/p069.png",
+          "width": 0.0,
+          "align": "center"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "fill",
+          "text": "Pp = {{1}}mW",
+          "blanks": [
+            {
+              "answer": "0.399",
+              "kind": "number",
+              "tolerance": 0.2
+            }
+          ]
+        },
+        {
+          "type": "image",
+          "src": "media/p070.png",
+          "width": 0.0,
+          "align": "center"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "fill",
+          "text": "Ps = {{1}}mW",
+          "blanks": [
+            {
+              "answer": "3.124",
+              "kind": "number",
+              "tolerance": 0.0
+            }
+          ]
+        },
+        {
+          "type": "image",
+          "src": "media/p071.png",
+          "width": 0.0,
+          "align": "center"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "fill",
+          "text": "29. Tính tỷ số năng lượng của tín hiệu PAM và tín hiệu thông tin dạng sóng sin.\n\nTỷ số năng lượng = Năng lượng PAM/ Năng lượng sóng sin = Pp/Ps = {{1}}",
+          "blanks": [
+            {
+              "answer": "0.127",
+              "kind": "number",
+              "tolerance": 0.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "fill",
+          "text": "30. Tính năng lượng lý thuyết của tín hiệu PAM từ năng lượng sóng sin (Ps). Chu kỳ (T) của các tín hiệu PAM là 0.125 ms, bằng một nửa của (Tp)\n\nPp = (PW/T) *Ps =  {{1}}mW",
+          "blanks": [
+            {
+              "answer": "0.399",
+              "kind": "number",
+              "tolerance": 0.0
+            }
+          ]
+        },
+        {
+          "type": "image",
+          "src": "media/p073.png",
+          "width": 0.0,
+          "align": "center"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "31. Năng lượng lý thuyết của tín hiệu PAM mà tính được có giống với các biên độ xung và tỷ số PW/T đo được không?",
+          "align": "left"
+        },
+        {
+          "type": "choice",
+          "options": [
+            {
+              "text": "có",
+              "correct": true
+            },
+            {
+              "text": "Không",
+              "correct": false
+            }
+          ],
+          "shuffle": true
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "<b>IV. KẾT LUẬN </b>\n- Mạch lấy mẫu tạo ra một tín hiệu PAM từ một tín hiệu thông tin tương tự và tín hiệu lấy mẫu.\n- Tín hiệu PAM có độ rộng xung không thay đổi, biên độ tỷ lệ thuận với biên độ của tín hiệu thông tin tại thời điểm lấy mẫu.\n- Tần số mẫu Nyquist bằng hai lần tần số tín hiệu lớn nhất.\n- Tần số xung lấy mẫu phải lớn hơn tần số Nyquist để biểu diễn tín hiệu thông tin một cách rõ ràng.\n- Đối với tín hiệu PAM tạo từ tín hiệu dạng sin tần số 2kHz bằng cách lấy mẫu tại tần số xung lấy mẫu 8kHz với chu kỳ 0.128, xác định được tỷ số công suất giữa tín hiệu PAM so với tín hiệu dạng sóng sin.\n- Công suất tín hiệu PAM được xác định từ tỷ số chu kỳ xung so với biên độ xung, về lí thuyết thì cân bằng với công suất tín hiệu PAM tính từ tỷ số đó nhân với công suất tín hiệu dạng sin. Ps = PW/T x Ps",
+          "align": "left"
+        }
+      ]
+    },
+    {
+      "section": "1.3. Giải điều chế tín hiệu PAM",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "<b>Bài thực hành 2</b>\n<b>GIẢI ĐIỀU CHẾ TÍN HIỆU PAM</b>",
+          "align": "center"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "<b>I. MỤC ĐÍCH, YÊU CẦU</b>\n<b>I.1. Mục đích</b>\nKhi hoàn thành bài thí nghiệm này, học viên có thể:\n\nMô tả quá trình và giải điều chế tín hiệu PAM.\nChứng minh sự ảnh hưởng của tốc độ lấy mẫu PAM với tín hiệu khôi phục.\nSử dụng ôxilô để quan sát và đo đạc.\n<b>I.2. Yêu cầu</b>\nĐã được trang bị các kiến thức về điều chế biên độ - xung.\nĐã tìm hiểu thiết bị qua thuyết minh kỹ thuật.\nĐã chuẩn bị thực hành dựa trên hướng dẫn này.\nĐã được trang bị các kiến thức an toàn khi làm việc với các thiết bị điện tử.",
+          "align": "left"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "<b>II. TÓM TẮT LÝ THUYẾT</b>",
+          "align": "center"
+        },
+        {
+          "type": "text",
+          "text": "<b>II.1. Lý thuyết chung về  giải điều chế biên độ - xung</b>\nKỹ thuật thông dụng nhất để giải điều các tín hiệu PAM là lọc thông thấp.\n\nMột bộ lọc thông thấp có tác dụng lấy trung bình hay làm trơn tín hiệu PAM thu được.\n\nKhi tần số xung lấy mẫu lớn hơn tốc độ Nyquist, sự khôi phục lại hợp lý tín hiệu thông tin gốc được lấy ra từ bộ lọc thông thấp với đặc tuyến tần số chính xác.",
+          "align": "left"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Để tăng khả năng khôi phục của tín hiệu thông tin, máy thu PAM có thể có một mạch lấy/ giữ mẫu ở trước bộ lọc thông thấp.\n\nTín hiệu PAM và một tín hiệu xung lấy mẫu đã đồng bộ với xung lấy mẫu của máy phát được lấy vào từ mạch lấy giữ mẫu.",
+          "align": "left"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Từ tín hiệu PAM thu được, mạch lấy/ giữ mẫu tạo ra một tín hiệu bậc thang, và được đưa vào bộ lọc thông thấp.\n\n\n1. Khi một mạch lấy/ giữ mẫu được đặt trước bộ lọc thông thấp, tác dụng của nó lên tín hiệu thông tin đã khôi phục như thế nào?",
+          "align": "left"
+        },
+        {
+          "type": "choice",
+          "options": [
+            {
+              "text": "Khuyếch đại biên độ",
+              "correct": true
+            },
+            {
+              "text": "Thay đổi tấn số",
+              "correct": false
+            }
+          ],
+          "shuffle": true
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Trên bảng mạch, mạch lấy mẫu có thể chuyển thành mạch lấy/ giữ mẫu bằng cách kích hoạt CM.\nỞ trong phần Các bước thí nghiệm, quan sát biên độ đã được khuếch đại của tín hiệu thông tin đã tái tạo với một mạch lấy/ giữ mẫu phía trước bộ lọc.\n\nMiền tần số của các tín hiệu PAM giúp làm hiểu rõ cách mà bộ lọc thông thấp khôi phục hay tái tạo tín hiệu thông tin.\n\nPhổ tín hiệu PAM chứa tần số tín hiệu thông tin giống như là tần số của các bản lặp của tín hiệu thông tin.\n\n2. Để giải điều chế (tái tạo) một tín hiệu PAM, các tần số nào bị bộ lọc thông thấp loại bỏ trong phổ tần số của tín hiệu PAM.",
+          "align": "left"
+        },
+        {
+          "type": "choice",
+          "options": [
+            {
+              "text": "Tất cả các hài",
+              "correct": true
+            },
+            {
+              "text": "Tất cả các tần số",
+              "correct": false
+            },
+            {
+              "text": "Các hài từ thứ hai trở đi",
+              "correct": false
+            }
+          ],
+          "shuffle": true
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Quá trình giải điều chế chính xác tín hiệu PAM chỉ có thể khi thỏa mãn các điều sau:\n\n- Tín hiệu thông tin có băng thông hữu hạn: tần số của tín hiệu thông tin phải có giá trị cực đại (fm).\n- Tần số xung lấy mẫu (fs) phải đủ cao: fs phải lớn hơn tần số Nyquist.\n- Tần số cắt của bộ lọc thông thấp lớn hơn fm, và bộ lọc loại bỏ tần số biên bên thấp hơn fs - fm.",
+          "align": "left"
+        },
+        {
+          "type": "image",
+          "src": "media/p082.png",
+          "width": 0.0,
+          "align": "center"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "3. Nếu fs bằng 2 lần fm, thì tín hiệu thông tin tái tạo từ bộ lọc thông thấp thực tế có rõ ràng không?",
+          "align": "left"
+        },
+        {
+          "type": "image",
+          "src": "media/p083.png",
+          "width": 0.0,
+          "align": "center"
+        },
+        {
+          "type": "choice",
+          "options": [
+            {
+              "text": "Không",
+              "correct": true
+            },
+            {
+              "text": "Có",
+              "correct": false
+            }
+          ],
+          "shuffle": true
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Nếu fs nhỏ hơn 2 lần fm, một điều kiện được biết tới là sự chồng phổ hay méo sẽ xảy ra\n\n- Phổ hài thứ nhất gối lên fm (fs - fm nhỏ hơn fm)\n\n- Sự chồng phổ gây méo rất mạnh cho các tín hiệu thông tin tái tạo.\nPhổ tần số của một tín hiệu PAM chồng lên đường cong tần số của bộ lọc thông thấp như hình vẽ.",
+          "align": "left"
+        },
+        {
+          "type": "image",
+          "src": "media/p084.png",
+          "width": 0.0,
+          "align": "center"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Tần số của tín hiệu thông tin (fm) là 2 kHz và của xung lấy mẫu là 8 kHz.\n\nBộ lọc trong khối mạch PAM có đặc tuyến tần số như hình.\nBộ lọc có tần số cắt là 2,6 kHz ở -3dB.\n\nTần số của tín hiệu thông tin (fm) và các tần số biên của xung lấy mẫu, fs - fm và fs + fm được thể hiện trên hình vẽ.\n\nBất kỳ tần số nào (các đường gạch) ở trên, bên phải của đáp ứng tần số sẽ bị lọc bỏ.",
+          "align": "left"
+        },
+        {
+          "type": "image",
+          "src": "media/p085.png",
+          "width": 0.0,
+          "align": "center"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "4. Một bộ lọc với đáp ứng tần số như hình bên sẽ cho ra một tín hiệu thông tin khôi phục (fm) đặc trưng cho tín hiệu thông tin gốc không?",
+          "align": "left"
+        },
+        {
+          "type": "image",
+          "src": "media/p086.png",
+          "width": 0.0,
+          "align": "center"
+        },
+        {
+          "type": "choice",
+          "options": [
+            {
+              "text": "Có",
+              "correct": true
+            },
+            {
+              "text": "Không",
+              "correct": false
+            }
+          ],
+          "shuffle": true
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "<b> III. TRÌNH TỰ THỰC HÀNH </b>",
+          "align": "center"
+        },
+        {
+          "type": "text",
+          "text": "Trong phần các bước thí nghiệm này, chúng ta sẽ khôi phục lại một tín hiệu thông tin từ một tín hiệu PAM bằng cách sử dụng bộ lọc thông thấp.\n\nChúng ta sẽ quan sát ảnh hưởng của phổ tần số tín hiệu PAM và tần số cắt của bộ lọc đối với tín hiệu thông tin khôi phục.\n\n<b>III.1. Khôi phục lại một tín hiệu thông tin từ một tín hiệu PAM</b>\n1. Trong khối mạch PAM, thêm vào một bộ nối hai chân giữa M2 và đầu vào bộ lấy mẫu. Thêm vào một bộ nối hai chân giữa bộ lấy mẫu và bộ lọc.",
+          "align": "left"
+        },
+        {
+          "type": "image",
+          "src": "media/p087.png",
+          "width": 0.0,
+          "align": "center"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "2. Đặt kênh 1 ôxilô ở 2 V/ DIV, và đặt độ quét ở 0,1 ms/ DIV. Triggơ ở kênh 1. Nối đầu dò kênh 1 tới cổng thử tại đầu vào tín hiệu thông tin bộ lấy mẫu. M2 là tín hiệu 5Vpk-pk, 2 kHz.",
+          "align": "left"
+        },
+        {
+          "type": "image",
+          "src": "media/p088.png",
+          "width": 0.0,
+          "align": "center"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "3. Đặt kênh 2 của ôxilô ở 2 V/ DIV và đặt hệ đứng cho ALT (hay DUAL). Nối đầu dò kênh 2 tới cổng SP (xung lấy mẫu).Tần số SP là 8 kHz.",
+          "align": "left"
+        },
+        {
+          "type": "image",
+          "src": "media/p089.png",
+          "width": 0.0,
+          "align": "center"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "4. Với một tín hiệu thông tin 2 kHz, tần số SP 8 kHz có lớn hơn tốc độ Nyquist?",
+          "align": "left"
+        },
+        {
+          "type": "image",
+          "src": "media/p090.png",
+          "width": 0.0,
+          "align": "center"
+        },
+        {
+          "type": "choice",
+          "options": [
+            {
+              "text": "Có",
+              "correct": true
+            },
+            {
+              "text": "Không",
+              "correct": false
+            }
+          ],
+          "shuffle": true
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "5. Nối đầu dò kênh 2 tới đầu ra bộ lấy mẫu để quan sát tín hiệu PAM.\n\nĐường biên của tín hiệu PAM có giống với tín hiệu thông tin dạng sóng không?",
+          "align": "left"
+        },
+        {
+          "type": "choice",
+          "options": [
+            {
+              "text": "Có",
+              "correct": true
+            },
+            {
+              "text": "Không",
+              "correct": false
+            }
+          ],
+          "shuffle": true
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Chú ý:\n\nTrên khối mạch, các tín hiệu SP được đồng bộ với tín hiệu thông tin 2 kHz. Điều này có nghĩa là các xung luôn luôn xuất hiện ở cùng một điểm ở dạng sóng M2.\nCác tín hiệu được đồng bộ để tạo thuận lợi cho việc quan sát các tín hiệu M2, SP và PAM. Do các tín hiệu PAM và M2 được đồng bộ hóa cho nên, tín hiệu thông tin khôi phục có thể bị méo.\nTrong các bước thực hành tiếp theo, sử dụng một tín hiệu thông tin từ bộ tạo tín hiệu, mà không được đồng bộ với tín hiệu SP. Kết quả là, việc lấy mẫu sẽ được tiến hành ngẫu nhiên trên tín hiệu thông tin dạng sóng.",
+          "align": "left"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "6. Bỏ đầu dò kênh 2 ra khỏi đầu ra bộ lấy mẫu. Bỏ bộ nối hai chân giữa M2 và đầu vào bộ lấy mẫu. Nối bộ tạo tín hiệu với đầu vào bộ lấy mẫu. Điều chỉnh bộ tạo tín hiệu để tạo ra tín hiệu thông tin 2 kHz, 5V(pk-pk) ở kênh 1",
+          "align": "left"
+        },
+        {
+          "type": "image",
+          "src": "media/p093.png",
+          "width": 0.0,
+          "align": "center"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Đặc tuyến tần số của bộ lọc thông thấp với tần số cắt 2,6 kHz tại -3 dB như hình vẽ.\nTần số tín hiệu thông tin (fm) 2 kHz cùng các tần số biên 6 kHz và 10 kHz (fs -fm và fs + fm) ở phổ hài thứ nhất điều chế thêm vào trên đường cong.\n\nBộ lọc chỉ cho qua các tần số ở dưới đáp ứng tần số của nó. Các tần số ở trên, bên phải của đáp ứng (đường nét đứt) sẽ bị cắt bỏ.\n\n7. Bộ lọc có cho ra một tín hiệu thông tin khôi phục có đặc trưng cho tín hiệu thông tin từ bộ lấy mẫu không?",
+          "align": "left"
+        },
+        {
+          "type": "image",
+          "src": "media/p094.png",
+          "width": 0.0,
+          "align": "center"
+        },
+        {
+          "type": "choice",
+          "options": [
+            {
+              "text": "Có",
+              "correct": true
+            },
+            {
+              "text": "Không",
+              "correct": false
+            }
+          ],
+          "shuffle": true
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "8. Nối đầu dò kênh 2 tới đầu ra bộ lọc. Đặt kênh 2 ở 200 mV/DIV.\n\n\nTín hiệu thông tin khôi phục từ bộ lọc (kênh 2) có phải là một đặc trưng tốt của tín hiệu thông tin (kênh 1) không?",
+          "align": "left"
+        },
+        {
+          "type": "image",
+          "src": "media/p095.png",
+          "width": 0.0,
+          "align": "center"
+        },
+        {
+          "type": "choice",
+          "options": [
+            {
+              "text": "Có",
+              "correct": true
+            },
+            {
+              "text": "Không",
+              "correct": false
+            }
+          ],
+          "shuffle": true
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "9. Ở bộ tạo tín hiệu, thay đổi tần số của tín hiệu thông tin khoảng +/- 0,5 kHz và thay đổi biên độ khoảng +/-0.5V(pk-pk) trong khi quan sát ôxilô.\n\nTín hiệu thông tin tái tạo (kênh 2) có biến đổi cùng với tín hiệu thông tin ở bộ lấy mẫu (kênh 1) không?",
+          "align": "left"
+        },
+        {
+          "type": "choice",
+          "options": [
+            {
+              "text": "Có",
+              "correct": true
+            },
+            {
+              "text": "Không",
+              "correct": false
+            }
+          ],
+          "shuffle": true
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "10. Reset bộ tạo tín hiệu để có tín hiệu thông tin 5V(pk-pk), 2 kHz tới bộ lấy mẫu. fs giảm còn 4 kHz và fm còn 2 kHz, phổ tần số của tín hiệu PAM có quan hệ với đáp ứng tần số của bộ lọc sẽ xuất hiện như hình vẽ.\n\n(fs - fm) là 2 kHz và (fs + fm) là 6 kHz.\n11. Với fm bằng 2 kHz và fs bằng 4 kHz, bộ lọc sẽ cho ra một tín hiệu thông tin khôi phục đặc trưng cho tín hiệu thông tin?",
+          "align": "left"
+        },
+        {
+          "type": "image",
+          "src": "media/p097.png",
+          "width": 0.0,
+          "align": "center"
+        },
+        {
+          "type": "choice",
+          "options": [
+            {
+              "text": "Không",
+              "correct": true
+            },
+            {
+              "text": "Có",
+              "correct": false
+            }
+          ],
+          "shuffle": true
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "12. fs sẽ được giảm từ 8 kHz xuống còn 4 kHz bằng cách kích hoạt CM 3. Mở CM 3.\n\n\nTín hiệu thông tin tái tạo (kênh 2) từ bộ lọc có bị nhiễu không?",
+          "align": "left"
+        },
+        {
+          "type": "image",
+          "src": "media/p098.png",
+          "width": 0.0,
+          "align": "center"
+        },
+        {
+          "type": "choice",
+          "options": [
+            {
+              "text": "Có",
+              "correct": true
+            },
+            {
+              "text": "Không",
+              "correct": false
+            }
+          ],
+          "shuffle": true
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "13. Tại sao tín hiệu thông tin tái tạo lại bị méo?",
+          "align": "left"
+        },
+        {
+          "type": "choice",
+          "options": [
+            {
+              "text": "Bộ lọc không loại bỏ các tần số biên bên fs-fm",
+              "correct": true
+            },
+            {
+              "text": "fs bằng 50% tốc độ Nyquits",
+              "correct": false
+            }
+          ],
+          "shuffle": true
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "14. Tắt CM3. Tín hiệu thông tin ở kênh 2 sẽ xuất hiện như hình vẽ.",
+          "align": "left"
+        },
+        {
+          "type": "image",
+          "src": "media/p100.png",
+          "width": 0.0,
+          "align": "center"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Nếu tăng fm lên 6 kHz, fs bằng 8 kHz phổ tần số PAM trong mối quan hệ với đáp ứng tần số bộ lọc sẽ xuất hiện như trong hình.\nfs - fm là 2 kHz và fs + fm là 14 kHz.\n15. Với fs bằng 6 kHz và fm bằng 8 kHz, bộ lọc có cho ra một tín hiệu đặc trưng cho tín hiệu thông tin không?",
+          "align": "left"
+        },
+        {
+          "type": "image",
+          "src": "media/p101.png",
+          "width": 0.0,
+          "align": "center"
+        },
+        {
+          "type": "choice",
+          "options": [
+            {
+              "text": "Không",
+              "correct": true
+            },
+            {
+              "text": "Có",
+              "correct": false
+            }
+          ],
+          "shuffle": true
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "16. Đặt kênh 2 ở 200 mV/DIV, ở bộ tạo tín hiệu, tăng fm lên 6 kHz. Triggơ ở kênh 2 hay ALT.\n\nTín hiệu thông tin tái tạo (kênh 2) có tần số bằng tần số fm là 6 kHz không?",
+          "align": "left"
+        },
+        {
+          "type": "choice",
+          "options": [
+            {
+              "text": "không",
+              "correct": true
+            },
+            {
+              "text": "Có",
+              "correct": false
+            }
+          ],
+          "shuffle": true
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "17. Khi fs nhỏ hơn tốc độ Nyquist, tần số biên fs - fm sẽ nhỏ hơn fm trong tín hiệu PAM. Thuật ngữ nào được dùng để diễn đạt trạng thái này trong tín hiệu thông tin tái tạo?",
+          "align": "left"
+        },
+        {
+          "type": "choice",
+          "options": [
+            {
+              "text": "Sự chồng phổ hay méo gập phổ",
+              "correct": true
+            },
+            {
+              "text": "Giải điều chế hay tái tạo",
+              "correct": false
+            }
+          ],
+          "shuffle": true
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "18. Đặt kênh 2 ở 200 mV/DIV và triggơ trên kênh 1. Ở bộ tạo tín hiệu, giảm fm còn 3.5 kHz. Tần số SP sẽ tăng từ 8 kHz lên 16 kHz khi kích hoạt CM 4. Mở CM 4.\n19. Tạo sao tín hiệu thông tin tái tạo lại trở lên rõ ràng?",
+          "align": "left"
+        },
+        {
+          "type": "image",
+          "src": "media/p104.png",
+          "width": 0.0,
+          "align": "center"
+        },
+        {
+          "type": "choice",
+          "options": [
+            {
+              "text": "ở 16kHz, fm lớn hơn tốcđộ Nyquits",
+              "correct": true
+            },
+            {
+              "text": "Tốc độ Nyquits giảm",
+              "correct": false
+            }
+          ],
+          "shuffle": true
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Nếu tần số cắt của bộ lọc tăng từ 2.6 kHz lên 3.5 kHz, phổ tần số của tín hiệu PAM trong mối quan hệ với đáp ứng tần số của bộ lọc sẽ xuất hiện như trong hình vẽ. Với fm bằng 3.5 kHz và fs là 16 kHz, hai tần số biên trong phổ hài thứ nhất sẽ là 12.5 kHz và 19.5 kHz.\n\n\n20. Bộ lọc có cho ra một tín hiệu thông tin rõ ràng với fm bằng 3.5 kHz và fs bằng 16 kHz và tần số cắt của bộ lọc là 3.8 kHz không?",
+          "align": "left"
+        },
+        {
+          "type": "image",
+          "src": "media/p105.png",
+          "width": 0.0,
+          "align": "center"
+        },
+        {
+          "type": "choice",
+          "options": [
+            {
+              "text": "có",
+              "correct": true
+            },
+            {
+              "text": "Không",
+              "correct": false
+            }
+          ],
+          "shuffle": true
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "21. Đặt kênh 2 ở 200 mV/DIV. Tần số cắt của bộ lọc sẽ tăng từ 2.6 kHz lên 3.8 kHz bằng cách kích hoạt CM 2. Mở CM 2.\n\nBộ lọc có cho ra một tín hiệu thông tin rõ ràng không?",
+          "align": "left"
+        },
+        {
+          "type": "choice",
+          "options": [
+            {
+              "text": "có",
+              "correct": true
+            },
+            {
+              "text": "Không",
+              "correct": false
+            }
+          ],
+          "shuffle": true
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "22. Khi tần số cắt của bộ lọc tăng từ 2.6 kHz lên 3.8 kHz, tại sao biên độ của tín hiệu thông tin khôi phục lại tăng?",
+          "align": "left"
+        },
+        {
+          "type": "image",
+          "src": "media/p107.png",
+          "width": 0.0,
+          "align": "center"
+        },
+        {
+          "type": "choice",
+          "options": [
+            {
+              "text": "Bộ lọc có tần số cắt 3.8kHz làm suy hao fm ít hơn so với bộ lọc với tần số 2.6 kHz",
+              "correct": true
+            },
+            {
+              "text": "Tốc độ Nyquits bị giảm",
+              "correct": false
+            }
+          ],
+          "shuffle": true
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "23. Đặt kênh 2 ở 1 V/DIV.Tín hiệu PAM sẽ được biến đổi thành tín hiệu bậc thang bằng cách kích hoạt CM 5. Mở CM 5.",
+          "align": "left"
+        },
+        {
+          "type": "image",
+          "src": "media/p108.png",
+          "width": 0.0,
+          "align": "center"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "24. Tại sao biên độ của tín hiệu thông tin tái tại từ bộ lọc lại tăng lên?",
+          "align": "left"
+        },
+        {
+          "type": "image",
+          "src": "media/p109.png",
+          "width": 0.0,
+          "align": "center"
+        },
+        {
+          "type": "choice",
+          "options": [
+            {
+              "text": "Năng lượng của các tín hiệu bậc thang còn lại không đổi giữa các xung lấy mẫu",
+              "correct": true
+            },
+            {
+              "text": "Tần số lấy mẫu xảy ra nhanh hơn với các tín hiệu bậc thang",
+              "correct": false
+            }
+          ],
+          "shuffle": true
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "25. Tốc độ SP sẽ giảm từ 16 kHz còn 8 kHz bằng cách kích hoạt CM 4. Chỉ reset CM4.\n26. Tại sao tín hiệu thông tin khôi phục lại bị méo khi fs giảm từ 16 kHz xuống còn 8 kHz?",
+          "align": "left"
+        },
+        {
+          "type": "image",
+          "src": "media/p110.png",
+          "width": 0.0,
+          "align": "center"
+        },
+        {
+          "type": "choice",
+          "options": [
+            {
+              "text": "Các tần số biên bên (fs - fm) thấp hơn 4.5 kHz không bị suy hao bởi bộ lọc",
+              "correct": true
+            },
+            {
+              "text": "Các tín hiệu bậc thang không thể tái tạo lại được fs nhỏ hơn 16kHz",
+              "correct": false
+            }
+          ],
+          "shuffle": true
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "<b>IV. Kết luận</b>\n- Bộ lọc thông thấp phục hồi tín hiệu thông tin từ một tín hiệu PAM bằng cách loại bỏ tất cả các tần số trong tín hiệu PAM ngoại trừ tần số của tín hiệu thông tin.\n- Máy thu tín hiệu PAM sử dụng mạch lấy/giữ mẫu trước bộ lọc thông thấp, biên độ của tín hiệu thông khôi phục được tăng lên.\n- Tín hiệu PAM phải được tạo thành với tần số xung lấy mẫu lớn hơn tốc độ Nyquist nhằm mục đích để bộ lọc thông thấp cho ra tín hiệu thông tin có độ tái tạo tốt.\n- Bộ lọc thông thấp phải có tần số cắt lớn hơn tần số của tín hiệu thông tin và đáp ứng tần số đủ nhọn để loại bỏ biên fs - fm.",
+          "align": "left"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "'",
+          "align": "left"
+        }
+      ]
+    }
+  ],
+  "test": {
+    "pick": 0,
+    "questions": [
+      {
+        "blocks": [
+          {
+            "type": "text",
+            "text": "1. Các thông số nào của tín hiệu PAM biến đổi cùng với tín hiệu thông tin.",
+            "align": "left"
+          },
+          {
+            "type": "choice",
+            "options": [
+              {
+                "text": "Biên độ xung",
+                "correct": true
+              },
+              {
+                "text": "Tần số xung",
+                "correct": false
+              },
+              {
+                "text": "Độ rộng xung",
+                "correct": false
+              },
+              {
+                "text": "Tất cả",
+                "correct": false
+              }
+            ],
+            "shuffle": true
+          }
+        ]
+      },
+      {
+        "blocks": [
+          {
+            "type": "text",
+            "text": "2. Phương trình nào dưới đây dùng để tính hiệu thế rms của một tín hiệu xung?",
+            "align": "left"
+          },
+          {
+            "type": "image",
+            "src": "media/t004.png",
+            "width": 0.0,
+            "align": "center"
+          },
+          {
+            "type": "choice",
+            "options": [
+              {
+                "text": "c",
+                "correct": true
+              },
+              {
+                "text": "a",
+                "correct": false
+              },
+              {
+                "text": "b",
+                "correct": false
+              },
+              {
+                "text": "d",
+                "correct": false
+              }
+            ],
+            "shuffle": true
+          }
+        ]
+      },
+      {
+        "blocks": [
+          {
+            "type": "text",
+            "text": "3. Với một tín hiệu PAM, để đặc trưng chính xác cho tín hiệu thông tin, tần số xung lấy mẫu (fs) và tần số tín hiệu thông tin (fm) phải có quan hệ như thế nào?",
+            "align": "left"
+          },
+          {
+            "type": "choice",
+            "options": [
+              {
+                "text": "fs > 2 x fm",
+                "correct": true
+              },
+              {
+                "text": "fs = fm",
+                "correct": false
+              },
+              {
+                "text": "fs = 0.5 x fm",
+                "correct": false
+              },
+              {
+                "text": "fs < 2 x fm",
+                "correct": false
+              }
+            ],
+            "shuffle": true
+          }
+        ]
+      },
+      {
+        "blocks": [
+          {
+            "type": "text",
+            "text": "4. Tần số tín hiệu thông tin cực đại là 4 kHz và tần số xung lấy mẫu là 12 kHz, các tần số nào có mặt trong bản lặp thứ nhất của tín hiệu PAM?",
+            "align": "left"
+          },
+          {
+            "type": "choice",
+            "options": [
+              {
+                "text": "8 kHz và 16 kHz",
+                "correct": true
+              },
+              {
+                "text": "12 kHz và 16 kHz",
+                "correct": false
+              },
+              {
+                "text": "4 kHz và 20 kHz",
+                "correct": false
+              },
+              {
+                "text": "8 kHz và 12 kHz",
+                "correct": false
+              }
+            ],
+            "shuffle": true
+          }
+        ]
+      },
+      {
+        "blocks": [
+          {
+            "type": "text",
+            "text": "5. Một tín hiệu PAM được tạo thành từ một tín hiệu thông tin tương tự với hiệu thế rms Vrms(s) là 5Vrms. Xung lấy mẫu có độ chứa xung (Ps/T) là 0,1.\n\nNăng lượng (Ps) tổn thất khi tín hiệu PAM đi qua một trở kháng (Z) 2.5kΩ là bao nhiêu?",
+            "align": "left"
+          },
+          {
+            "type": "image",
+            "src": "media/t007.png",
+            "width": 0.0,
+            "align": "center"
+          },
+          {
+            "type": "choice",
+            "options": [
+              {
+                "text": "1 mW",
+                "correct": true
+              },
+              {
+                "text": "0,1 mW",
+                "correct": false
+              },
+              {
+                "text": "2.5 mW",
+                "correct": false
+              },
+              {
+                "text": "10.0mW",
+                "correct": false
+              }
+            ],
+            "shuffle": true
+          }
+        ]
+      },
+      {
+        "blocks": [
+          {
+            "type": "text",
+            "text": "6. Mạch nào giải điều chế tín hiệu PAM?",
+            "align": "left"
+          },
+          {
+            "type": "image",
+            "src": "media/t008.png",
+            "width": 0.0,
+            "align": "center"
+          },
+          {
+            "type": "choice",
+            "options": [
+              {
+                "text": "bộ lọc thông thấp",
+                "correct": true
+              },
+              {
+                "text": "Lấy mẫu",
+                "correct": false
+              },
+              {
+                "text": "Lấy/ giữ mẫu",
+                "correct": false
+              },
+              {
+                "text": "bộ lọc thông cao",
+                "correct": false
+              }
+            ],
+            "shuffle": true
+          }
+        ]
+      },
+      {
+        "blocks": [
+          {
+            "type": "text",
+            "text": "7. Với fm là 2.2 kHz và fs là 4 kHz, điều kiện nào trong tín hiệu PAM cản trở khả năng khôi phục của tín hiệu thông tin rõ ràng?",
+            "align": "left"
+          },
+          {
+            "type": "image",
+            "src": "media/t009.png",
+            "width": 0.0,
+            "align": "center"
+          },
+          {
+            "type": "choice",
+            "options": [
+              {
+                "text": "Sự chồng phổ",
+                "correct": true
+              },
+              {
+                "text": "Các phổ hài",
+                "correct": false
+              },
+              {
+                "text": "Sóng hài",
+                "correct": false
+              },
+              {
+                "text": "Các tần số xung",
+                "correct": false
+              }
+            ],
+            "shuffle": true
+          }
+        ]
+      },
+      {
+        "blocks": [
+          {
+            "type": "text",
+            "text": "8. Với fm là 3 kHz và fs là 9 kHz, tần số cắt của bộ lọc thông thấp phải bằng bao nhiêu để giải điều chế được một tín hiệu PAM?",
+            "align": "left"
+          },
+          {
+            "type": "image",
+            "src": "media/t010.png",
+            "width": 0.0,
+            "align": "center"
+          },
+          {
+            "type": "choice",
+            "options": [
+              {
+                "text": "4 kHz",
+                "correct": true
+              },
+              {
+                "text": "3 kHz",
+                "correct": false
+              },
+              {
+                "text": "6 kHz",
+                "correct": false
+              },
+              {
+                "text": "9 kHz",
+                "correct": false
+              }
+            ],
+            "shuffle": true
+          }
+        ]
+      },
+      {
+        "blocks": [
+          {
+            "type": "text",
+            "text": "9. Một tín hiệu thông tin với fm bằng 3 kHz sẽ được giải điều chế bằng một bộ lọc thông thấp có đáp ứng tần số như hình vẽ. Để khôi phục một tín hiệu thông tin rõ ràng, tần số SP phải là bao nhiêu để biên (fs - fm) bị suy hao khoảng -30 dB?",
+            "align": "left"
+          },
+          {
+            "type": "image",
+            "src": "media/t011.png",
+            "width": 0.0,
+            "align": "center"
+          },
+          {
+            "type": "choice",
+            "options": [
+              {
+                "text": "12kHz",
+                "correct": true
+              },
+              {
+                "text": "6kHz",
+                "correct": false
+              },
+              {
+                "text": "9kHz",
+                "correct": false
+              },
+              {
+                "text": "15kHz",
+                "correct": false
+              }
+            ],
+            "shuffle": true
+          }
+        ]
+      },
+      {
+        "blocks": [
+          {
+            "type": "text",
+            "text": "10. Khi đặt một mạch lấy/giữ mẫu ở trước bộ lọc ở máy thu PAM sẽ có lợi gì?",
+            "align": "left"
+          },
+          {
+            "type": "image",
+            "src": "media/t012.png",
+            "width": 0.0,
+            "align": "center"
+          },
+          {
+            "type": "choice",
+            "options": [
+              {
+                "text": "Biên độ của tín hiệu thông tin tái tạo được tăng lên",
+                "correct": true
+              },
+              {
+                "text": "Có thể sử dụng fs có giá trị thấp hơn",
+                "correct": false
+              },
+              {
+                "text": "Bộ lọc có tần số cắt thấp hơn",
+                "correct": false
+              },
+              {
+                "text": "Tốc độ Nyquist được giảm xuống",
+                "correct": false
+              }
+            ],
+            "shuffle": true
+          }
+        ]
+      },
+      {
+        "blocks": [
+          {
+            "type": "text",
+            "text": " 11. Khi một xung lấy mẫu một tín hiệu tương tự từ các tín hiệu PAM, các hiệu điện thế tín hiệu tương tự ở các điểm lấy mẫu lần lượt là: 1V, 3V, 2V, -2V. Đâu là biên độ của các tín hiệu PAM?",
+            "align": "left"
+          },
+          {
+            "type": "choice",
+            "options": [
+              {
+                "text": "1V, 3V, 2V, -2V",
+                "correct": true
+              },
+              {
+                "text": "-2V, 2V, 3V, 1V",
+                "correct": false
+              },
+              {
+                "text": "2V, 4V, 3V, -3V",
+                "correct": false
+              },
+              {
+                "text": "Do lấy mẫu ngẫu nhiên, các biên độ PAM không thể xác định được",
+                "correct": false
+              }
+            ],
+            "shuffle": true
+          }
+        ]
+      },
+      {
+        "blocks": [
+          {
+            "type": "text",
+            "text": "12. Tốc độ Nyquist của một tín hiệu thông tin là 6kHz, fm là bao nhiêu?",
+            "align": "left"
+          },
+          {
+            "type": "choice",
+            "options": [
+              {
+                "text": "3 kHz",
+                "correct": true
+              },
+              {
+                "text": "4 kHz",
+                "correct": false
+              },
+              {
+                "text": "6 kHz",
+                "correct": false
+              },
+              {
+                "text": "2 kHz",
+                "correct": false
+              }
+            ],
+            "shuffle": true
+          }
+        ]
+      },
+      {
+        "blocks": [
+          {
+            "type": "text",
+            "text": "13. Một tín hiệu xung có tần số là 10kHz và độ đầy xung là 0,1. Tần số của hài thứ nhất của xung có tần số là bao nhiêu?",
+            "align": "left"
+          },
+          {
+            "type": "choice",
+            "options": [
+              {
+                "text": "20 kHz",
+                "correct": true
+              },
+              {
+                "text": "15 kHz",
+                "correct": false
+              },
+              {
+                "text": "1 kHz",
+                "correct": false
+              },
+              {
+                "text": "10 kHz",
+                "correct": false
+              }
+            ],
+            "shuffle": true
+          }
+        ]
+      },
+      {
+        "blocks": [
+          {
+            "type": "text",
+            "text": "14. Một tín hiệu xung 8kHz (fs) lấy mẫu một tín hiệu tương tự 3kHz (fm). Tần số thấp nhất của bản lặp trong tín hiệu PAM là bao nhiêu?",
+            "align": "left"
+          },
+          {
+            "type": "choice",
+            "options": [
+              {
+                "text": "5 kHz",
+                "correct": true
+              },
+              {
+                "text": "6 kHz",
+                "correct": false
+              },
+              {
+                "text": "11 kHz",
+                "correct": false
+              },
+              {
+                "text": "16 kHz",
+                "correct": false
+              }
+            ],
+            "shuffle": true
+          }
+        ]
+      },
+      {
+        "blocks": [
+          {
+            "type": "text",
+            "text": "15. Một tín hiệu nhạc tương tự có tần số cực đại fm là 15kHz. Tần số xung lấy mẫu thực nghiệm tối thiểu fs cần thiết để tạo nên một tín hiệu PAM đặc trưng cho nhạc đó là bao nhiêu?",
+            "align": "left"
+          },
+          {
+            "type": "choice",
+            "options": [
+              {
+                "text": "35 kHz",
+                "correct": true
+              },
+              {
+                "text": "30 kHz",
+                "correct": false
+              },
+              {
+                "text": "40 kHz",
+                "correct": false
+              },
+              {
+                "text": "45 kHz",
+                "correct": false
+              }
+            ],
+            "shuffle": true
+          }
+        ]
+      },
+      {
+        "blocks": [
+          {
+            "type": "text",
+            "text": "16. Năng lượng mất mát bởi một tín hiệu PAM tỷ lệ trực tiếp với giá trị của thông số nào?",
+            "align": "left"
+          },
+          {
+            "type": "choice",
+            "options": [
+              {
+                "text": "Độ đầy xung tín hiệu PAM",
+                "correct": true
+              },
+              {
+                "text": "Trở kháng đầu ra Z",
+                "correct": false
+              },
+              {
+                "text": "Tần số tín hiệu thông tin cực đại fm",
+                "correct": false
+              },
+              {
+                "text": "Chu kỳ xung lấy mẫu T",
+                "correct": false
+              }
+            ],
+            "shuffle": true
+          }
+        ]
+      },
+      {
+        "blocks": [
+          {
+            "type": "text",
+            "text": "17. Điều kiện nào nhất thiết phải có để khôi phục lại một tín hiệu thông tin một cách rõ ràng từ một tín hiệu PAM?",
+            "align": "left"
+          },
+          {
+            "type": "choice",
+            "options": [
+              {
+                "text": "Tất cả các ý trên",
+                "correct": true
+              },
+              {
+                "text": "Tín hiệu thông tin được giới hạn tới một giá trị cực dại fm",
+                "correct": false
+              },
+              {
+                "text": "fs gấp 2 lần fm ( tốc độ Nyquist",
+                "correct": false
+              },
+              {
+                "text": "Tần số cắt của bộ lọc thông thấp nằm ở giữa fm và tần số thấp nhất (fs-fm) ở bản lặp đầu tiên",
+                "correct": false
+              }
+            ],
+            "shuffle": true
+          }
+        ]
+      },
+      {
+        "blocks": [
+          {
+            "type": "text",
+            "text": "18. Điều kiện nào tác động đến sự chồng phổ trong một tín hiệu PAM?",
+            "align": "left"
+          },
+          {
+            "type": "choice",
+            "options": [
+              {
+                "text": "Tần số của bản lặp đầu tiên (fs-fm) nhỏ hơn fm",
+                "correct": true
+              },
+              {
+                "text": "Biên độ của từng xung PAM thay đổi",
+                "correct": false
+              },
+              {
+                "text": "Biên độ của từng xung PAM không đổi",
+                "correct": false
+              },
+              {
+                "text": "fs bằng 3 lần fm",
+                "correct": false
+              }
+            ],
+            "shuffle": true
+          }
+        ]
+      },
+      {
+        "blocks": [
+          {
+            "type": "text",
+            "text": "19. Một tín hiệu xung lấy mẫu có hiệu thế xung Vp là 5V, tần số là 8kHz, độ đầy xung PW/T là 0.16. Hiệu thế rms  Vrms(p) của tín hiệu xung là bao nhiêu?",
+            "align": "left"
+          },
+          {
+            "type": "choice",
+            "options": [
+              {
+                "text": "2 Vrms",
+                "correct": true
+              },
+              {
+                "text": "4 Vrms",
+                "correct": false
+              },
+              {
+                "text": "0.8 Vrms",
+                "correct": false
+              },
+              {
+                "text": "0.13 Vrms",
+                "correct": false
+              }
+            ],
+            "shuffle": true
+          }
+        ]
+      },
+      {
+        "blocks": [
+          {
+            "type": "text",
+            "text": "20. Mạch nào khi đặt trước bộ lọc thông thấp sẽ tăng biên độ của tín hiệu thông tin tái tạo?",
+            "align": "left"
+          },
+          {
+            "type": "choice",
+            "options": [
+              {
+                "text": "Bộ lấy/giữ mẫu",
+                "correct": true
+              },
+              {
+                "text": "Bộ lấy mẫu",
+                "correct": false
+              },
+              {
+                "text": "Bộ lọc thông cao",
+                "correct": false
+              },
+              {
+                "text": "Bộ tạo tín hiệu",
+                "correct": false
+              }
+            ],
+            "shuffle": true
+          }
+        ]
+      }
+    ]
+  }
+}

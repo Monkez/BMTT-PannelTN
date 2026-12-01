@@ -1,0 +1,563 @@
+{
+  "format": "bmtt-lesson",
+  "version": 2,
+  "title": "Bài 3. Điều khiển lỗi bằng mã CRC",
+  "pages": [
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "<b>I. LÝ THUYẾT CHUNG VỀ MÃ CRC</b>",
+          "align": "center"
+        },
+        {
+          "type": "text",
+          "text": "<b>- Mạch chia mã CRC:</b> Toàn bộ quá trình tính toán mã CRC có thể được thực hiện trên các mạch chia CRC. Sơ đồ tổng quát của mạch chia đối với mã (n,k) trong Hình 1 bao gồm (n-k) thanh ghi C<sub>n-k-1</sub>, C<sub>n-k-2</sub>, …, C<sub>1</sub>,, C<sub>0</sub>,xen kẽ bởi (n-k) cổng logic XOR.\nĐể thuận tiện cho việc mô tả mã Cyclic  người ta thường biểu diễn tổ hợp mã dưới dạng đa thức có bậc (n-1). Các hệ số đa thức ững với các dấu mã và chỉ nhận một trong 2 giá trị “0” và “1”. Như vậy mỗi tổ hợp mã sẽ ứng với 1 đa xác định.\nQuá trình tính toán mã CRC bằng mạch chia như trong Hình 1 bao gồm bước khởi tạo và hai giai đoạn chính.\nTrong bước khởi tạo, giá trị được lưu trong các thanh ghi C<sub>n-k-1</sub>, C<sub>n-k-2</sub>,, …, C<sub>1</sub>, C<sub>0</sub> được đưa về giá trị 0.",
+          "align": "left"
+        },
+        {
+          "type": "image",
+          "src": "media/p002.png",
+          "width": 0.0,
+          "align": "center"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Giai đoạn 1 bao gồm k vòng tính toán đầu tiên. Khi đó, lần lượt từng bit của thông tin i (có độ dài k bit) được đưa vào theo thứ tự từ trái qua phải. Khóa 1 sẽ đóng ở vị trí A nhằm đảm bảo các bit đầu ra bằng các bit đầu vào. Khóa 2 sẽ đóng ở vị trí A nhằm đảm bảo các bit đầu vào được đưa đến các cổng XOR để tính toán mã CRC. Giá trị tại các thanh ghi Cj được tính toán dựa trên giá trị lưu trong C<sub>j-1</sub> và giá trị được đưa vào qua cổng XOR nằm giữa C<sub>j</sub> và C<sub>j-1</sub>.Nếu gọi c<sub>j</sub> và c<sub>j-1</sub>lần lượt là các giá trị lưu trong các thanh ghi C<sub>j</sub> và C<sub>j-1</sub>, đồng thời a là giá trị logic được đưa đến các cổng XOR thông qua khóa 2, sau mỗi vàng tính toán giá trị c<sub>j</sub> sẽ bằng:",
+          "align": "left"
+        },
+        {
+          "type": "text",
+          "text": "c<sub>j</sub> = a*g<sub>j</sub>+c<sub>j-1</sub>",
+          "align": "center"
+        },
+        {
+          "type": "text",
+          "text": "Kết thúc giai đoạn 1, tất cả (n-k) bit kiểm tra CRC sẽ được lưu trong các thanh ghi Cn-k-1, Cn-k-2, …, C1, C0 và các bit thu được ở đầu ra chính là các bit thông tin cần gửi đi i.",
+          "align": "left"
+        },
+        {
+          "type": "image",
+          "src": "media/p003.png",
+          "width": 0.0,
+          "align": "center"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Giai đoạn 2 bao gồm (n-k) vòng tính toán tiếp theo. Khi đó khóa 1 sẽ đóng ở vị trí B để đảm bảo các bit đầu ra bằng các giá trị bit nằm trong C<sub>n-k-1</sub>, đồng thời khóa 2 sẽ đóng ở vị trí B để đảm bảo không có các giá trị a nào được truyền đến các cổng XOR. Như vậy trong mỗi vòng tính toán, các bit chỉ dịch chuyển từ các thanh ghi C<sub>j-1</sub> sang C<sub>j</sub> theo chiều từ phải sang trái:",
+          "align": "left"
+        },
+        {
+          "type": "text",
+          "text": "c<sub>j</sub> = c<sub>j-1</sub>",
+          "align": "center"
+        },
+        {
+          "type": "text",
+          "text": " Sau khi kết thúc giai đoạn 2, tất cả (n-k) bit CRC sẽ được chèn vào phía cuối của chuỗi bit i thu được tại phía đầu ra sau giai đoạn 1. Như vậy, sau tổng cộng n vòng tính toán, tại phía đầu ra chúng ta sẽ thu được từ mã có độ dài n bit.",
+          "align": "left"
+        },
+        {
+          "type": "image",
+          "src": "media/p004.png",
+          "width": 0.0,
+          "align": "center"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Sau đây ví dụ encode 14 bits của message với CRC 3-bit với đa thức như sau:\n- Đa thức (polynomial) là x<sup>3</sup> + x + 1 đa thức được viết dưới dạng nhị phân khi thực thiện phép tính\n- Đa thức này là đa thức bậc ba nên sẽ có 4 hệ số (1x<sup>3</sup> + 0x<sup>2</sup> + 1x + 1). Trong trường hợp này, 4 hệ số sẽ là 1, 0, 1 và 1.\nVới Dãy số đầu vào: 11010011101100",
+          "align": "left"
+        },
+        {
+          "type": "image",
+          "src": "media/p005.png",
+          "width": 0.0,
+          "align": "center"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Nếu dãy nhị phân đầu vào bên trên có bít cực tả (đầu tiên bên trái) là 0, không làm gì hết và dịch số chia sang phải một bít. Nếu dãy nhị phân đầu vào bên trên có bít cực tả là 1, lấy dãy số đầu vào trừ đi số chia (hay nói cách khác, lấy từng bít ở dãy số đầu vào trên trừ đi từng bít ở số chia). Số chia sau đó dịch vị trí 1 bít sang phải, quá trình cứ tiếp diễn như vậy đến khi số chia chạm tới tận cùng bên phải của dãy số đầu vào. Đây là phép tính cuối cùng:",
+          "align": "left"
+        },
+        {
+          "type": "image",
+          "src": "media/p006.png",
+          "width": 0.0,
+          "align": "center"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Do cực tả của số chia sẻ làm các bít tương ứng của dãy số đầu vào trở về 0 qua mỗi lần dịch, khi quá trình này kết thúc, chỉ còn những bít ở dãy đầu vào có thể không là 0 trở thành n bit cuối bên phải của dãy số. n bit này là số dư của bước chia, và cũng sẽ là giá trị hàm CRC (trừ khi hàm CRC được chọn đặc biệt được gọi cho một số công đoạn tiền xử lý)",
+          "align": "left"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "<b>Khả năng phát hiện lỗi của các mã đa thức</b>\nTrong Hình 3 liệt kê các mã đa thức CRC chuẩn hóa được sử dụng phổ biến. Mã CRC-12 và CRC-16 được giới thiệu và sử dụng đầu tiên trong giao thức đồng bộ hai chiều BSC hoặc Bisync (Binarry Synchronous Communication) cho mục đích điều khiển lỗi trên các hệ thống đường liên kết của IBM. Các mã CCITT-16 được sử dụng trong chuẩn HDLC, CCITT V.42 modem và trong các giao thức DoD (Department of Defence). Các mã CRC-8 và CRC-10 hiện được sử dụng trong các mạng ATM.\nSau đây chúng ta sẽ phân tích khả năng phát hiện lỗi của các mã đa thức CRC. Trước hết chúng ta sẽ xác định các mẫu lỗi trong kênh truyền mà mã đa thức không thể phát hiện được.",
+          "align": "left"
+        },
+        {
+          "type": "image",
+          "src": "media/p008.png",
+          "width": 0.0,
+          "align": "center"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Trong Hình 4, chúng ta thấy các lỗi trong kênh được cộng vào thông tin truyền theo modulo 2. Như vậy, nếu mẫu lỗi được mô tả dưới dạng một đa thức lỗi e(x), từ thông tin gửi đi ban đầu b(x) chúng ta sẽ nhận được từ mã R(x) = b(x) + e(x) ở phía thu. Sau khi thu được từ mã R(x), phía thu sẽ tiến hành kiểm tra lỗi bằng cách lấy R(x) chia cho đa thức sinh g(x) để tính toán phần dư s(x). Nếu s(x) = 0 thì R(x) là một từ mã đúng và thông tin chứa trong đó được chuyển tiếp đến người dùng. Nếu s(x) ≠ 0, phía thu sẽ báo hiệu có phát hiện lỗi. Dễ thấy:\nR(x) = b(x) + e(x) = g(x)q(x) + e(x)\nCho nên nếu đa thức lỗi e(x) chia hết cho đa thức sinh g(x) thì phía thu sẽ không phát hiện được lỗi đã xảy ra. Như vậy, việc thiết kế một mã đa thức cho mục đích kiểm soát lỗi cần dựa trên các đa thức sinh g(x) sao cho g(x) không bị chia hết bởi các đa thức lỗi trong kênh.",
+          "align": "left"
+        },
+        {
+          "type": "image",
+          "src": "media/p009.png",
+          "width": 0.0,
+          "align": "center"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "<b>Khả năng phát hiện các lỗi đơn và lỗi kép</b>\nĐối với các lỗi đơn trong kênh, đa thức lỗi sẽ có dạng e(x) = x<sup>i</sup> với i là vị trí bit xảy ra lỗi. Với đa thức sinh g(x) có nhiều hơn một phần tử thì các đa thức lỗi e(x) không thể chia hết được cho g(x). Nói cách khác các lỗi đơn luôn luôn bị phát hiện bởi các mã đa thức tạo bởi đa thức sinh có nhiều hơn một phần tử.\nĐối với các lỗi kép, đa thức lỗi sẽ có dạng e(x) = x<sup>i</sup> + x<sup>j</sup> với i, j là vị trí bit xảy ra lỗi. Không mất tính tổng quát, chúng ta có thể giả sử j > i. Khi đó e(x) =x<sup>i</sup>(1 + x<sup>j-i</sup>). Bởi vì xi luôn không chia hết cho g(x) (ở đây chúng ta giả sử g(x) có nhiều hơn một phần tử), như vậy e(x) chia hết cho g(x) khi khi và chỉ khi (1 + x<sup>j-i</sup>) chia hết cho g(x). Trong trường hợp này việc lựa chọn đa thức sinh g(x) phức tạp hơn và phụ thuộc vào độ dài n của từ mã.\nChúng ta nói rằng một đa thức g(x) bất kỳ có thứ hạng nhân (multiplicative order) là m nếu m là số nguyên dương nhỏ nhất sao cho x<sup>m–1</sup> (hoặc x<sup>m+1</sup> modulo 2) chia hết cho g(x). Khi đó một mã đa thức có độ dài n bit được tạo bởi đa thức sinh g(x) sẽ phát hiện được tất cả các lỗi đơn và lỗi kép nếu n không lớn hơn m.\n<i> Học sinh tự đọc về khả năng phát hiện 1 lỗi cụm và nhiều lỗi cụm trong tài liệu hướng dẫn</i>",
+          "align": "left"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "<b>II. TRÌNH TỰ THỰC HÀNH</b>",
+          "align": "center"
+        },
+        {
+          "type": "text",
+          "text": "<b>Chuẩn bị thực hành</b>\n    - Phòng thí nghiệm (PTN) đảm bảo về nguồn điện, ánh sáng.\n    - Đảm bảo panel Điều khiển lỗi hoạt động tốt.\n    - Đảm bảo đầy đủ đồng bộ phụ kiện đi kèm với panel thí nghiệm.",
+          "align": "left"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "<b> Tiến hành thực hành</b>\nSơ đồ liên kết Panel thí nghiệm với các thiết bị đo lường và ngoại vi được thể hiện như trên Hình 2. Trong đó, nguồn một chiều ổn định được lấy từ đế của Panel thí nghiệm, có nhiệm vụ cấp nguồn làm đầu vào cho Panel thí nghiệm làm việc, cụ thể cấp nguồn +5V cho mạch.\nMáy tính sẽ gửi các lệnh điều khiển từ giao diện màn hình máy tính xuống mạch điện để thực hiện đóng/ngắt các chuyển mạch nhằm thay đổi các tham số/chế độ làm việc của mạch thí nghiệm.\n<i>Lưu ý:</i> Trước khi lắp nối các bộ phận với panel cần đảm bảo không bật nguồn cấp cho panel.",
+          "align": "left"
+        },
+        {
+          "type": "image",
+          "src": "media/p012.png",
+          "width": 0.0,
+          "align": "center"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "<b>1. Tiến hành mã hóa mã CRC-16  </b>\n<b>Bước 1: </b> Học viên tìm hiểu kỹ về lý thuyết toán học để tích giá trị CRC.\n<b>Bước 2: </b> Nắp Pannel thí nghiệm vào mạch đế, bật nguồn trên mạch đế.\n<b>Bước 3: </b> Cài đặt đa thức sinh cho mã CRC-16. Đa thức sinh của mã CRC-16 có dạng g(x) = 1 + s<sub>1</sub>*x + s<sub>2</sub>*x<sup>2</sup> + ... +  s<sub>15</sub>*x<sup>15</sup> + x<sup>16</sup>.\n- Đặt vị trí 15 switch trong hình bên dưới, theo thứ tự từ trái sang phải ứng với giá trị từ s<sub>1</sub>-s<sub>5</sub>.",
+          "align": "left"
+        },
+        {
+          "type": "image",
+          "src": "media/p013.png",
+          "width": 0.0,
+          "align": "center"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "<b>Bước 4:</b> Reset trạng thái các ô nhớ trong bộ chia đa thức:\nKhi mới cấp nguồn cho pannel thí nghiệm, các ô nhớ 1-16 của bộ chia có giá trị bất kỳ. Đề sử dụng mạch chia thực hiện phép chia đa thức một cách chính xác, ta cần reset các ô nhớ đó về giá trị bằng 0. Cách làm:\n- Trên phần mềm thí nghiệm, nhấn button điều khiển khóa để đưa mạch về chế độ “Thực hành mã CRC-16”\n- Gạt switch “enable input” xuống dưới để đưa đầu vào bộ chia xuống đất (mức logic 0).\n- Nhấn phím M_CLK ở góc phải dưới cùng Pannel thí nghiệm để cấp sung clock cho bộ chia đến bao khi đèn báo trạng thái trên các ô nhớ 1, 2, 3 và đèn led báo trạng thái đầu ra bộ chia từ c1 đến c7 đều tắt.",
+          "align": "left"
+        },
+        {
+          "type": "image",
+          "src": "media/p014.png",
+          "width": 0.0,
+          "align": "center"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "<b>Bước 5:</b> Tiến hành mã hóa bằng tay:\n- Gạt switch enable input lên trên để cho phép đầu vào, gạt switch select input về ‘INPUT’ để lấy tín hiệu input thủ công.\n- Chọn mức logic đầu vào bằng switch input, nhấn M_CLK để tạo xung clk, lần lượt các bit bản tin cần mã hóa vào mạch chia.\n- Khi đưa tất cả các bit bản tin vào mạch chia, kết quả CRC được hiện thị trên trạng thái các ô nhớ từ t<sub>1</sub>-t<sub>15</sub> bằng đèn led.",
+          "align": "left"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "fill",
+          "text": "Chọn đa thức sinh: g(x) = x<sup>16</sup> + x<sup>12</sup> + x<sup>5</sup> + x<sup>2</sup> + 1 \nTính CRC cho bản tin: 10000000000000000000000000000011\nKết quả thu được là {{1}}",
+          "blanks": [
+            {
+              "answer": "10000010011101",
+              "kind": "text",
+              "tolerance": 0.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "<b>Bước 6:</b> Tiến hành mã hóa tự động:\n- Gạt switch enable input lên trên để cho phép đầu vào, gạt switch select input về ‘Soft để nhận giá trị bản tin từ phần mềm.\n- Trên phần mềm, vào tab “Công cụ”, nhập bản tin cần truyền sau đó bầm “truyền xuống”.\n- Nhấn A_CLK để tạo xung clk tự động, sau đó mạch sẽ lần lượt đưa 32 bít của bản tin và tạo xung clock tương ứng. Kêt thúc quá trình, kết quả CRC được hiện thị trên trạng thái các ô nhớ từ t1-t15 bằng đèn led.",
+          "align": "left"
+        },
+        {
+          "type": "image",
+          "src": "media/p017.png",
+          "width": 0.0,
+          "align": "center"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "fill",
+          "text": "Chọn đa thức sinh: g(x) = x<sup>16</sup> + x<sup>12</sup> + x<sup>5</sup> + 1 \nTính CRC cho bản tin: 11000000000000000000000000000011\nKết quả thu được là {{1}}",
+          "blanks": [
+            {
+              "answer": "1110001111000001",
+              "kind": "text",
+              "tolerance": 0.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "<b>2. Giải mã</b>\nPhía thu tính giá trị CRC rồi truyền đi cùng với bản tin. Để phát hiện có lỗi hay không, phía thu tách phần bản tin ra, tính CRC rồi so sánh với CRC nhận được, nếu kết quả khác nhau thì có thể biết được quá trình truyền tin đã xảy ra lỗi.",
+          "align": "left"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Có thể sử dụng mã CRC để phát hiện và sửa lỗi sai của bản tin không",
+          "align": "left"
+        },
+        {
+          "type": "choice",
+          "options": [
+            {
+              "text": "Không thể",
+              "correct": true
+            },
+            {
+              "text": "Có thể",
+              "correct": false
+            }
+          ],
+          "shuffle": true
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "<b>Khả năng phát hiện lỗi của mã CRC-16</b>",
+          "align": "center"
+        },
+        {
+          "type": "text",
+          "text": "- Mã CRC có thể phát hiện được tất cả các lỗi đơn\n- Mã CRC có thể phát hiện được tất cả các lỗi gồm nhiều bit và có tổng số bit lỗi là số lẻ nếu ta chọn g(x) chia hết cho (x+1)\n- Mã CRC có thể phát hiện các lỗi nếu chuỗi dữ liệu sai có chiều dài ≤ bậc của g(x).\n- Trường hợp chuỗi dữ liệu sai có chiều dài lớn hơn bậc của g(x), xác suất không phát hiện được lỗi khoảng 1/2<sup>n</sup> (n là bậc của g(x)).\n- Lấy thí dụ mã CRC-32 (n=32), xác suất không dò ra một lỗi có chiều dài >33 bit là 1/2<sup>32</sup> (tương đương với khả năng dò ra lỗi là 99,99999998%).",
+          "align": "left"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Mã CRC càng lớn thì càng có khả năng phát hiện lỗi tốt hơn",
+          "align": "left"
+        },
+        {
+          "type": "choice",
+          "options": [
+            {
+              "text": "Đúng",
+              "correct": true
+            },
+            {
+              "text": "Sai",
+              "correct": false
+            }
+          ],
+          "shuffle": true
+        }
+      ]
+    }
+  ],
+  "test": {
+    "pick": 0,
+    "questions": [
+      {
+        "blocks": [
+          {
+            "type": "text",
+            "text": "Mã CRC được sử dụng để",
+            "align": "left"
+          },
+          {
+            "type": "choice",
+            "options": [
+              {
+                "text": "Phát hiện lỗi trên kênh truyền",
+                "correct": true
+              },
+              {
+                "text": "Sửa lỗi trên kênh truyền",
+                "correct": false
+              },
+              {
+                "text": "Cả phát hiện và sửa lỗi trên kênh truyền",
+                "correct": false
+              },
+              {
+                "text": "Bảo mật dữ liệu trên kênh truyền",
+                "correct": false
+              }
+            ],
+            "shuffle": true
+          }
+        ]
+      },
+      {
+        "blocks": [
+          {
+            "type": "text",
+            "text": "Đa thức sinh của mã CRC là đa thức gì (chọn đáp án đúng nhất)",
+            "align": "left"
+          },
+          {
+            "type": "choice",
+            "options": [
+              {
+                "text": "Đa thức số học bình thường",
+                "correct": true
+              },
+              {
+                "text": "Đa thức tối thiểu",
+                "correct": false
+              }
+            ],
+            "shuffle": true
+          }
+        ]
+      },
+      {
+        "blocks": [
+          {
+            "type": "text",
+            "text": "Các mã đa thức có khả năng phát hiện tất cả các lỗi đơn là đúng hay sai:",
+            "align": "left"
+          },
+          {
+            "type": "choice",
+            "options": [
+              {
+                "text": "Đúng",
+                "correct": true
+              },
+              {
+                "text": "Sai",
+                "correct": false
+              }
+            ],
+            "shuffle": true
+          }
+        ]
+      },
+      {
+        "blocks": [
+          {
+            "type": "text",
+            "text": "Mạch chia sau đây ứng với đa thức sinh nào:",
+            "align": "left"
+          },
+          {
+            "type": "image",
+            "src": "media/t005.png",
+            "width": 0.0,
+            "align": "center"
+          },
+          {
+            "type": "choice",
+            "options": [
+              {
+                "text": "g(x) = 1 + x<sup>2</sup> + x<sup>4</sup> + x<sup>5</sup>",
+                "correct": true
+              },
+              {
+                "text": "g(x) = 1 + x + x<sup>4</sup> + x<sup>5</sup>",
+                "correct": false
+              },
+              {
+                "text": "g(x) = 1 + x<sup>2</sup> + x<sup>3</sup> + x<sup>5</sup>",
+                "correct": false
+              },
+              {
+                "text": "g(x) = 1 + x + x<sup>2</sup> + x<sup>4</sup> + x<sup>5</sup>",
+                "correct": false
+              }
+            ],
+            "shuffle": true
+          }
+        ]
+      },
+      {
+        "blocks": [
+          {
+            "type": "text",
+            "text": "Khi mã hóa CRC-16 cho bản tin dài 64 bít, kết quả mã hóa có độ dài là bao nhiều:",
+            "align": "left"
+          },
+          {
+            "type": "choice",
+            "options": [
+              {
+                "text": "80",
+                "correct": true
+              },
+              {
+                "text": "16",
+                "correct": false
+              },
+              {
+                "text": "64",
+                "correct": false
+              },
+              {
+                "text": "128",
+                "correct": false
+              }
+            ],
+            "shuffle": true
+          }
+        ]
+      },
+      {
+        "blocks": [
+          {
+            "type": "text",
+            "text": "Khi mã hóa CRC-16 cho bản tin dài 64 bít, cần bao nhiêu xung clk để tính được kết quả CRC:",
+            "align": "left"
+          },
+          {
+            "type": "choice",
+            "options": [
+              {
+                "text": "64",
+                "correct": true
+              },
+              {
+                "text": "80",
+                "correct": false
+              },
+              {
+                "text": "16",
+                "correct": false
+              },
+              {
+                "text": "128",
+                "correct": false
+              }
+            ],
+            "shuffle": true
+          }
+        ]
+      },
+      {
+        "blocks": [
+          {
+            "type": "fill",
+            "text": "Sử dụng mạch tính CRC, tính giá trị CRC của bản tin u=11000000000000000000000000000011 với g(x) = x<sup>16</sup> + x<sup>12</sup> + x<sup>5</sup> + 1, kết quả là {{1}}.",
+            "blanks": [
+              {
+                "answer": "1. 1110001111000001",
+                "kind": "text",
+                "tolerance": 0.0
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "blocks": [
+          {
+            "type": "fill",
+            "text": "Sử dụng mạch tính CRC, tính giá trị CRC của bản tin u=11000011000011 với g(x) = x<sup>16</sup> + x<sup>10</sup> + x<sup>8</sup> + x<sup>7</sup> + x<sup>3</sup> + 1, kết quả là {{1}}.",
+            "blanks": [
+              {
+                "answer": "1010011011101101",
+                "kind": "text",
+                "tolerance": 0.0
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "blocks": [
+          {
+            "type": "fill",
+            "text": "Sử dụng mạch tính CRC, tính giá trị CRC của bản tin u=11000011000011 với g(x) = x<sup>16</sup> + x<sup>10</sup> + x<sup>8</sup> + x<sup>7</sup> + x<sup>3</sup> + 1, kết quả là {{1}}.",
+            "blanks": [
+              {
+                "answer": "1010011011101101",
+                "kind": "text",
+                "tolerance": 0.0
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}
