@@ -6,6 +6,7 @@ use crate::model::*;
 use crate::page::{self, PageState, RenderCtx};
 use crate::storage::DataDir;
 use crate::theme::{self, pt};
+use crate::ui_kit as kit;
 use eframe::egui::{self, Align2, Color32, CornerRadius, FontId, Id, Rect, Sense, Stroke, StrokeKind, Ui, Vec2};
 use std::path::{Path, PathBuf};
 
@@ -46,6 +47,7 @@ pub struct Editor {
     last_push: f64,
     dialog: Dialog,
     status: String,
+    last_saved: String,
     scroll_top: bool,
     clipboard: Option<Block>,
     pending_open: Option<(usize, usize)>,
@@ -75,6 +77,7 @@ impl Editor {
             last_push: 0.0,
             dialog: Dialog::None,
             status: String::new(),
+            last_saved: String::new(),
             scroll_top: true,
             clipboard: None,
             pending_open: None,
@@ -135,7 +138,7 @@ impl Editor {
         }
         save_lesson(l)?;
         self.dirty = false;
-        self.status = format!("Đã lưu lúc {}", chrono::Local::now().format("%H:%M:%S"));
+        self.last_saved = format!("đã lưu lúc {}", chrono::Local::now().format("%H:%M:%S"));
         Ok(())
     }
 
@@ -226,8 +229,14 @@ impl Editor {
         }
         self.shortcuts(&ctx, app);
         self.handle_dropped_files(&ctx);
+        if !self.status.is_empty() {
+            let msg = std::mem::take(&mut self.status);
+            let err = !msg.starts_with("Đã");
+            app.notify(&ctx, msg, err);
+        }
+        ui.spacing_mut().item_spacing = Vec2::new(8.0, 6.0);
         self.toolbar(ui, app);
-        ui.add_space(4.0);
+        ui.add_space(6.0);
         let body = ui.available_rect_before_wrap();
         ui.allocate_rect(body, Sense::hover());
         ui.painter().rect_filled(body, 0.0, theme::ED_BG);
@@ -248,7 +257,7 @@ impl Editor {
             self.dialogs(&ctx, app);
             return;
         }
-        let left_w = 250.0;
+        let left_w = 260.0;
         let right_w = 300.0;
         let left = Rect::from_min_size(body.min, Vec2::new(left_w, body.height()));
         let right = Rect::from_min_max(egui::pos2(body.right() - right_w, body.top()), body.max);
@@ -286,6 +295,9 @@ impl Editor {
         });
         if save {
             self.do_save(ctx, app);
+        }
+        if self.selected.is_some() && !ctx.wants_keyboard_input() && ctx.input(|i| i.key_pressed(egui::Key::Escape)) {
+            self.selected = None;
         }
         if undo && !ctx.wants_keyboard_input() {
             self.undo();
@@ -377,86 +389,96 @@ impl Editor {
 
     fn toolbar(&mut self, ui: &mut Ui, app: &mut App) {
         let ctx = ui.ctx().clone();
-        let (bar, _) = ui.allocate_exact_size(Vec2::new(ui.available_width(), 40.0), Sense::hover());
-        ui.painter().rect_filled(bar, CornerRadius::same(6), Color32::from_rgb(236, 236, 241));
-        let mut c = ui.new_child(egui::UiBuilder::new().max_rect(bar.shrink2(Vec2::new(8.0, 5.0))).layout(egui::Layout::left_to_right(egui::Align::Center)));
+        let (bar, _) = ui.allocate_exact_size(Vec2::new(ui.available_width(), 46.0), Sense::hover());
+        ui.painter().rect_filled(bar, CornerRadius::same(10), theme::ED_PANEL);
+        ui.painter().rect_stroke(bar, CornerRadius::same(10), Stroke::new(1.0_f32, theme::ED_LINE), StrokeKind::Inside);
+        let mut c = ui.new_child(egui::UiBuilder::new().max_rect(bar.shrink2(Vec2::new(10.0, 7.0))).layout(egui::Layout::left_to_right(egui::Align::Center)));
         let ui = &mut c;
-        ui.spacing_mut().item_spacing.x = 6.0;
+        ui.spacing_mut().item_spacing.x = 10.0;
         let has = self.draft.is_some();
-        let save_label = if self.dirty { "Lưu  (Ctrl+S)" } else { "Đã lưu" };
-        if ui.add_enabled(has && self.dirty, primary_button(save_label)).clicked() {
-            self.do_save(&ctx, app);
-        }
-        if ui.add_enabled(!self.undo.is_empty(), egui::Button::new("↶ Hoàn tác")).on_hover_text("Ctrl+Z").clicked() {
-            self.undo();
-        }
-        if ui.add_enabled(!self.redo.is_empty(), egui::Button::new("↷ Làm lại")).on_hover_text("Ctrl+Y").clicked() {
-            self.redo();
-        }
-        ui.separator();
+        kit::group(ui, |ui| {
+            if kit::icon_button(ui, "↶", "Hoàn tác (Ctrl+Z)", !self.undo.is_empty()).clicked() {
+                self.undo();
+            }
+            if kit::icon_button(ui, "↷", "Làm lại (Ctrl+Y)", !self.redo.is_empty()).clicked() {
+                self.redo();
+            }
+        });
         if has {
-            let prev_bank = self.bank;
-            segmented(ui, &mut self.bank, &[(Bank::Practice, "Bài thực hành"), (Bank::Test, "Ngân hàng câu kiểm tra")]);
-            if self.bank != prev_bank {
+            let prev = self.bank;
+            kit::segmented(
+                ui,
+                &mut self.bank,
+                &[
+                    (Bank::Practice, "Bài thực hành", "Các trang học viên đọc và trả lời theo thứ tự"),
+                    (Bank::Test, "Câu kiểm tra", "Ngân hàng câu hỏi; khi kiểm tra phần mềm rút ngẫu nhiên"),
+                ],
+            );
+            if self.bank != prev {
                 self.set_page(0);
                 if self.bank == Bank::Test && self.pages().is_empty() {
                     self.pages_mut().push(question_page());
                 }
             }
-            ui.separator();
-            let label = if self.preview { "◉ Đang xem như học viên" } else { "Xem như học viên" };
-            if ui.selectable_label(self.preview, label).clicked() {
-                self.preview = !self.preview;
-                self.preview_state = PageState::default();
-            }
-        }
-        ui.separator();
-        ui.menu_button("Bài học ▾", |ui| {
-            ui.set_min_width(240.0);
-            if ui.button("+ Bài mới…").clicked() {
-                ui.close_menu();
-                if self.dirty {
-                    self.dialog = Dialog::Unsaved(Pending::NewLesson);
-                } else {
-                    self.dialog = Dialog::NewLesson { title: String::new() };
-                }
-            }
-            if ui.button("Nhập từ file Excel cũ (.xlsm)…").clicked() {
-                ui.close_menu();
-                self.import_excel(app);
-            }
-            ui.separator();
-            if ui.add_enabled(has, egui::Button::new("Nhân bản bài này")).clicked() {
-                ui.close_menu();
-                self.duplicate_lesson(app);
-            }
-            if ui.add_enabled(has && self.lesson_idx > 0, egui::Button::new("Chuyển bài lên trên")).clicked() {
-                ui.close_menu();
-                self.move_lesson(app, -1);
-            }
-            if ui.add_enabled(has && self.lesson_idx + 1 < app.lessons.len(), egui::Button::new("Chuyển bài xuống dưới")).clicked() {
-                ui.close_menu();
-                self.move_lesson(app, 1);
-            }
-            ui.separator();
-            if ui.add_enabled(has, egui::Button::new(egui::RichText::new("Xoá bài này…").color(theme::WRONG))).clicked() {
-                ui.close_menu();
-                self.dialog = Dialog::DeleteLesson;
-            }
-        });
-        if ui.button("Hướng dẫn").clicked() {
-            self.dialog = Dialog::Help;
         }
         ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
-            if ui.button("Đóng soạn bài").clicked() {
+            ui.spacing_mut().item_spacing.x = 8.0;
+            if ui.add(kit::secondary("Xong")).on_hover_text("Đóng trình soạn, quay lại giao diện học").clicked() {
                 if self.dirty {
                     app.modal = Some(crate::dialogs::Modal::UnsavedThen(crate::dialogs::AfterUnsaved::CloseEditor));
                 } else {
                     self.closed = true;
                 }
             }
-            if !self.status.is_empty() {
-                ui.label(egui::RichText::new(&self.status).color(theme::ED_MUTED).size(pt(9.0)));
+            let tip = if self.last_saved.is_empty() { "Lưu bài (Ctrl+S)".to_string() } else { format!("Lưu bài (Ctrl+S) — {}", self.last_saved) };
+            let save = if self.dirty { kit::primary("  Lưu  ") } else { kit::secondary("Đã lưu ✓") };
+            if ui.add_enabled(has && self.dirty, save).on_hover_text(&tip).on_disabled_hover_text(&tip).clicked() {
+                self.do_save(&ctx, app);
+            }
+            ui.add_space(4.0);
+            if kit::icon_button(ui, "?", "Hướng dẫn soạn bài", true).clicked() {
+                self.dialog = Dialog::Help;
+            }
+            ui.menu_button(kit::dd("Bài học"), |ui| {
+                ui.set_min_width(270.0);
+                if kit::menu_entry(ui, "+", "Bài mới", "Tạo bài trống trong panel này") {
+                    ui.close_menu();
+                    self.dialog = if self.dirty { Dialog::Unsaved(Pending::NewLesson) } else { Dialog::NewLesson { title: String::new() } };
+                }
+                if kit::menu_entry(ui, "⇩", "Nhập từ Excel cũ", "Chuyển file .xlsm của phần mềm cũ") {
+                    ui.close_menu();
+                    self.import_excel(app);
+                }
+                if has {
+                    ui.separator();
+                    if kit::menu_entry(ui, "⧉", "Nhân bản bài này", "") {
+                        ui.close_menu();
+                        self.duplicate_lesson(app);
+                    }
+                    if self.lesson_idx > 0 && kit::menu_entry(ui, "▲", "Chuyển bài lên trên", "") {
+                        ui.close_menu();
+                        self.move_lesson(app, -1);
+                    }
+                    if self.lesson_idx + 1 < app.lessons.len() && kit::menu_entry(ui, "▼", "Chuyển bài xuống dưới", "") {
+                        ui.close_menu();
+                        self.move_lesson(app, 1);
+                    }
+                    ui.separator();
+                    if kit::menu_action(ui, "Xoá bài này…", true) {
+                        ui.close_menu();
+                        self.dialog = Dialog::DeleteLesson;
+                    }
+                }
+            })
+            .response
+            .on_hover_text("Tạo, nhập, sắp xếp, xoá bài");
+            if has {
+                let label = if self.preview { "◉  Đang xem thử" } else { "◎  Xem thử" };
+                let b = if self.preview { kit::primary(label) } else { kit::secondary(label) };
+                if ui.add(b).on_hover_text("Làm thử trang này như học viên").clicked() {
+                    self.preview = !self.preview;
+                    self.preview_state = PageState::default();
+                }
             }
         });
     }
@@ -466,22 +488,26 @@ impl Editor {
     fn page_list(&mut self, ui: &mut Ui) {
         let title = if self.bank == Bank::Practice { "Trang" } else { "Câu kiểm tra" };
         ui.horizontal(|ui| {
-            ui.label(egui::RichText::new(format!("{title} ({})", self.pages().len())).font(FontId::new(pt(10.5), theme::bold())));
+            ui.label(egui::RichText::new(title).font(FontId::new(pt(10.5), theme::bold())));
+            ui.label(egui::RichText::new(format!("{}", self.pages().len())).color(theme::ED_MUTED));
             ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
-                ui.menu_button("+ Thêm", |ui| {
-                    ui.set_min_width(200.0);
+                let r = ui.menu_button(egui::RichText::new("+").size(pt(13.0)).strong(), |ui| {
+                    ui.set_min_width(270.0);
                     let at = (self.page + 1).min(self.pages().len());
                     let mut add = None;
-                    if ui.button("Trang trống").clicked() {
+                    if kit::menu_entry(ui, "¶", "Trang trống", "Một đoạn văn để bắt đầu") {
                         add = Some(Page { blocks: vec![Block::new_text()], ..Default::default() });
                     }
-                    if ui.button("Lý thuyết: chữ + ảnh").clicked() {
-                        add = Some(Page { blocks: vec![Block::new_text(), Block::Image { src: String::new(), width: 0.0, align: Align::Center, caption: String::new() }], ..Default::default() });
+                    if kit::menu_entry(ui, "▣", "Lý thuyết", "Đoạn văn kèm hình minh hoạ") {
+                        add = Some(Page {
+                            blocks: vec![Block::new_text(), Block::Image { src: String::new(), width: 0.0, align: Align::Center, caption: String::new() }],
+                            ..Default::default()
+                        });
                     }
-                    if ui.button("Câu hỏi trắc nghiệm").clicked() {
+                    if kit::menu_entry(ui, "◉", "Câu trắc nghiệm", "Câu hỏi và các đáp án lựa chọn") {
                         add = Some(question_page());
                     }
-                    if ui.button("Câu hỏi điền đáp án").clicked() {
+                    if kit::menu_entry(ui, "▭", "Câu điền đáp án", "Học viên gõ kết quả đo/tính") {
                         add = Some(Page { blocks: vec![Block::new_fill()], ..Default::default() });
                     }
                     if let Some(p) = add {
@@ -490,97 +516,86 @@ impl Editor {
                         ui.close_menu();
                     }
                 });
+                r.response.on_hover_text("Thêm trang sau trang đang chọn");
             });
         });
-        ui.add_space(4.0);
+        ui.add_space(6.0);
         let mut action: Option<(&str, usize)> = None;
-        let avail = ui.available_height() - 34.0;
-        egui::ScrollArea::vertical().id_salt("ed_pages").max_height(avail).auto_shrink([false, false]).show(ui, |ui| {
-            ui.spacing_mut().item_spacing.y = 3.0;
+        egui::ScrollArea::vertical().id_salt("ed_pages").auto_shrink([false, false]).show(ui, |ui| {
+            ui.spacing_mut().item_spacing.y = 4.0;
             let n = self.pages().len();
             for i in 0..n {
                 let p = &self.pages()[i];
                 let sel = i == self.page;
-                let summary = p.summary();
+                let summary = p.content_summary();
                 let has_q = p.has_questions();
                 let section = p.section.clone();
-                let imgs = p.blocks.iter().filter(|b| matches!(b, Block::Image { .. })).count();
+                let imgs = p.blocks.iter().any(|b| matches!(b, Block::Image { .. }));
                 let w = ui.available_width();
-                let h = if section.is_some() { 62.0 } else { 46.0 };
+                let h = if section.is_some() { 64.0 } else { 48.0 };
                 let (rect, resp) = ui.allocate_exact_size(Vec2::new(w, h), Sense::click());
                 let fill = if sel {
-                    Color32::from_rgb(222, 236, 255)
+                    Color32::from_rgb(226, 238, 255)
                 } else if resp.hovered() {
-                    Color32::from_rgb(240, 240, 245)
+                    Color32::from_rgb(242, 242, 246)
                 } else {
-                    Color32::WHITE
+                    Color32::TRANSPARENT
                 };
                 ui.painter().rect_filled(rect, CornerRadius::same(8), fill);
-                ui.painter().rect_stroke(rect, CornerRadius::same(8), Stroke::new(1.0_f32, if sel { theme::ED_BLUE } else { theme::ED_LINE }), StrokeKind::Inside);
-                let mut y = rect.top() + 6.0;
+                let mut y = rect.top() + 7.0;
                 if let Some(s) = &section {
-                    let g = ui.painter().layout(format!("§ {s}"), FontId::new(pt(8.5), theme::bold()), theme::ED_BLUE, w - 20.0);
-                    let g = if g.rows.len() > 1 { ui.painter().layout_no_wrap(format!("§ {}", truncate(s, 30)), FontId::new(pt(8.5), theme::bold()), theme::ED_BLUE) } else { g };
-                    ui.painter().galley(egui::pos2(rect.left() + 10.0, y), g, theme::ED_BLUE);
+                    let t = if s.trim().is_empty() { "Mục mới".to_string() } else { truncate(s, 28) };
+                    ui.painter().text(egui::pos2(rect.left() + 34.0, y), Align2::LEFT_TOP, t, FontId::new(pt(8.5), theme::bold()), theme::ED_BLUE);
                     y += 16.0;
                 }
-                ui.painter().text(egui::pos2(rect.left() + 10.0, y), Align2::LEFT_TOP, format!("{}", i + 1), FontId::new(pt(9.0), theme::bold()), theme::ED_MUTED);
+                ui.painter().text(egui::pos2(rect.left() + 18.0, y + 1.0), Align2::CENTER_TOP, format!("{}", i + 1), FontId::new(pt(8.5), theme::bold()), theme::ED_MUTED);
                 let galley = ui.fonts(|f| {
-                    let mut job = egui::text::LayoutJob::simple(summary.clone(), FontId::proportional(pt(9.0)), theme::TEXT, w - 44.0);
+                    let mut job = egui::text::LayoutJob::simple(summary.clone(), FontId::proportional(pt(9.0)), theme::TEXT, w - 64.0);
                     job.wrap.max_rows = 2;
                     f.layout_job(job)
                 });
                 ui.painter().galley(egui::pos2(rect.left() + 34.0, y), galley, theme::TEXT);
-                let mut bx = rect.right() - 8.0;
-                if has_q {
-                    let r = Rect::from_min_size(egui::pos2(bx - 18.0, rect.top() + 4.0), Vec2::new(18.0, 14.0));
-                    ui.painter().rect_filled(r, CornerRadius::same(4), theme::MAGENTA.gamma_multiply(0.15));
-                    ui.painter().text(r.center(), Align2::CENTER_CENTER, "?", FontId::new(pt(8.0), theme::bold()), theme::MAGENTA);
-                    bx -= 22.0;
+                // markers
+                let mut mx = rect.right() - 10.0;
+                for (on, col, tip) in [(has_q, theme::MAGENTA, "?"), (imgs, Color32::from_rgb(30, 142, 62), "▣")] {
+                    if on {
+                        ui.painter().text(egui::pos2(mx, rect.bottom() - 10.0), Align2::RIGHT_CENTER, tip, FontId::new(pt(8.0), theme::bold()), col);
+                        mx -= 14.0;
+                    }
                 }
-                if imgs > 0 {
-                    let r = Rect::from_min_size(egui::pos2(bx - 18.0, rect.top() + 4.0), Vec2::new(18.0, 14.0));
-                    ui.painter().rect_filled(r, CornerRadius::same(4), Color32::from_rgb(30, 142, 62).gamma_multiply(0.15));
-                    ui.painter().text(r.center(), Align2::CENTER_CENTER, "▣", FontId::proportional(pt(7.5)), Color32::from_rgb(30, 142, 62));
-                }
+                let resp = resp.on_hover_text(match (has_q, imgs) {
+                    (true, true) => "Trang có câu hỏi và hình ảnh",
+                    (true, false) => "Trang có câu hỏi",
+                    (false, true) => "Trang có hình ảnh",
+                    _ => "Trang nội dung",
+                });
                 if resp.clicked() {
                     action = Some(("open", i));
                 }
-                resp.context_menu(|ui| {
-                    if ui.button("Nhân bản trang").clicked() {
-                        action = Some(("dup", i));
-                        ui.close_menu();
-                    }
-                    if ui.button("Chuyển lên").clicked() {
-                        action = Some(("up", i));
-                        ui.close_menu();
-                    }
-                    if ui.button("Chuyển xuống").clicked() {
-                        action = Some(("down", i));
-                        ui.close_menu();
-                    }
-                    ui.separator();
-                    if ui.button("Xoá trang…").clicked() {
-                        action = Some(("del", i));
-                        ui.close_menu();
-                    }
-                });
-            }
-        });
-        ui.add_space(4.0);
-        ui.horizontal(|ui| {
-            let n = self.pages().len();
-            if ui.small_button("Nhân bản").on_hover_text("Nhân bản trang đang chọn").clicked() {
-                action = Some(("dup", self.page));
-            }
-            if ui.add_enabled(self.page > 0, egui::Button::new("▲").small()).on_hover_text("Chuyển trang lên").clicked() {
-                action = Some(("up", self.page));
-            }
-            if ui.add_enabled(self.page + 1 < n, egui::Button::new("▼").small()).on_hover_text("Chuyển trang xuống").clicked() {
-                action = Some(("down", self.page));
-            }
-            if ui.add_enabled(n > 0, egui::Button::new(egui::RichText::new("Xoá").color(theme::WRONG)).small()).clicked() {
-                action = Some(("del", self.page));
+                if sel || resp.hovered() {
+                    let mr = Rect::from_min_size(egui::pos2(rect.right() - 30.0, rect.top() + 4.0), Vec2::new(26.0, 22.0));
+                    let mut c = ui.new_child(egui::UiBuilder::new().max_rect(mr).layout(egui::Layout::left_to_right(egui::Align::Center)));
+                    c.visuals_mut().button_frame = false;
+                    kit::more_menu(&mut c, "Thao tác với trang", |ui| {
+                        if kit::menu_action(ui, "Nhân bản trang", false) {
+                            action = Some(("dup", i));
+                            ui.close_menu();
+                        }
+                        if i > 0 && kit::menu_action(ui, "Chuyển lên", false) {
+                            action = Some(("up", i));
+                            ui.close_menu();
+                        }
+                        if i + 1 < n && kit::menu_action(ui, "Chuyển xuống", false) {
+                            action = Some(("down", i));
+                            ui.close_menu();
+                        }
+                        ui.separator();
+                        if kit::menu_action(ui, "Xoá trang…", true) {
+                            action = Some(("del", i));
+                            ui.close_menu();
+                        }
+                    });
+                }
             }
         });
         match action {
@@ -611,9 +626,10 @@ impl Editor {
     fn canvas(&mut self, ui: &mut Ui, app: &mut App) {
         if self.pages().is_empty() {
             ui.vertical_centered(|ui| {
-                ui.add_space(60.0);
+                ui.add_space(80.0);
                 ui.label(egui::RichText::new("Chưa có trang nào").size(pt(13.0)).color(theme::ED_MUTED));
-                if ui.add(primary_button("+ Thêm trang")).clicked() {
+                ui.add_space(8.0);
+                if ui.add(kit::primary("  + Thêm trang  ")).clicked() {
                     let p = if self.bank == Bank::Test { question_page() } else { Page { blocks: vec![Block::new_text()], ..Default::default() } };
                     self.pages_mut().push(p);
                     self.set_page(0);
@@ -632,15 +648,19 @@ impl Editor {
         let panel = app.panel().clone();
         let lesson_dir = self.draft.as_ref().map(|l| l.dir.clone()).unwrap_or_default();
         sa.show(ui, |ui| {
-            egui::Frame::new().inner_margin(egui::Margin { left: 26, right: 26, top: 18, bottom: 40 }).show(ui, |ui| {
+            egui::Frame::new().inner_margin(egui::Margin { left: 28, right: 28, top: 16, bottom: 40 }).show(ui, |ui| {
                 ui.set_width(ui.available_width());
-                // paper
                 let page_no = self.page;
                 let bank = if self.bank == Bank::Test { "Câu kiểm tra" } else { "Trang" };
                 ui.label(egui::RichText::new(format!("{bank} {} / {}", page_no + 1, self.pages().len())).color(theme::ED_MUTED).size(pt(9.0)));
                 ui.add_space(6.0);
+                let paper = egui::Frame::new()
+                    .fill(Color32::WHITE)
+                    .corner_radius(CornerRadius::same(12))
+                    .stroke(Stroke::new(1.0_f32, theme::ED_LINE))
+                    .shadow(egui::Shadow { offset: [0, 2], blur: 12, spread: 0, color: Color32::from_black_alpha(14) });
                 if self.preview {
-                    egui::Frame::new().fill(Color32::WHITE).corner_radius(CornerRadius::same(10)).stroke(Stroke::new(1.0_f32, theme::ED_LINE)).inner_margin(egui::Margin::same(20)).show(ui, |ui| {
+                    paper.inner_margin(egui::Margin::same(20)).show(ui, |ui| {
                         ui.set_width(ui.available_width());
                         let pg = self.pages()[page_no].clone();
                         if self.preview_state.answers.len() != pg.blocks.len() {
@@ -649,13 +669,14 @@ impl Editor {
                         let mut rc = RenderCtx { images: &mut app.images, lesson_dir: &lesson_dir, panel: &panel, hw: Some(&mut app.hw), interactive: true };
                         page::show_page(ui, &mut rc, &pg, &mut self.preview_state);
                         if pg.has_questions() {
-                            ui.add_space(8.0);
+                            ui.add_space(10.0);
                             ui.horizontal(|ui| {
-                                if ui.add(primary_button("Kiểm tra đáp án")).clicked() {
+                                ui.spacing_mut().item_spacing.x = 8.0;
+                                if ui.add(kit::primary("  Kiểm tra đáp án  ")).clicked() {
                                     let ok = self.preview_state.all_correct(&pg);
                                     self.preview_state.hint = Some(if ok { "Chính xác! Học viên sẽ được sang trang sau.".into() } else { "Đáp án sai, hãy kiểm tra lại!".into() });
                                 }
-                                if ui.button("Làm lại").clicked() {
+                                if ui.add(kit::secondary("Làm lại")).clicked() {
                                     self.preview_state = PageState::new(&pg, false);
                                 }
                             });
@@ -663,21 +684,22 @@ impl Editor {
                     });
                     return;
                 }
-                egui::Frame::new().fill(Color32::WHITE).corner_radius(CornerRadius::same(10)).stroke(Stroke::new(1.0_f32, theme::ED_LINE)).inner_margin(egui::Margin { left: 18, right: 18, top: 14, bottom: 14 }).show(ui, |ui| {
+                paper.inner_margin(egui::Margin { left: 18, right: 18, top: 14, bottom: 14 }).show(ui, |ui| {
                     ui.set_width(ui.available_width());
                     let n = self.pages()[page_no].blocks.len();
                     let mut op: Option<BlockOp> = None;
                     if n == 0 {
-                        ui.label(egui::RichText::new("Trang trống — thêm khối nội dung ở bên dưới.").color(theme::ED_MUTED));
+                        ui.add_space(10.0);
+                        ui.label(egui::RichText::new("Trang trống — bấm \"Thêm khối\" để bắt đầu.").color(theme::ED_MUTED));
                     }
                     for i in 0..n {
-                        if let Some(o) = insert_bar(ui, i) {
+                        if let Some(o) = insert_bar(ui, i, self.clipboard.as_ref()) {
                             op = Some(o);
                         }
                         let selected = self.selected == Some(i);
                         let mut block = self.pages()[page_no].blocks[i].clone();
                         let before = block.clone();
-                        let resp = self.block_frame(ui, i, selected, &mut block, &panel, &lesson_dir, app, &mut op);
+                        let resp = self.block_frame(ui, i, n, selected, &mut block, &panel, &lesson_dir, app, &mut op);
                         if block != before {
                             self.pages_mut()[page_no].blocks[i] = block;
                         }
@@ -685,23 +707,15 @@ impl Editor {
                             self.selected = Some(i);
                         }
                     }
-                    if let Some(o) = insert_bar(ui, n) {
-                        op = Some(o);
-                    }
-                    ui.add_space(10.0);
-                    ui.separator();
-                    ui.label(egui::RichText::new("Thêm khối nội dung").color(theme::ED_MUTED).size(pt(9.0)));
-                    ui.horizontal_wrapped(|ui| {
-                        for (label, make) in block_palette() {
-                            if ui.button(label).clicked() {
-                                op = Some(BlockOp::Insert(n, make()));
+                    ui.add_space(12.0);
+                    ui.vertical_centered(|ui| {
+                        let r = ui.menu_button(kit::dd_styled("+  Thêm khối", theme::ED_BLUE, true), |ui| {
+                            if let Some(b) = block_menu(ui, self.clipboard.as_ref()) {
+                                op = Some(BlockOp::Insert(n, b));
+                                ui.close_menu();
                             }
-                        }
-                        if let Some(b) = &self.clipboard {
-                            if ui.button("Dán khối").clicked() {
-                                op = Some(BlockOp::Insert(n, b.clone()));
-                            }
-                        }
+                        });
+                        r.response.on_hover_text("Thêm nội dung vào cuối trang");
                     });
                     if let Some(o) = op {
                         self.apply_op(o, app);
@@ -742,7 +756,7 @@ impl Editor {
             }
             BlockOp::Copy(i) if i < len => {
                 self.clipboard = Some(self.pages()[page].blocks[i].clone());
-                self.status = "Đã sao chép khối — có thể dán ở trang khác".into();
+                self.status = "Đã sao chép khối — mở trang khác rồi chọn \"Dán khối\" trong menu Thêm khối".into();
             }
             BlockOp::PickImage(i) => self.pick_image_for(i, app),
             BlockOp::PasteImage(i) => match self.paste_image() {
@@ -777,6 +791,7 @@ impl Editor {
         &mut self,
         ui: &mut Ui,
         i: usize,
+        n: usize,
         selected: bool,
         block: &mut Block,
         panel: &PanelDef,
@@ -786,7 +801,7 @@ impl Editor {
     ) -> bool {
         let id = Id::new(("blk", self.page, i, self.bank == Bank::Test));
         if !selected {
-            let inner = egui::Frame::new().inner_margin(egui::Margin::same(6)).show(ui, |ui| {
+            let inner = egui::Frame::new().inner_margin(egui::Margin::same(8)).show(ui, |ui| {
                 ui.set_width(ui.available_width());
                 let mut rc = RenderCtx { images: &mut app.images, lesson_dir, panel, hw: None, interactive: false };
                 preview_block(ui, &mut rc, block);
@@ -794,50 +809,76 @@ impl Editor {
             let rect = inner.response.rect;
             let resp = ui.interact(rect, id, Sense::click());
             if resp.hovered() {
-                ui.painter().rect_stroke(rect, CornerRadius::same(6), Stroke::new(1.0_f32, Color32::from_rgb(170, 200, 250)), StrokeKind::Inside);
-                ui.painter().text(rect.right_top() + Vec2::new(-6.0, 4.0), Align2::RIGHT_TOP, block.kind_label(), FontId::proportional(pt(8.0)), theme::ED_BLUE);
+                ui.painter().rect_stroke(rect, CornerRadius::same(8), Stroke::new(1.0_f32, Color32::from_rgb(170, 200, 250)), StrokeKind::Inside);
+                let t = format!("{} · bấm để sửa", block.kind_label());
+                let g = ui.painter().layout_no_wrap(t, FontId::proportional(pt(8.0)), Color32::WHITE);
+                let tag = Rect::from_min_size(egui::pos2(rect.right() - g.size().x - 14.0, rect.top() - 9.0), g.size() + Vec2::new(10.0, 4.0));
+                ui.painter().rect_filled(tag, CornerRadius::same(5), theme::ED_BLUE);
+                ui.painter().galley(tag.min + Vec2::new(5.0, 2.0), g, Color32::WHITE);
             }
             return resp.on_hover_cursor(egui::CursorIcon::PointingHand).clicked();
         }
         let frame = egui::Frame::new()
-            .fill(Color32::from_rgb(250, 252, 255))
+            .fill(Color32::from_rgb(250, 251, 253))
             .stroke(Stroke::new(1.5_f32, theme::ED_BLUE))
-            .corner_radius(CornerRadius::same(8))
-            .inner_margin(egui::Margin::same(10));
+            .corner_radius(CornerRadius::same(10))
+            .inner_margin(egui::Margin { left: 12, right: 8, top: 6, bottom: 12 });
         frame.show(ui, |ui| {
             ui.set_width(ui.available_width());
             ui.horizontal(|ui| {
-                theme::pill(ui, block.kind_label(), theme::ED_BLUE);
+                ui.label(egui::RichText::new(block.kind_label()).font(FontId::new(pt(9.5), theme::bold())).color(theme::ED_BLUE));
                 ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
-                    if ui.small_button(egui::RichText::new("Xoá").color(theme::WRONG)).clicked() {
-                        *op = Some(BlockOp::Delete(i));
-                    }
-                    if ui.small_button("Sao chép").on_hover_text("Sao chép để dán sang trang khác").clicked() {
-                        *op = Some(BlockOp::Copy(i));
-                    }
-                    if ui.small_button("Nhân bản").clicked() {
-                        *op = Some(BlockOp::Duplicate(i));
-                    }
-                    if ui.small_button("▼").on_hover_text("Chuyển xuống").clicked() {
-                        *op = Some(BlockOp::Move(i, 1));
-                    }
-                    if ui.small_button("▲").on_hover_text("Chuyển lên").clicked() {
-                        *op = Some(BlockOp::Move(i, -1));
-                    }
-                    if ui.small_button("Xong").on_hover_text("Bỏ chọn khối").clicked() {
+                    ui.spacing_mut().item_spacing.x = 4.0;
+                    if kit::icon_button(ui, "✕", "Bỏ chọn (Esc)", true).clicked() {
                         self.selected = None;
                     }
+                    ui.visuals_mut().button_frame = false;
+                    kit::more_menu(ui, "Thêm thao tác", |ui| {
+                        if kit::menu_action(ui, "Nhân bản khối", false) {
+                            *op = Some(BlockOp::Duplicate(i));
+                            ui.close_menu();
+                        }
+                        if kit::menu_action(ui, "Sao chép để dán sang trang khác", false) {
+                            *op = Some(BlockOp::Copy(i));
+                            ui.close_menu();
+                        }
+                        ui.separator();
+                        if kit::menu_action(ui, "Xoá khối", true) {
+                            *op = Some(BlockOp::Delete(i));
+                            ui.close_menu();
+                        }
+                    });
+                    kit::group(ui, |ui| {
+                        if kit::icon_button(ui, "▼", "Chuyển xuống", i + 1 < n).clicked() {
+                            *op = Some(BlockOp::Move(i, 1));
+                        }
+                        if kit::icon_button(ui, "▲", "Chuyển lên", i > 0).clicked() {
+                            *op = Some(BlockOp::Move(i, -1));
+                        }
+                    });
                 });
             });
-            ui.add_space(6.0);
+            ui.add_space(4.0);
+            ui.spacing_mut().item_spacing = Vec2::new(8.0, 8.0);
             block_editor(ui, id, block, panel, i, op);
-            ui.add_space(8.0);
-            ui.label(egui::RichText::new("Xem trước").size(pt(8.5)).color(theme::ED_MUTED));
-            egui::Frame::new().fill(Color32::WHITE).stroke(Stroke::new(1.0_f32, theme::ED_LINE)).corner_radius(CornerRadius::same(6)).inner_margin(egui::Margin::same(8)).show(ui, |ui| {
-                ui.set_width(ui.available_width());
-                let mut rc = RenderCtx { images: &mut app.images, lesson_dir, panel, hw: None, interactive: false };
-                preview_block(ui, &mut rc, block);
-            });
+            let pv_id = Id::new("ed_preview_open");
+            let mut open = ui.data(|d| d.get_temp::<bool>(pv_id).unwrap_or(true));
+            if !matches!(block, Block::Divider) {
+                ui.add_space(2.0);
+                let arrow = if open { "▼  Xem trước" } else { "▶  Xem trước" };
+                let r = ui.add(egui::Label::new(egui::RichText::new(arrow).size(pt(8.5)).color(theme::ED_MUTED)).sense(Sense::click()));
+                if r.on_hover_text("Ẩn/hiện bản xem trước").on_hover_cursor(egui::CursorIcon::PointingHand).clicked() {
+                    open = !open;
+                    ui.data_mut(|d| d.insert_temp(pv_id, open));
+                }
+            }
+            if open && !matches!(block, Block::Divider) {
+                egui::Frame::new().fill(Color32::WHITE).stroke(Stroke::new(1.0_f32, theme::ED_LINE)).corner_radius(CornerRadius::same(8)).inner_margin(egui::Margin::same(10)).show(ui, |ui| {
+                    ui.set_width(ui.available_width());
+                    let mut rc = RenderCtx { images: &mut app.images, lesson_dir, panel, hw: None, interactive: false };
+                    preview_block(ui, &mut rc, block);
+                });
+            }
         });
         false
     }
@@ -847,56 +888,63 @@ impl Editor {
     fn inspector(&mut self, ui: &mut Ui, app: &mut App) {
         egui::ScrollArea::vertical().id_salt("ed_inspector").auto_shrink([false, false]).show(ui, |ui| {
             ui.set_width(ui.available_width());
+            ui.spacing_mut().item_spacing.y = 6.0;
             let panel = app.panel().clone();
             let page_no = self.page;
             let bank = self.bank;
-            heading(ui, "Bài học");
+            kit::section(ui, "Bài học");
             if let Some(l) = self.draft.as_mut() {
-                ui.label("Tên bài");
-                ui.add(egui::TextEdit::singleline(&mut l.title).desired_width(f32::INFINITY));
-                ui.add_space(4.0);
+                kit::label(ui, "Tên bài");
+                ui.add(egui::TextEdit::singleline(&mut l.title).desired_width(f32::INFINITY).margin(Vec2::new(8.0, 6.0)));
                 let n_img = l.pages.iter().flat_map(|p| &p.blocks).filter(|b| matches!(b, Block::Image { .. })).count();
                 let n_q = l.pages.iter().filter(|p| p.has_questions()).count();
-                ui.label(egui::RichText::new(format!("{} trang · {} trang có câu hỏi · {} ảnh · {} câu kiểm tra", l.pages.len(), n_q, n_img, l.test.questions.len())).color(theme::ED_MUTED).size(pt(8.5)));
+                ui.label(egui::RichText::new(format!("{} trang · {} câu hỏi · {} ảnh · {} câu kiểm tra", l.pages.len(), n_q, n_img, l.test.questions.len())).color(theme::ED_MUTED).size(pt(8.5)));
                 ui.add_space(4.0);
                 ui.horizontal(|ui| {
-                    ui.label("Số câu khi kiểm tra");
-                    ui.add(egui::DragValue::new(&mut l.test.pick).range(0..=200));
+                    kit::label(ui, "Số câu khi kiểm tra");
+                    kit::help(ui, &format!("Số câu rút ngẫu nhiên từ ngân hàng khi học viên làm bài kiểm tra.\n0 = theo cài đặt của panel ({} câu).", panel.max_test_questions));
+                    ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
+                        ui.add(egui::DragValue::new(&mut l.test.pick).range(0..=200).custom_formatter(|v, _| if v == 0.0 { "Mặc định".into() } else { format!("{v}") }));
+                    });
                 });
-                ui.label(egui::RichText::new(format!("0 = theo panel ({} câu). Câu hỏi được rút ngẫu nhiên.", panel.max_test_questions)).color(theme::ED_MUTED).size(pt(8.5)));
             }
             if self.draft.is_none() || self.pages().is_empty() {
                 return;
             }
-            ui.add_space(10.0);
-            heading(ui, if bank == Bank::Practice { "Trang đang chọn" } else { "Câu kiểm tra đang chọn" });
+            ui.add_space(8.0);
+            ui.separator();
+            kit::section(ui, if bank == Bank::Practice { "Trang đang chọn" } else { "Câu kiểm tra đang chọn" });
             let page = &mut self.pages_mut()[page_no];
             if bank == Bank::Practice {
-                let mut is_section = page.section.is_some();
-                if ui.checkbox(&mut is_section, "Bắt đầu một mục mới").on_hover_text("Mục được liệt kê dưới tên bài ở cột trái").changed() {
-                    page.section = if is_section { Some(String::new()) } else { None };
-                }
+                ui.horizontal(|ui| {
+                    let mut is_section = page.section.is_some();
+                    if ui.checkbox(&mut is_section, "Bắt đầu mục mới").changed() {
+                        page.section = if is_section { Some(String::new()) } else { None };
+                    }
+                    kit::help(ui, "Trang được liệt kê như một mục con dưới tên bài ở cột trái, học viên bấm vào để mở nhanh.");
+                });
                 if let Some(s) = page.section.as_mut() {
-                    ui.add(egui::TextEdit::singleline(s).hint_text("VD: 1.2. Tạo tín hiệu PAM").desired_width(f32::INFINITY));
+                    ui.add(egui::TextEdit::singleline(s).hint_text("Tên mục, VD: 1.2. Tạo tín hiệu PAM").desired_width(f32::INFINITY).margin(Vec2::new(8.0, 6.0)));
                 }
-                ui.add_space(8.0);
-                ui.label(egui::RichText::new("Khi mở trang, tự đặt khóa").strong());
-                ui.label(egui::RichText::new("Phần mềm gửi lệnh xuống panel khi học viên mở trang này.").color(theme::ED_MUTED).size(pt(8.5)));
+                ui.add_space(6.0);
+                ui.horizontal(|ui| {
+                    kit::label(ui, "Tự đặt khóa khi mở trang");
+                    kit::help(ui, "Khi học viên mở trang này, phần mềm tự gửi lệnh bật/tắt các khóa đã chọn xuống panel.");
+                });
                 let switches: Vec<SwitchDef> = panel.all_switches().into_iter().cloned().collect();
                 let mut remove = None;
                 for (k, a) in page.on_enter.iter_mut().enumerate() {
                     ui.horizontal(|ui| {
                         egui::ComboBox::from_id_salt(("act", k))
-                            .width(120.0)
+                            .width(110.0)
                             .selected_text(switches.iter().find(|s| s.id == a.id).map(|s| s.label.clone()).unwrap_or_else(|| a.id.clone()))
                             .show_ui(ui, |ui| {
                                 for s in &switches {
                                     ui.selectable_value(&mut a.id, s.id.clone(), &s.label);
                                 }
                             });
-                        ui.selectable_value(&mut a.on, true, "Bật");
-                        ui.selectable_value(&mut a.on, false, "Tắt");
-                        if ui.small_button("✕").clicked() {
+                        kit::segmented(ui, &mut a.on, &[(true, "Bật", ""), (false, "Tắt", "")]);
+                        if kit::icon_button(ui, "✕", "Bỏ", true).clicked() {
                             remove = Some(k);
                         }
                     });
@@ -904,32 +952,18 @@ impl Editor {
                 if let Some(k) = remove {
                     page.on_enter.remove(k);
                 }
-                if !switches.is_empty() && ui.small_button("+ Thêm khóa").clicked() {
-                    page.on_enter.push(ControlAction { id: switches[0].id.clone(), on: true });
-                }
                 if switches.is_empty() {
                     ui.label(egui::RichText::new("Panel chưa khai báo khóa (Cài đặt → Panel và điều khiển khóa).").color(theme::ED_MUTED).size(pt(8.5)));
+                } else if ui.add(kit::secondary("+ Thêm khóa")).clicked() {
+                    page.on_enter.push(ControlAction { id: switches[0].id.clone(), on: true });
                 }
             }
-            ui.add_space(8.0);
-            ui.label(egui::RichText::new("Ghi chú cho giáo viên").strong());
-            ui.add(egui::TextEdit::multiline(&mut page.notes).desired_rows(3).desired_width(f32::INFINITY).hint_text("Không hiển thị cho học viên"));
-            ui.add_space(10.0);
-            heading(ui, "Định dạng chữ nhanh");
-            for (code, what) in [
-                ("<b>đậm</b>", "chữ đậm"),
-                ("<i>nghiêng</i>", "chữ nghiêng"),
-                ("x<sup>2</sup>  hoặc x<h>2</>", "chỉ số trên"),
-                ("u<sub>k</sub>  hoặc u<l>k</>", "chỉ số dưới"),
-                ("<color=red>…</color>", "màu chữ"),
-                ("<mark>…</mark>", "tô nền vàng"),
-                ("<m>\\frac{a}{b}</m>", "công thức trong dòng"),
-            ] {
-                ui.horizontal_wrapped(|ui| {
-                    ui.label(egui::RichText::new(code).monospace().size(pt(8.5)));
-                    ui.label(egui::RichText::new(what).color(theme::ED_MUTED).size(pt(8.5)));
-                });
-            }
+            ui.add_space(6.0);
+            ui.horizontal(|ui| {
+                kit::label(ui, "Ghi chú giáo viên");
+                kit::help(ui, "Chỉ giáo viên thấy trong trình soạn, không hiển thị cho học viên.");
+            });
+            ui.add(egui::TextEdit::multiline(&mut page.notes).desired_rows(3).desired_width(f32::INFINITY).margin(Vec2::new(8.0, 6.0)));
         });
     }
 
@@ -1190,9 +1224,10 @@ impl Editor {
                     ui.set_width(640.0);
                     ui.heading("Hướng dẫn soạn bài");
                     ui.add_space(6.0);
-                    for t in HELP {
-                        ui.label(*t);
-                        ui.add_space(3.0);
+                    for (title, text) in HELP {
+                        ui.label(egui::RichText::new(*title).strong());
+                        ui.label(egui::RichText::new(*text).color(Color32::from_gray(70)));
+                        ui.add_space(6.0);
                     }
                     ui.add_space(8.0);
                     ui.button("Đã hiểu").clicked()
@@ -1210,16 +1245,14 @@ impl Editor {
     }
 }
 
-const HELP: &[&str] = &[
-    "• Mỗi bài gồm nhiều trang; mỗi trang gồm các khối: đoạn văn, tiêu đề, hình ảnh, công thức, bảng, hộp ghi chú, câu hỏi trắc nghiệm, câu hỏi điền đáp án, điều khiển khóa.",
-    "• Bấm vào một khối để sửa; dùng ▲ ▼ để đổi thứ tự; di chuột giữa hai khối để chèn khối mới.",
-    "• Định dạng chữ: chọn chữ rồi bấm B / I / U / x² / x₂ / màu. Công thức trong dòng: <m>x^2</m>.",
-    "• Ảnh: bấm Chọn ảnh, dán từ clipboard (Ctrl+C ảnh ở chỗ khác rồi bấm Dán ảnh), hoặc kéo thả file ảnh vào cửa sổ.",
-    "• Câu hỏi trên trang Thực hành: học viên phải trả lời đúng mới sang được trang sau. Gợi ý khi chọn sai hiển thị ở thanh màu cam.",
-    "• Ngân hàng câu kiểm tra: khi làm bài kiểm tra, phần mềm rút ngẫu nhiên số câu đã đặt.",
-    "• \"Bắt đầu một mục mới\" để trang xuất hiện như một mục con dưới tên bài ở cột trái.",
-    "• \"Khi mở trang, tự đặt khóa\": phần mềm tự gửi lệnh bật/tắt khóa xuống panel khi học viên mở trang.",
-    "• Ctrl+S lưu, Ctrl+Z hoàn tác, Ctrl+Y làm lại, PageUp/PageDown chuyển trang. Mỗi lần lưu, bản cũ được giữ trong thư mục backups.",
+const HELP: &[(&str, &str)] = &[
+    ("Trang và khối", "Mỗi bài gồm nhiều trang, mỗi trang gồm các khối nội dung. Bấm vào khối để sửa; di chuột vào khe giữa hai khối rồi bấm + để chèn."),
+    ("Định dạng chữ", "Bôi đen chữ rồi bấm B, I, U, x², x₂, màu. Có thể gõ trực tiếp thẻ: <b>đậm</b>, x<sup>2</sup>, u<sub>k</sub>, <color=red>…</color>, công thức trong dòng <m>\\frac{a}{b}</m>."),
+    ("Hình ảnh", "Chọn file, dán ảnh vừa chụp từ clipboard, hoặc kéo thả file ảnh vào cửa sổ."),
+    ("Câu hỏi", "Ở bài thực hành, học viên phải trả lời đúng mới sang được trang sau. Gợi ý của đáp án sai hiện ở thanh màu cam."),
+    ("Kiểm tra", "Chuyển sang \"Câu kiểm tra\" để soạn ngân hàng câu hỏi; khi kiểm tra phần mềm rút ngẫu nhiên."),
+    ("Khóa", "Khối \"Điều khiển khóa\" đặt công tắc ngay trong trang; \"Tự đặt khóa khi mở trang\" ở cột phải gửi lệnh tự động."),
+    ("Phím tắt", "Ctrl+S lưu · Ctrl+Z hoàn tác · Ctrl+Y làm lại · Esc bỏ chọn khối · PageUp/PageDown chuyển trang. Mỗi lần lưu, bản cũ được giữ trong thư mục backups."),
 ];
 
 enum BlockOp {
@@ -1236,43 +1269,72 @@ fn question_page() -> Page {
     Page { blocks: vec![Block::Text { text: "Nội dung câu hỏi…".into(), align: Align::Left, size: None }, Block::new_choice()], ..Default::default() }
 }
 
-type Maker = fn() -> Block;
-
-fn block_palette() -> Vec<(&'static str, Maker)> {
-    vec![
-        ("¶ Đoạn văn", Block::new_text as Maker),
-        ("H Tiêu đề", Block::new_heading),
-        ("▣ Hình ảnh", || Block::Image { src: String::new(), width: 0.0, align: Align::Center, caption: String::new() }),
-        ("∑ Công thức", Block::new_math),
-        ("▦ Bảng", Block::new_table),
-        ("ℹ Hộp ghi chú", Block::new_callout),
-        ("◉ Trắc nghiệm", Block::new_choice),
-        ("▭ Điền đáp án", Block::new_fill),
-        ("⏻ Điều khiển khóa", || Block::Controls { ids: vec![], caption: String::new() }),
-        ("— Đường kẻ", || Block::Divider),
-    ]
+/// Dropdown listing every block type with a short description. Returns the new block.
+fn block_menu(ui: &mut Ui, clipboard: Option<&Block>) -> Option<Block> {
+    ui.set_min_width(290.0);
+    let mut out = None;
+    ui.label(egui::RichText::new("NỘI DUNG").font(FontId::new(pt(7.5), theme::bold())).color(theme::ED_MUTED));
+    if kit::menu_entry(ui, "¶", "Đoạn văn", "Chữ có định dạng, công thức trong dòng") {
+        out = Some(Block::new_text());
+    }
+    if kit::menu_entry(ui, "H", "Tiêu đề", "Tên phần, tên mục") {
+        out = Some(Block::new_heading());
+    }
+    if kit::menu_entry(ui, "▣", "Hình ảnh", "Chọn file, dán hoặc kéo thả") {
+        out = Some(Block::Image { src: String::new(), width: 0.0, align: Align::Center, caption: String::new() });
+    }
+    if kit::menu_entry(ui, "∑", "Công thức", "Công thức toán trên dòng riêng") {
+        out = Some(Block::new_math());
+    }
+    if kit::menu_entry(ui, "▦", "Bảng", "Bảng giá trị, bảng tra") {
+        out = Some(Block::new_table());
+    }
+    if kit::menu_entry(ui, "ℹ", "Hộp ghi chú", "Thông tin, mẹo, cảnh báo") {
+        out = Some(Block::new_callout());
+    }
+    ui.separator();
+    ui.label(egui::RichText::new("CÂU HỎI").font(FontId::new(pt(7.5), theme::bold())).color(theme::ED_MUTED));
+    if kit::menu_entry(ui, "◉", "Trắc nghiệm", "Chọn một đáp án đúng") {
+        out = Some(Block::new_choice());
+    }
+    if kit::menu_entry(ui, "▭", "Điền đáp án", "Học viên gõ chữ hoặc số") {
+        out = Some(Block::new_fill());
+    }
+    ui.separator();
+    ui.label(egui::RichText::new("KHÁC").font(FontId::new(pt(7.5), theme::bold())).color(theme::ED_MUTED));
+    if kit::menu_entry(ui, "⏻", "Điều khiển khóa", "Công tắc gửi lệnh xuống panel") {
+        out = Some(Block::Controls { ids: vec![], caption: String::new() });
+    }
+    if kit::menu_entry(ui, "—", "Đường kẻ", "Phân cách nội dung") {
+        out = Some(Block::Divider);
+    }
+    if let Some(b) = clipboard {
+        ui.separator();
+        if kit::menu_entry(ui, "⎘", "Dán khối đã sao chép", b.kind_label()) {
+            out = Some(b.clone());
+        }
+    }
+    out
 }
 
-fn insert_bar(ui: &mut Ui, at: usize) -> Option<BlockOp> {
-    let (rect, resp) = ui.allocate_exact_size(Vec2::new(ui.available_width(), 10.0), Sense::click());
+fn insert_bar(ui: &mut Ui, at: usize, clipboard: Option<&Block>) -> Option<BlockOp> {
+    let (rect, resp) = ui.allocate_exact_size(Vec2::new(ui.available_width(), 12.0), Sense::click());
     let mut out = None;
     let open_id = Id::new(("ins_menu", at));
-    let hovered = resp.hovered() || ui.memory(|m| m.is_popup_open(open_id));
-    if hovered {
-        ui.painter().line_segment([rect.left_center(), rect.right_center()], Stroke::new(1.5_f32, theme::ED_BLUE));
+    let open = ui.memory(|m| m.is_popup_open(open_id));
+    if resp.hovered() || open {
         let c = rect.center();
-        ui.painter().circle_filled(c, 8.0, theme::ED_BLUE);
+        ui.painter().line_segment([egui::pos2(rect.left() + 8.0, c.y), egui::pos2(rect.right() - 8.0, c.y)], Stroke::new(1.0_f32, theme::ED_BLUE.gamma_multiply(0.6)));
+        ui.painter().circle_filled(c, 9.0, theme::ED_BLUE);
         ui.painter().text(c, Align2::CENTER_CENTER, "+", FontId::new(pt(10.0), theme::bold()), Color32::WHITE);
     }
+    let resp = resp.on_hover_text("Chèn khối vào đây");
     if resp.clicked() {
         ui.memory_mut(|m| m.toggle_popup(open_id));
     }
     egui::popup::popup_below_widget(ui, open_id, &resp, egui::PopupCloseBehavior::CloseOnClick, |ui| {
-        ui.set_min_width(180.0);
-        for (label, make) in block_palette() {
-            if ui.button(label).clicked() {
-                out = Some(BlockOp::Insert(at, make()));
-            }
+        if let Some(b) = block_menu(ui, clipboard) {
+            out = Some(BlockOp::Insert(at, b));
         }
     });
     out
@@ -1296,10 +1358,13 @@ fn preview_block(ui: &mut Ui, rc: &mut RenderCtx, b: &Block) {
             page::show_answer_card(ui, rc, 0, b, &mut st);
         }
         Block::Image { src, .. } if src.is_empty() => {
-            ui.label(egui::RichText::new("(chưa chọn ảnh)").color(theme::ED_MUTED));
+            ui.label(egui::RichText::new("Chưa có ảnh").color(theme::ED_MUTED));
         }
         Block::Text { text, .. } if text.trim().is_empty() => {
-            ui.label(egui::RichText::new("(đoạn văn trống — bấm để nhập nội dung)").color(theme::ED_MUTED));
+            ui.label(egui::RichText::new("Đoạn văn trống — bấm để nhập nội dung").color(theme::ED_MUTED));
+        }
+        Block::Controls { ids, .. } if ids.is_empty() => {
+            ui.label(egui::RichText::new("Chưa chọn khóa nào").color(theme::ED_MUTED));
         }
         _ => page::show_content_block(ui, rc, b),
     }
@@ -1307,40 +1372,12 @@ fn preview_block(ui: &mut Ui, rc: &mut RenderCtx, b: &Block) {
 
 // ---------------------------------------------------------------- block editors
 
-fn heading(ui: &mut Ui, t: &str) {
-    ui.label(egui::RichText::new(t).font(FontId::new(pt(10.5), theme::bold())).color(Color32::from_gray(40)));
-    ui.add_space(3.0);
-}
-
 pub fn primary_button(t: &str) -> egui::Button<'static> {
-    egui::Button::new(egui::RichText::new(t.to_string()).color(Color32::WHITE).strong()).fill(theme::ED_BLUE).corner_radius(CornerRadius::same(8))
+    kit::primary(&format!("  {t}  "))
 }
 
-fn segmented<T: PartialEq + Copy>(ui: &mut Ui, value: &mut T, options: &[(T, &str)]) {
-    egui::Frame::new().fill(Color32::from_rgb(226, 226, 232)).corner_radius(CornerRadius::same(8)).inner_margin(egui::Margin::same(2)).show(ui, |ui| {
-        ui.spacing_mut().item_spacing.x = 2.0;
-        ui.horizontal(|ui| {
-            for (v, label) in options {
-                let sel = *value == *v;
-                let b = egui::Button::new(egui::RichText::new(*label).color(if sel { Color32::BLACK } else { Color32::from_gray(70) }))
-                    .fill(if sel { Color32::WHITE } else { Color32::TRANSPARENT })
-                    .stroke(Stroke::NONE)
-                    .corner_radius(CornerRadius::same(6));
-                if ui.add(b).clicked() {
-                    *value = *v;
-                }
-            }
-        });
-    });
-}
-
-fn align_picker(ui: &mut Ui, a: &mut Align, justify: bool) {
-    let mut opts = vec![(Align::Left, "Trái"), (Align::Center, "Giữa"), (Align::Right, "Phải")];
-    if justify {
-        opts.push((Align::Justify, "Đều"));
-    }
-    segmented(ui, a, &opts);
-}
+const ALIGN3: [(Align, &str); 3] = [(Align::Left, "Trái"), (Align::Center, "Giữa"), (Align::Right, "Phải")];
+const ALIGN4: [(Align, &str); 4] = [(Align::Left, "Trái"), (Align::Center, "Giữa"), (Align::Right, "Phải"), (Align::Justify, "Đều hai bên")];
 
 /// Selection (char indices) of a text edit, remembered across frames.
 fn get_sel(ui: &Ui, id: Id) -> Option<(usize, usize)> {
@@ -1363,6 +1400,16 @@ fn wrap_sel(text: &mut String, sel: Option<(usize, usize)>, open: &str, close: &
     (start, start + inner.chars().count())
 }
 
+fn insert_at(text: &mut String, sel: Option<(usize, usize)>, snippet: &str) -> (usize, usize) {
+    let n = text.chars().count();
+    let (s, e) = sel.map(|(a, b)| (a.min(b).min(n), a.max(b).min(n))).unwrap_or((n, n));
+    let bs = char_to_byte(text, s);
+    let be = char_to_byte(text, e);
+    text.replace_range(bs..be, snippet);
+    let p = s + snippet.chars().count();
+    (p, p)
+}
+
 fn set_cursor(ui: &Ui, id: Id, s: usize, e: usize) {
     if let Some(mut st) = egui::TextEdit::load_state(ui.ctx(), id) {
         st.cursor.set_char_range(Some(egui::text::CCursorRange::two(egui::text::CCursor::new(s), egui::text::CCursor::new(e))));
@@ -1371,57 +1418,88 @@ fn set_cursor(ui: &Ui, id: Id, s: usize, e: usize) {
     ui.memory_mut(|m| m.request_focus(id));
 }
 
-/// Markup text area with a formatting toolbar.
-fn markup_editor(ui: &mut Ui, id: Id, text: &mut String, rows: usize, extra: impl FnOnce(&mut Ui, &mut String, Option<(usize, usize)>) -> Option<(usize, usize)>) {
-    let sel = get_sel(ui, id);
-    let mut new_sel: Option<(usize, usize)> = None;
-    ui.horizontal_wrapped(|ui| {
-        ui.spacing_mut().item_spacing.x = 3.0;
-        let tb = |ui: &mut Ui, label: egui::RichText, tip: &str| ui.add(egui::Button::new(label).min_size(Vec2::new(28.0, 24.0))).on_hover_text(tip).clicked();
-        if tb(ui, egui::RichText::new("B").strong(), "In đậm") {
-            new_sel = Some(wrap_sel(text, sel, "<b>", "</b>", "chữ đậm"));
-        }
-        if tb(ui, egui::RichText::new("I").italics(), "In nghiêng") {
-            new_sel = Some(wrap_sel(text, sel, "<i>", "</i>", "chữ nghiêng"));
-        }
-        if tb(ui, egui::RichText::new("U").underline(), "Gạch chân") {
-            new_sel = Some(wrap_sel(text, sel, "<u>", "</u>", "gạch chân"));
-        }
-        if tb(ui, egui::RichText::new("x²"), "Chỉ số trên") {
-            new_sel = Some(wrap_sel(text, sel, "<sup>", "</sup>", "2"));
-        }
-        if tb(ui, egui::RichText::new("x₂"), "Chỉ số dưới") {
-            new_sel = Some(wrap_sel(text, sel, "<sub>", "</sub>", "i"));
-        }
-        ui.menu_button(egui::RichText::new("A ▾").color(Color32::from_rgb(208, 31, 31)).strong(), |ui| {
-            for (name, label) in [("red", "Đỏ"), ("blue", "Xanh dương"), ("green", "Xanh lá"), ("orange", "Cam"), ("purple", "Tím"), ("magenta", "Hồng tím"), ("gray", "Xám")] {
-                let c = markup::named_color(name).unwrap_or(Color32::BLACK);
-                if ui.button(egui::RichText::new(format!("■ {label}")).color(c)).clicked() {
-                    new_sel = Some(wrap_sel(text, sel, &format!("<color={name}>"), "</color>", "chữ màu"));
-                    ui.close_menu();
-                }
-            }
-        })
-        .response
-        .on_hover_text("Màu chữ");
-        if tb(ui, egui::RichText::new("Tô").background_color(Color32::from_rgb(255, 240, 140)), "Tô nền") {
-            new_sel = Some(wrap_sel(text, sel, "<mark>", "</mark>", "nổi bật"));
-        }
-        if tb(ui, egui::RichText::new("∑"), "Công thức trong dòng (TeX)") {
-            new_sel = Some(wrap_sel(text, sel, "<m>", "</m>", "x^2"));
-        }
-        if tb(ui, egui::RichText::new("Bỏ ĐD").size(pt(8.5)), "Bỏ định dạng của cả đoạn") {
-            *text = markup::plain_text(text);
-        }
-        if let Some(s) = extra(ui, text, sel) {
-            new_sel = Some(s);
-        }
-    });
-    let out = egui::TextEdit::multiline(text).id(id).desired_rows(rows).desired_width(f32::INFINITY).font(FontId::proportional(pt(10.5))).show(ui);
+fn remember_sel(ui: &Ui, id: Id, out: &egui::text_edit::TextEditOutput) {
     if let Some(r) = out.cursor_range {
         let (a, b) = (r.primary.ccursor.index, r.secondary.ccursor.index);
         ui.data_mut(|d| d.insert_temp(id.with("sel"), (a.min(b), a.max(b))));
     }
+}
+
+const COLORS: [(&str, &str); 7] = [("red", "Đỏ"), ("blue", "Xanh dương"), ("green", "Xanh lá"), ("orange", "Cam"), ("purple", "Tím"), ("magenta", "Hồng tím"), ("gray", "Xám")];
+
+/// Formatting toolbar (grouped icon buttons) + text area. `extra` may add buttons on the
+/// right of the toolbar and `settings` adds dropdowns after it.
+fn markup_editor(
+    ui: &mut Ui,
+    id: Id,
+    text: &mut String,
+    rows: usize,
+    extra: impl FnOnce(&mut Ui, &mut String, Option<(usize, usize)>) -> Option<(usize, usize)>,
+    settings: impl FnOnce(&mut Ui),
+) {
+    let sel = get_sel(ui, id);
+    let mut new_sel: Option<(usize, usize)> = None;
+    ui.horizontal_wrapped(|ui| {
+        ui.spacing_mut().item_spacing = Vec2::new(8.0, 6.0);
+        kit::group(ui, |ui| {
+            if kit::glyph_button(ui, egui::RichText::new("B").strong().size(pt(11.0)), "In đậm — bôi đen chữ rồi bấm").clicked() {
+                new_sel = Some(wrap_sel(text, sel, "<b>", "</b>", "chữ đậm"));
+            }
+            if kit::glyph_button(ui, egui::RichText::new("I").italics().size(pt(11.0)), "In nghiêng").clicked() {
+                new_sel = Some(wrap_sel(text, sel, "<i>", "</i>", "chữ nghiêng"));
+            }
+            if kit::glyph_button(ui, egui::RichText::new("U").underline().size(pt(11.0)), "Gạch chân").clicked() {
+                new_sel = Some(wrap_sel(text, sel, "<u>", "</u>", "gạch chân"));
+            }
+        });
+        kit::group(ui, |ui| {
+            if kit::glyph_button(ui, egui::RichText::new("x²").size(pt(11.0)), "Chỉ số trên, VD: 2ᵏ, 180°").clicked() {
+                new_sel = Some(wrap_sel(text, sel, "<sup>", "</sup>", "2"));
+            }
+            if kit::glyph_button(ui, egui::RichText::new("x₂").size(pt(11.0)), "Chỉ số dưới, VD: d_min, V_o").clicked() {
+                new_sel = Some(wrap_sel(text, sel, "<sub>", "</sub>", "i"));
+            }
+            if kit::glyph_button(ui, egui::RichText::new("∑").size(pt(11.0)), "Công thức trong dòng (cú pháp TeX)").clicked() {
+                new_sel = Some(wrap_sel(text, sel, "<m>", "</m>", "x^2"));
+            }
+        });
+        kit::group(ui, |ui| {
+            ui.visuals_mut().button_frame = false;
+            ui.menu_button(kit::dd_styled("A", Color32::from_rgb(208, 31, 31), true), |ui| {
+                ui.set_min_width(180.0);
+                for (name, label) in COLORS {
+                    let c = markup::named_color(name).unwrap_or(Color32::BLACK);
+                    if ui.button(egui::RichText::new(format!("●  {label}")).color(c)).clicked() {
+                        new_sel = Some(wrap_sel(text, sel, &format!("<color={name}>"), "</color>", "chữ màu"));
+                        ui.close_menu();
+                    }
+                }
+                ui.separator();
+                if ui.button("Tô nền vàng").clicked() {
+                    new_sel = Some(wrap_sel(text, sel, "<mark>", "</mark>", "nổi bật"));
+                    ui.close_menu();
+                }
+                if ui.button(egui::RichText::new("Xoá mọi định dạng").color(theme::WRONG)).clicked() {
+                    *text = markup::plain_text(text);
+                    ui.close_menu();
+                }
+            })
+            .response
+            .on_hover_text("Màu chữ, tô nền, xoá định dạng");
+        });
+        if let Some(s) = extra(ui, text, sel) {
+            new_sel = Some(s);
+        }
+        settings(ui);
+    });
+    let out = egui::TextEdit::multiline(text)
+        .id(id)
+        .desired_rows(rows)
+        .desired_width(f32::INFINITY)
+        .margin(Vec2::new(10.0, 8.0))
+        .font(FontId::proportional(pt(10.5)))
+        .show(ui);
+    remember_sel(ui, id, &out);
     if let Some((s, e)) = new_sel {
         ui.data_mut(|d| d.insert_temp(id.with("sel"), (s, e)));
         set_cursor(ui, id, s, e);
@@ -1431,99 +1509,140 @@ fn markup_editor(ui: &mut Ui, id: Id, text: &mut String, rows: usize, extra: imp
 fn block_editor(ui: &mut Ui, id: Id, block: &mut Block, panel: &PanelDef, idx: usize, op: &mut Option<BlockOp>) {
     match block {
         Block::Text { text, align, size } => {
-            markup_editor(ui, id.with("t"), text, 5, |_, _, _| None);
-            ui.horizontal(|ui| {
-                align_picker(ui, align, true);
-                ui.separator();
-                ui.label("Cỡ chữ");
-                let cur = size.unwrap_or(page::TEXT_PT);
-                egui::ComboBox::from_id_salt(id.with("size")).width(90.0).selected_text(size_name(cur)).show_ui(ui, |ui| {
-                    for s in [11.0, 13.0, 15.0, 18.0] {
-                        if ui.selectable_label((cur - s).abs() < 0.1, size_name(s)).clicked() {
-                            *size = if (s - page::TEXT_PT).abs() < 0.1 { None } else { Some(s) };
-                        }
-                    }
-                });
+            markup_editor(ui, id.with("t"), text, 5, |_, _, _| None, |ui| {
+                kit::choice(ui, id.with("al"), "Căn", align, &ALIGN4, 150.0);
+                let mut s = size.map(|v| v.round() as i32).unwrap_or(13);
+                if kit::choice(ui, id.with("sz"), "Cỡ", &mut s, &[(11, "Nhỏ"), (13, "Thường"), (15, "Lớn"), (18, "Rất lớn")], 120.0) {
+                    *size = if s == 13 { None } else { Some(s as f32) };
+                }
             });
         }
         Block::Heading { text, level, align } => {
-            ui.add(egui::TextEdit::singleline(text).desired_width(f32::INFINITY).font(FontId::new(pt(12.0), theme::bold())));
+            ui.add(egui::TextEdit::singleline(text).desired_width(f32::INFINITY).margin(Vec2::new(10.0, 6.0)).font(FontId::new(pt(12.0), theme::bold())));
             ui.horizontal(|ui| {
-                segmented(ui, level, &[(1, "Lớn"), (2, "Vừa"), (3, "Nhỏ")]);
-                ui.separator();
-                align_picker(ui, align, false);
+                kit::choice(ui, id.with("lv"), "Cỡ", level, &[(1, "Lớn"), (2, "Vừa"), (3, "Nhỏ")], 110.0);
+                kit::choice(ui, id.with("al"), "Căn", align, &ALIGN3, 120.0);
             });
         }
         Block::Image { src, width, align, caption } => {
             ui.horizontal(|ui| {
-                if ui.button("Chọn ảnh…").clicked() {
-                    *op = Some(BlockOp::PickImage(idx));
+                let label = kit::dd(if src.is_empty() { "Chọn ảnh" } else { "Thay ảnh" });
+                ui.menu_button(label, |ui| {
+                    ui.set_min_width(260.0);
+                    if kit::menu_entry(ui, "▤", "Chọn file ảnh…", "PNG, JPG, GIF, BMP") {
+                        *op = Some(BlockOp::PickImage(idx));
+                        ui.close_menu();
+                    }
+                    if kit::menu_entry(ui, "⎘", "Dán từ clipboard", "Ảnh vừa chụp hoặc vừa copy") {
+                        *op = Some(BlockOp::PasteImage(idx));
+                        ui.close_menu();
+                    }
+                })
+                .response
+                .on_hover_text("Có thể kéo thả file ảnh vào cửa sổ");
+                let mut preset: i32 = if *width <= 0.0 { 0 } else if [25.0, 50.0, 75.0, 100.0].contains(width) { *width as i32 } else { -1 };
+                if kit::choice(ui, id.with("w"), "Kích thước", &mut preset, &[(0, "Tự động"), (25, "25%"), (50, "50%"), (75, "75%"), (100, "Toàn bộ"), (-1, "Tuỳ chỉnh")], 170.0) {
+                    *width = match preset {
+                        0 => 0.0,
+                        -1 => 60.0,
+                        p => p as f32,
+                    };
                 }
-                if ui.button("Dán ảnh từ clipboard").clicked() {
-                    *op = Some(BlockOp::PasteImage(idx));
-                }
-                ui.label(egui::RichText::new(if src.is_empty() { "hoặc kéo thả file ảnh vào cửa sổ" } else { src.as_str() }).color(theme::ED_MUTED).size(pt(8.5)));
+                kit::choice(ui, id.with("al"), "Căn", align, &ALIGN3, 110.0);
+                kit::help(ui, "Tự động: giữ kích thước gốc của ảnh (ảnh nhỏ được phóng to như phần mềm cũ), không vượt quá khung.");
             });
-            ui.horizontal(|ui| {
-                let mut auto = *width <= 0.0;
-                if ui.checkbox(&mut auto, "Kích thước tự động").changed() {
-                    *width = if auto { 0.0 } else { 60.0 };
-                }
-                if !auto {
-                    ui.add(egui::Slider::new(width, 10.0..=100.0).suffix(" %").text("độ rộng"));
-                }
-            });
-            ui.horizontal(|ui| {
-                align_picker(ui, align, false);
-            });
-            ui.add(egui::TextEdit::singleline(caption).hint_text("Chú thích ảnh (không bắt buộc), VD: Hình 2. Sơ đồ khối").desired_width(f32::INFINITY));
+            if *width > 0.0 && ![25.0, 50.0, 75.0, 100.0].contains(width) {
+                ui.add(egui::Slider::new(width, 10.0..=100.0).suffix(" %").text("độ rộng"));
+            }
+            ui.add(egui::TextEdit::singleline(caption).hint_text("Chú thích (không bắt buộc), VD: Hình 2. Sơ đồ khối").desired_width(f32::INFINITY).margin(Vec2::new(10.0, 6.0)));
+            if !src.is_empty() {
+                ui.label(egui::RichText::new(src.as_str()).size(pt(8.0)).color(theme::ED_MUTED));
+            }
         }
         Block::Math { tex, align, size } => {
             let tid = id.with("tex");
             let sel = get_sel(ui, tid);
             let mut new_sel = None;
             ui.horizontal_wrapped(|ui| {
-                ui.spacing_mut().item_spacing.x = 3.0;
-                for (label, snippet, tip) in MATH_SNIPPETS {
-                    if ui.add(egui::Button::new(*label).min_size(Vec2::new(30.0, 24.0))).on_hover_text(*tip).clicked() {
-                        let n = tex.chars().count();
-                        let (s, e) = sel.map(|(a, b)| (a.min(n), b.min(n))).unwrap_or((n, n));
-                        let bs = char_to_byte(tex, s);
-                        let be = char_to_byte(tex, e);
-                        tex.replace_range(bs..be, snippet);
-                        let p = s + snippet.chars().count();
-                        new_sel = Some((p, p));
-                    }
+                ui.spacing_mut().item_spacing = Vec2::new(8.0, 6.0);
+                for (title, tip, items) in MATH_GROUPS {
+                    ui.menu_button(kit::dd(title), |ui| {
+                        ui.set_min_width(220.0);
+                        egui::Grid::new(("mg", title)).spacing(Vec2::new(4.0, 4.0)).show(ui, |ui| {
+                            for (k, (label, snippet, name)) in items.iter().enumerate() {
+                                if ui.add(egui::Button::new(egui::RichText::new(*label).size(pt(11.0))).min_size(Vec2::new(44.0, 32.0))).on_hover_text(*name).clicked() {
+                                    new_sel = Some(insert_at(tex, sel, snippet));
+                                    ui.close_menu();
+                                }
+                                if k % 5 == 4 {
+                                    ui.end_row();
+                                }
+                            }
+                        });
+                    })
+                    .response
+                    .on_hover_text(*tip);
                 }
+                kit::choice(ui, id.with("al"), "Căn", align, &ALIGN3, 110.0);
+                let mut s = size.map(|v| v.round() as i32).unwrap_or(15);
+                if kit::choice(ui, id.with("sz"), "Cỡ", &mut s, &[(13, "Nhỏ"), (15, "Thường"), (18, "Lớn"), (22, "Rất lớn")], 120.0) {
+                    *size = Some(s as f32);
+                }
+                kit::help(ui, "Cú pháp TeX: x^2, a_i, \\frac{a}{b}, \\sqrt{x}, \\sum_{i=1}^{n}, \\alpha …\nDùng các menu bên trái để chèn nhanh.");
             });
-            let out = egui::TextEdit::multiline(tex).id(tid).desired_rows(2).desired_width(f32::INFINITY).font(FontId::monospace(pt(10.5))).hint_text(r"VD: H(x) = \sum_{i=1}^{n} p_i \log_2 \frac{1}{p_i}").show(ui);
-            if let Some(r) = out.cursor_range {
-                let (a, b) = (r.primary.ccursor.index, r.secondary.ccursor.index);
-                ui.data_mut(|d| d.insert_temp(tid.with("sel"), (a.min(b), a.max(b))));
-            }
+            let out = egui::TextEdit::multiline(tex)
+                .id(tid)
+                .desired_rows(2)
+                .desired_width(f32::INFINITY)
+                .margin(Vec2::new(10.0, 8.0))
+                .font(FontId::monospace(pt(10.5)))
+                .hint_text(r"VD: H(x) = \sum_{i=1}^{n} p_i \log_2 \frac{1}{p_i}")
+                .show(ui);
+            remember_sel(ui, tid, &out);
             if let Some((s, e)) = new_sel {
                 ui.data_mut(|d| d.insert_temp(tid.with("sel"), (s, e)));
                 set_cursor(ui, tid, s, e);
             }
-            ui.horizontal(|ui| {
-                align_picker(ui, align, false);
-                ui.separator();
-                ui.label("Cỡ");
-                let mut s = size.unwrap_or(15.0);
-                if ui.add(egui::Slider::new(&mut s, 10.0..=28.0).step_by(1.0)).changed() {
-                    *size = Some(s);
-                }
-            });
         }
         Block::Table { rows, header, align } => {
             let ncols = rows.iter().map(|r| r.len()).max().unwrap_or(0).max(1);
             for r in rows.iter_mut() {
                 r.resize(ncols, String::new());
             }
-            egui::Grid::new(id.with("grid")).spacing(Vec2::new(4.0, 4.0)).show(ui, |ui| {
+            ui.horizontal(|ui| {
+                ui.menu_button(kit::dd("Hàng"), |ui| {
+                    if kit::menu_action(ui, "Thêm hàng", false) {
+                        rows.push(vec![String::new(); ncols]);
+                        ui.close_menu();
+                    }
+                    if rows.len() > 1 && kit::menu_action(ui, "Xoá hàng cuối", true) {
+                        rows.pop();
+                        ui.close_menu();
+                    }
+                });
+                ui.menu_button(kit::dd("Cột"), |ui| {
+                    if kit::menu_action(ui, "Thêm cột", false) {
+                        for r in rows.iter_mut() {
+                            r.push(String::new());
+                        }
+                        ui.close_menu();
+                    }
+                    if ncols > 1 && kit::menu_action(ui, "Xoá cột cuối", true) {
+                        for r in rows.iter_mut() {
+                            r.pop();
+                        }
+                        ui.close_menu();
+                    }
+                });
+                ui.checkbox(header, "Hàng tiêu đề");
+                kit::choice(ui, id.with("al"), "Căn", align, &ALIGN3, 110.0);
+                kit::help(ui, "Ô bảng dùng được định dạng như đoạn văn, VD x<sup>2</sup>, <b>đậm</b>.");
+            });
+            let w = ((ui.available_width() - 6.0 * ncols as f32) / ncols as f32).clamp(70.0, 220.0);
+            egui::Grid::new(id.with("grid")).spacing(Vec2::new(6.0, 6.0)).show(ui, |ui| {
                 for (ri, r) in rows.iter_mut().enumerate() {
                     for c in r.iter_mut() {
-                        let mut te = egui::TextEdit::singleline(c).desired_width(110.0);
+                        let mut te = egui::TextEdit::singleline(c).desired_width(w).margin(Vec2::new(6.0, 4.0));
                         if *header && ri == 0 {
                             te = te.font(FontId::new(pt(10.0), theme::bold()));
                         }
@@ -1532,59 +1651,57 @@ fn block_editor(ui: &mut Ui, id: Id, block: &mut Block, panel: &PanelDef, idx: u
                     ui.end_row();
                 }
             });
-            ui.horizontal(|ui| {
-                if ui.small_button("+ Hàng").clicked() {
-                    rows.push(vec![String::new(); ncols]);
-                }
-                if ui.small_button("+ Cột").clicked() {
-                    for r in rows.iter_mut() {
-                        r.push(String::new());
-                    }
-                }
-                if rows.len() > 1 && ui.small_button("− Hàng").clicked() {
-                    rows.pop();
-                }
-                if ncols > 1 && ui.small_button("− Cột").clicked() {
-                    for r in rows.iter_mut() {
-                        r.pop();
-                    }
-                }
-                ui.checkbox(header, "Hàng đầu là tiêu đề");
-                align_picker(ui, align, false);
-            });
-            ui.label(egui::RichText::new("Ô bảng dùng được định dạng như đoạn văn, VD x<sup>2</sup>, <b>đậm</b>.").color(theme::ED_MUTED).size(pt(8.5)));
         }
         Block::Callout { kind, title, text } => {
             ui.horizontal(|ui| {
-                for k in CalloutKind::ALL {
-                    ui.selectable_value(kind, k, k.label());
-                }
+                let opts: Vec<(CalloutKind, &str)> = CalloutKind::ALL.iter().map(|k| (*k, k.label())).collect();
+                kit::choice(ui, id.with("k"), "Loại", kind, &opts, 150.0);
+                ui.add(egui::TextEdit::singleline(title).hint_text(format!("Tiêu đề (mặc định \"{}\")", kind.label())).desired_width(f32::INFINITY).margin(Vec2::new(10.0, 6.0)));
             });
-            ui.add(egui::TextEdit::singleline(title).hint_text(format!("Tiêu đề (để trống = \"{}\")", kind.label())).desired_width(f32::INFINITY));
-            markup_editor(ui, id.with("c"), text, 3, |_, _, _| None);
+            markup_editor(ui, id.with("c"), text, 3, |_, _, _| None, |_| {});
         }
         Block::Choice { options, shuffle } => {
-            ui.label(egui::RichText::new("Chọn ● ở đáp án đúng. Gợi ý hiển thị khi học viên chọn sai đáp án đó.").color(theme::ED_MUTED).size(pt(8.5)));
             let mut remove = None;
             let mut set_correct = None;
             let n = options.len();
             for (k, o) in options.iter_mut().enumerate() {
-                egui::Frame::new().stroke(Stroke::new(1.0_f32, theme::ED_LINE)).corner_radius(CornerRadius::same(6)).inner_margin(egui::Margin::same(6)).show(ui, |ui| {
-                    ui.horizontal(|ui| {
-                        let letter = (b'A' + (k as u8).min(25)) as char;
-                        if ui.radio(o.correct, egui::RichText::new(format!("{letter}.")).strong()).on_hover_text("Đáp án đúng").clicked() {
-                            set_correct = Some(k);
+                let fb_id = id.with(("fb", k));
+                let show_fb = !o.correct && (!o.feedback.is_empty() || ui.data(|d| d.get_temp::<bool>(fb_id).unwrap_or(false)));
+                ui.horizontal(|ui| {
+                    let letter = (b'A' + (k as u8).min(25)) as char;
+                    let tip = if o.correct { "Đáp án đúng" } else { "Bấm để đặt làm đáp án đúng" };
+                    if ui.radio(o.correct, egui::RichText::new(format!("{letter}")).strong()).on_hover_text(tip).clicked() {
+                        set_correct = Some(k);
+                    }
+                    let w = ui.available_width() - 40.0;
+                    ui.add(egui::TextEdit::singleline(&mut o.text).desired_width(w).margin(Vec2::new(8.0, 6.0)).hint_text("Nội dung đáp án"));
+                    ui.visuals_mut().button_frame = false;
+                    kit::more_menu(ui, "Tuỳ chọn đáp án", |ui| {
+                        if !o.correct && o.feedback.is_empty() && kit::menu_action(ui, "Thêm gợi ý khi chọn sai", false) {
+                            ui.data_mut(|d| d.insert_temp(fb_id, true));
+                            ui.close_menu();
                         }
-                        ui.add(egui::TextEdit::singleline(&mut o.text).desired_width(ui.available_width() - 130.0).hint_text("Nội dung đáp án"));
-                        ui.checkbox(&mut o.pin, "Giữ cuối").on_hover_text("Không xáo trộn, luôn đứng cuối (VD: \"Tất cả đều đúng\")");
-                        if n > 1 && ui.small_button("✕").on_hover_text("Xoá đáp án").clicked() {
-                            remove = Some(k);
+                        let pin_label = if o.pin { "✓ Luôn đứng cuối" } else { "Luôn đứng cuối (không xáo)" };
+                        if kit::menu_action(ui, pin_label, false) {
+                            o.pin = !o.pin;
+                            ui.close_menu();
+                        }
+                        if n > 1 {
+                            ui.separator();
+                            if kit::menu_action(ui, "Xoá đáp án", true) {
+                                remove = Some(k);
+                                ui.close_menu();
+                            }
                         }
                     });
-                    if !o.correct {
-                        ui.add(egui::TextEdit::singleline(&mut o.feedback).desired_width(f32::INFINITY).hint_text("Gợi ý khi chọn sai (không bắt buộc)"));
-                    }
                 });
+                if show_fb {
+                    ui.horizontal(|ui| {
+                        ui.add_space(30.0);
+                        ui.label(egui::RichText::new("↳").color(theme::ED_MUTED));
+                        ui.add(egui::TextEdit::singleline(&mut o.feedback).desired_width(f32::INFINITY).margin(Vec2::new(8.0, 4.0)).hint_text("Gợi ý hiện khi học viên chọn đáp án này"));
+                    });
+                }
             }
             if let Some(k) = set_correct {
                 for (j, o) in options.iter_mut().enumerate() {
@@ -1600,55 +1717,53 @@ fn block_editor(ui: &mut Ui, id: Id, block: &mut Block, panel: &PanelDef, idx: u
                 }
             }
             ui.horizontal(|ui| {
-                if ui.small_button("+ Thêm đáp án").clicked() {
+                if ui.add(kit::secondary("+ Thêm đáp án")).clicked() {
                     options.push(ChoiceOption { text: String::new(), correct: false, feedback: String::new(), pin: false });
                 }
-                ui.checkbox(shuffle, "Xáo trộn thứ tự đáp án");
+                ui.checkbox(shuffle, "Xáo thứ tự").on_hover_text("Mỗi lần hiển thị, đáp án được xếp ngẫu nhiên (trừ đáp án \"luôn đứng cuối\")");
+                kit::help(ui, "Chọn nút tròn ở đáp án đúng. Menu ⋯ của từng đáp án: thêm gợi ý khi chọn sai, giữ đáp án ở cuối, xoá.");
             });
             if !options.iter().any(|o| o.correct) {
                 ui.colored_label(theme::WRONG, "Chưa chọn đáp án đúng.");
             }
         }
         Block::Fill { text, blanks } => {
-            ui.label(egui::RichText::new("Đặt con trỏ vào chỗ cần điền rồi bấm \"Chèn ô trống\". Mỗi ô hiển thị là (1), (2)…").color(theme::ED_MUTED).size(pt(8.5)));
             let n_now = blanks.len();
             let mut added = false;
-            markup_editor(ui, id.with("f"), text, 3, |ui, text, sel| {
-                if ui.add(egui::Button::new(egui::RichText::new("+ Chèn ô trống").strong())).clicked() {
-                    added = true;
-                    let used = markup::blank_numbers(text);
-                    let k = used.iter().copied().max().unwrap_or(0).max(n_now) + 1;
-                    let marker = format!("{{{{{k}}}}}");
-                    let n = text.chars().count();
-                    let p = sel.map(|(_, b)| b.min(n)).unwrap_or(n);
-                    let bp = char_to_byte(text, p);
-                    text.insert_str(bp, &marker);
-                    let q = p + marker.chars().count();
-                    return Some((q, q));
-                }
-                None
-            });
+            markup_editor(
+                ui,
+                id.with("f"),
+                text,
+                3,
+                |ui, text, sel| {
+                    if ui.add(kit::primary("+ Ô trống")).on_hover_text("Chèn ô trống tại con trỏ; hiển thị là (1), (2)…").clicked() {
+                        added = true;
+                        let used = markup::blank_numbers(text);
+                        let k = used.iter().copied().max().unwrap_or(0).max(n_now) + 1;
+                        return Some(insert_at(text, sel.map(|(_, b)| (b, b)), &format!("{{{{{k}}}}}")));
+                    }
+                    None
+                },
+                |_| {},
+            );
             if added {
                 blanks.push(Blank { answer: String::new(), kind: BlankKind::Text, tolerance: 0.0 });
             }
             let mut remove = None;
-            egui::Grid::new(id.with("blanks")).num_columns(5).spacing(Vec2::new(6.0, 4.0)).show(ui, |ui| {
+            egui::Grid::new(id.with("blanks")).num_columns(5).spacing(Vec2::new(8.0, 6.0)).show(ui, |ui| {
                 for (k, b) in blanks.iter_mut().enumerate() {
                     ui.label(egui::RichText::new(format!("({})", k + 1)).strong());
-                    ui.add(egui::TextEdit::singleline(&mut b.answer).hint_text("Đáp án đúng").desired_width(150.0));
-                    egui::ComboBox::from_id_salt(id.with(("kind", k))).width(70.0).selected_text(if b.kind == BlankKind::Number { "Số" } else { "Chữ" }).show_ui(ui, |ui| {
-                        ui.selectable_value(&mut b.kind, BlankKind::Text, "Chữ (khớp chính xác)");
-                        ui.selectable_value(&mut b.kind, BlankKind::Number, "Số (cho phép sai số)");
-                    });
+                    ui.add(egui::TextEdit::singleline(&mut b.answer).hint_text("Đáp án đúng").desired_width(170.0).margin(Vec2::new(8.0, 5.0)));
+                    kit::choice(ui, id.with(("kind", k)), "Kiểu", &mut b.kind, &[(BlankKind::Text, "Chữ"), (BlankKind::Number, "Số")], 100.0);
                     if b.kind == BlankKind::Number {
                         ui.horizontal(|ui| {
                             ui.label("±");
-                            ui.add(egui::DragValue::new(&mut b.tolerance).speed(0.01).range(0.0..=1e9));
+                            ui.add(egui::DragValue::new(&mut b.tolerance).speed(0.01).range(0.0..=1e9)).on_hover_text("Sai số cho phép");
                         });
                     } else {
-                        ui.label("");
+                        ui.label(egui::RichText::new("khớp chính xác").color(theme::ED_MUTED).size(pt(8.5)));
                     }
-                    if ui.small_button("✕").clicked() {
+                    if kit::icon_button(ui, "✕", "Xoá ô", true).clicked() {
                         remove = Some(k);
                     }
                     ui.end_row();
@@ -1661,35 +1776,41 @@ fn block_editor(ui: &mut Ui, id: Id, block: &mut Block, panel: &PanelDef, idx: u
             let missing: Vec<usize> = (1..=blanks.len()).filter(|k| !nums.contains(k)).collect();
             let extra: Vec<usize> = nums.iter().copied().filter(|k| *k > blanks.len() || *k == 0).collect();
             if !missing.is_empty() {
-                ui.colored_label(theme::WRONG, format!("Chưa có vị trí cho ô {:?} trong đoạn văn (thêm {{{{n}}}}).", missing));
+                ui.colored_label(theme::WRONG, format!("Ô {:?} chưa có vị trí trong đoạn văn.", missing));
             }
             if !extra.is_empty() {
                 ui.colored_label(theme::WRONG, format!("Đoạn văn có ô {:?} nhưng chưa có đáp án.", extra));
             }
             for (k, b) in blanks.iter().enumerate() {
                 if b.kind == BlankKind::Number && parse_number(&b.answer).is_none() && !b.answer.is_empty() {
-                    ui.colored_label(theme::WRONG, format!("Ô ({}) là số nhưng đáp án \"{}\" không phải số.", k + 1, b.answer));
+                    ui.colored_label(theme::WRONG, format!("Ô ({}) kiểu số nhưng \"{}\" không phải số.", k + 1, b.answer));
                 }
             }
         }
         Block::Controls { ids, caption } => {
-            ui.add(egui::TextEdit::singleline(caption).hint_text("Dòng chữ phía trên (không bắt buộc)").desired_width(f32::INFINITY));
+            ui.add(egui::TextEdit::singleline(caption).hint_text("Dòng chữ phía trên (không bắt buộc)").desired_width(f32::INFINITY).margin(Vec2::new(10.0, 6.0)));
             let switches = panel.all_switches();
             if switches.is_empty() {
                 ui.label(egui::RichText::new("Panel chưa khai báo khóa (Cài đặt → Panel và điều khiển khóa).").color(theme::ED_MUTED));
-            }
-            ui.horizontal_wrapped(|ui| {
-                for s in switches {
-                    let mut on = ids.contains(&s.id);
-                    if ui.checkbox(&mut on, &s.label).changed() {
-                        if on {
-                            ids.push(s.id.clone());
-                        } else {
-                            ids.retain(|x| x != &s.id);
+            } else {
+                let current = if ids.is_empty() { "chưa chọn".to_string() } else { format!("{} khóa", ids.len()) };
+                ui.horizontal(|ui| {
+                    ui.menu_button(kit::dd(&format!("Chọn khóa ({current})")), |ui| {
+                        ui.set_min_width(220.0);
+                        for s in &switches {
+                            let mut on = ids.contains(&s.id);
+                            if ui.checkbox(&mut on, &s.label).changed() {
+                                if on {
+                                    ids.push(s.id.clone());
+                                } else {
+                                    ids.retain(|x| x != &s.id);
+                                }
+                            }
                         }
-                    }
-                }
-            });
+                    });
+                    kit::help(ui, "Công tắc hiện ngay trong trang; học viên bật/tắt để gửi lệnh xuống panel.");
+                });
+            }
         }
         Block::Divider => {
             ui.label(egui::RichText::new("Đường kẻ ngang phân cách nội dung.").color(theme::ED_MUTED));
@@ -1697,44 +1818,82 @@ fn block_editor(ui: &mut Ui, id: Id, block: &mut Block, panel: &PanelDef, idx: u
     }
 }
 
-fn size_name(s: f32) -> &'static str {
-    match s as i32 {
-        11 => "Nhỏ",
-        13 => "Thường",
-        15 => "Lớn",
-        _ => "Rất lớn",
-    }
-}
+type Snip = (&'static str, &'static str, &'static str);
 
-const MATH_SNIPPETS: &[(&str, &str, &str)] = &[
-    ("a/b", r"\frac{a}{b}", "Phân số"),
-    ("√", r"\sqrt{x}", "Căn bậc hai"),
-    ("x²", "^{2}", "Mũ"),
-    ("xᵢ", "_{i}", "Chỉ số dưới"),
-    ("∑", r"\sum_{i=1}^{n} ", "Tổng"),
-    ("∫", r"\int_{a}^{b} ", "Tích phân"),
-    ("( )", r"\left( x \right)", "Ngoặc co giãn"),
-    ("[▦]", r"\begin{bmatrix} 1 & 0 \\ 0 & 1 \end{bmatrix}", "Ma trận"),
-    ("x̄", r"\overline{x}", "Gạch trên"),
-    ("α", r"\alpha", "alpha"),
-    ("β", r"\beta", "beta"),
-    ("π", r"\pi", "pi"),
-    ("ω", r"\omega", "omega"),
-    ("φ", r"\varphi", "phi"),
-    ("Δ", r"\Delta", "Delta"),
-    ("·", r"\cdot ", "Nhân"),
-    ("×", r"\times ", "Nhân"),
-    ("±", r"\pm ", "Cộng trừ"),
-    ("⊕", r"\oplus ", "Cộng modulo 2"),
-    ("≤", r"\le ", "Nhỏ hơn hoặc bằng"),
-    ("≥", r"\ge ", "Lớn hơn hoặc bằng"),
-    ("≠", r"\ne ", "Khác"),
-    ("≈", r"\approx ", "Xấp xỉ"),
-    ("→", r"\to ", "Mũi tên"),
-    ("∞", r"\infty", "Vô cùng"),
-    ("sin", r"\sin ", "sin"),
-    ("log", r"\log_{2} ", "log"),
-    ("Chữ", r"\text{ chữ }", "Chữ thường trong công thức"),
+const MATH_GROUPS: &[(&str, &str, &[Snip])] = &[
+    (
+        "Cấu trúc",
+        "Phân số, căn, mũ, tổng, ma trận…",
+        &[
+            ("a/b", r"\frac{a}{b}", "Phân số"),
+            ("√", r"\sqrt{x}", "Căn bậc hai"),
+            ("ⁿ√", r"\sqrt[n]{x}", "Căn bậc n"),
+            ("x²", "^{2}", "Mũ / chỉ số trên"),
+            ("xᵢ", "_{i}", "Chỉ số dưới"),
+            ("∑", r"\sum_{i=1}^{n} ", "Tổng"),
+            ("∏", r"\prod_{i=1}^{n} ", "Tích"),
+            ("∫", r"\int_{a}^{b} ", "Tích phân"),
+            ("( )", r"\left( x \right)", "Ngoặc co giãn"),
+            ("[▦]", r"\begin{bmatrix} 1 & 0 \\ 0 & 1 \end{bmatrix}", "Ma trận"),
+            ("x̄", r"\overline{x}", "Gạch trên"),
+            ("x̂", r"\hat{x}", "Mũ"),
+            ("x⃗", r"\vec{x}", "Vector"),
+            ("Cₙᵏ", r"\binom{n}{k}", "Tổ hợp"),
+            ("Chữ", r"\text{ chữ }", "Chữ thường trong công thức"),
+        ],
+    ),
+    (
+        "Ký hiệu",
+        "Chữ Hy Lạp, phép toán, so sánh",
+        &[
+            ("α", r"\alpha", "alpha"),
+            ("β", r"\beta", "beta"),
+            ("γ", r"\gamma", "gamma"),
+            ("δ", r"\delta", "delta"),
+            ("ε", r"\varepsilon", "epsilon"),
+            ("θ", r"\theta", "theta"),
+            ("λ", r"\lambda", "lambda"),
+            ("μ", r"\mu", "mu"),
+            ("π", r"\pi", "pi"),
+            ("σ", r"\sigma", "sigma"),
+            ("τ", r"\tau", "tau"),
+            ("φ", r"\varphi", "phi"),
+            ("ω", r"\omega", "omega"),
+            ("Δ", r"\Delta", "Delta"),
+            ("Ω", r"\Omega", "Omega"),
+            ("·", r"\cdot ", "Nhân"),
+            ("×", r"\times ", "Nhân"),
+            ("±", r"\pm ", "Cộng trừ"),
+            ("⊕", r"\oplus ", "Cộng modulo 2"),
+            ("≤", r"\le ", "Nhỏ hơn hoặc bằng"),
+            ("≥", r"\ge ", "Lớn hơn hoặc bằng"),
+            ("≠", r"\ne ", "Khác"),
+            ("≈", r"\approx ", "Xấp xỉ"),
+            ("≡", r"\equiv ", "Đồng dư"),
+            ("→", r"\to ", "Mũi tên"),
+            ("⇒", r"\Rightarrow ", "Suy ra"),
+            ("∞", r"\infty", "Vô cùng"),
+            ("∂", r"\partial", "Đạo hàm riêng"),
+            ("∈", r"\in ", "Thuộc"),
+            ("°", r"^{\circ}", "Độ"),
+        ],
+    ),
+    (
+        "Hàm",
+        "sin, cos, log, lim…",
+        &[
+            ("sin", r"\sin ", "sin"),
+            ("cos", r"\cos ", "cos"),
+            ("tan", r"\tan ", "tan"),
+            ("log₂", r"\log_{2} ", "log cơ số 2"),
+            ("ln", r"\ln ", "ln"),
+            ("exp", r"\exp ", "exp"),
+            ("lim", r"\lim_{x \to 0} ", "Giới hạn"),
+            ("max", r"\max ", "max"),
+            ("min", r"\min ", "min"),
+            ("mod", r"\mod ", "mod"),
+        ],
+    ),
 ];
 
 fn truncate(s: &str, n: usize) -> String {

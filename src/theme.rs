@@ -294,13 +294,3 @@ pub fn paint_dialog_frame(ui: &Ui, rect: Rect, border: Color32) {
     p.add(egui::Shape::mesh(m2));
     p.rect_stroke(rect, CornerRadius::same(10), Stroke::new(3.0_f32, border), StrokeKind::Inside);
 }
-
-/// A small pill-shaped tag.
-pub fn pill(ui: &mut Ui, text: &str, color: Color32) -> Response {
-    let galley = ui.painter().layout_no_wrap(text.to_string(), FontId::new(pt(8.5), bold()), color);
-    let size = galley.size() + Vec2::new(14.0, 4.0);
-    let (rect, resp) = ui.allocate_exact_size(size, Sense::hover());
-    ui.painter().rect_filled(rect, CornerRadius::same(8), color.gamma_multiply(0.14));
-    ui.painter().galley(rect.center() - galley.size() / 2.0, galley, color);
-    resp
-}

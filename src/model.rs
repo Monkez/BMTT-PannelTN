@@ -206,15 +206,12 @@ impl Page {
     }
 
     /// Short text used in page lists of the editor.
-    pub fn summary(&self) -> String {
-        if let Some(s) = &self.section {
-            return s.clone();
-        }
+    /// Summary from the blocks only (ignores the section title).
+    pub fn content_summary(&self) -> String {
         for b in &self.blocks {
             let t = match b {
-                Block::Text { text, .. } | Block::Fill { text, .. } | Block::Callout { text, .. } => {
-                    crate::markup::plain_text(text)
-                }
+                Block::Fill { text, .. } => crate::markup::plain_text(&crate::markup::with_blank_markers(text)),
+                Block::Text { text, .. } | Block::Callout { text, .. } => crate::markup::plain_text(text),
                 Block::Heading { text, .. } => crate::markup::plain_text(text),
                 _ => continue,
             };

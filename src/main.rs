@@ -11,6 +11,7 @@ mod page;
 mod serial;
 mod storage;
 mod theme;
+mod ui_kit;
 
 fn attach_console() {
     #[cfg(windows)]

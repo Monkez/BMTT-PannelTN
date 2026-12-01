@@ -545,13 +545,7 @@ impl App {
                             ctx.send_viewport_cmd(egui::ViewportCommand::Close);
                         }
                     });
-                    if let Some(ed) = &self.editor {
-                        ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
-                            let (t, c) = if ed.dirty { ("● Chưa lưu", Color32::from_rgb(214, 120, 0)) } else { ("Đã lưu", Color32::from_rgb(30, 142, 62)) };
-                            ui.label(egui::RichText::new(t).color(c).size(pt(9.0)));
-                            ui.label(egui::RichText::new("CHẾ ĐỘ SOẠN BÀI").color(theme::ED_BLUE).font(FontId::new(pt(9.0), theme::bold())));
-                        });
-                    } else if self.test.is_some() {
+                    if self.test.is_some() {
                         ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
                             ui.label(egui::RichText::new("ĐANG LÀM BÀI KIỂM TRA").color(theme::MAGENTA).font(FontId::new(pt(9.0), theme::bold())));
                         });
