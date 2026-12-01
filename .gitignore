@@ -15,3 +15,16 @@ BTN-302.zip
 
 .DS_Store
 Thumbs.db
+
+# Rust
+target/
+dist/
+
+# Runtime data created when running from source (content/ is the data folder)
+content/users/accounts.json
+content/users/seeded.json
+content/users/progress/
+content/backups/
+content/recycle_bin/
+content_import/
+*.tmp~

@@ -1,49 +1,79 @@
 @echo off
-setlocal
-
+setlocal EnableExtensions
 cd /d "%~dp0"
 
-set "APP_NAME=BMTT-PanelTN"
-set "PYTHON=python"
+rem Builds the release version into dist\BMTT-PanelTN-v<version>\ (exe + data).
+rem Usage: build.bat            build and package
+rem        build.bat /noclean   keep older dist folders
 
-if exist ".venv\Scripts\python.exe" (
-    set "PYTHON=.venv\Scripts\python.exe"
+call :find_cargo || exit /b 1
+
+for /f "tokens=3 delims= " %%v in ('findstr /b /c:"version = " Cargo.toml') do (
+    if not defined VER set "VER=%%~v"
 )
+if not defined VER (
+    echo [LOI] Khong doc duoc phien ban trong Cargo.toml
+    exit /b 1
+)
+set "OUT=dist\BMTT-PanelTN-v%VER%"
+set "STAGE=dist\.stage-%VER%"
 
-echo [1/2] Checking PyInstaller...
-"%PYTHON%" -c "import PyInstaller" >nul 2>&1
+echo [1/5] Kiem tra ma nguon (test)...
+cargo test --release --quiet
+if errorlevel 1 goto :fail
+
+echo [2/5] Bien dich ban release v%VER%...
+cargo build --release
+if errorlevel 1 goto :fail
+
+echo [3/5] Dong goi vao %OUT%...
+if exist "%STAGE%" rmdir /s /q "%STAGE%"
+mkdir "%STAGE%" || goto :fail
+copy /y "target\release\BMTT-PanelTN.exe" "%STAGE%\" >nul || goto :fail
+robocopy "content" "%STAGE%\data" /E /NFL /NDL /NJH /NJS /NP /XD "content\users\progress" "content\backups" "content\recycle_bin" /XF accounts.json seeded.json *.tmp~ >nul
+if errorlevel 8 goto :fail
+
+echo [4/5] Kiem tra du lieu da dong goi...
+set "BMTT_DATA_DIR=%CD%\%STAGE%\data"
+"%STAGE%\BMTT-PanelTN.exe" --check-data > "%STAGE%\check-data.log" 2>&1
 if errorlevel 1 (
-    echo PyInstaller is not installed. Installing it now...
-    "%PYTHON%" -m pip install pyinstaller
-    if errorlevel 1 goto :error
+    type "%STAGE%\check-data.log"
+    goto :fail
 )
+del "%STAGE%\check-data.log" >nul 2>&1
+set "BMTT_DATA_DIR="
 
-echo [2/2] Building "%APP_NAME%"...
-"%PYTHON%" -m PyInstaller ^
-    --noconfirm ^
-    --clean ^
-    --onedir ^
-    --noconsole ^
-    --contents-directory . ^
-    --name "%APP_NAME%" ^
-    --icon "%~dp0DKL.ico" ^
-    --collect-all qfluentwidgets ^
-    --add-data "%~dp0data;data" ^
-    --distpath "output" ^
-    --workpath "build" ^
-    --specpath "build" ^
-    "%~dp0main.py"
+echo [5/5] Hoan tat thu muc phat hanh...
+if exist "%OUT%" (
+    rmdir /s /q "%OUT%" 2>nul
+    if exist "%OUT%" (
+        echo [LOI] Khong xoa duoc %OUT% ^(phan mem dang chay?^). Dong phan mem roi chay lai.
+        goto :fail
+    )
+)
+move "%STAGE%" "%OUT%" >nul || goto :fail
 
-if errorlevel 1 goto :error
+if /i not "%~1"=="/noclean" (
+    for /d %%d in (dist\BMTT-PanelTN-v*) do (
+        if /i not "%%~fd"=="%CD%\%OUT%" rmdir /s /q "%%d" 2>nul
+    )
+)
 
 echo.
-echo Build completed successfully:
-echo "%~dp0output\%APP_NAME%\%APP_NAME%.exe"
-pause
+echo Xong: "%CD%\%OUT%\BMTT-PanelTN.exe"
 exit /b 0
 
-:error
+:find_cargo
+where cargo >nul 2>&1 && exit /b 0
+if exist "%USERPROFILE%\.cargo\bin\cargo.exe" (
+    set "PATH=%USERPROFILE%\.cargo\bin;%PATH%"
+    exit /b 0
+)
+echo [LOI] Chua cai Rust. Chay setup.bat de xem huong dan.
+exit /b 1
+
+:fail
 echo.
-echo Build failed. Check the error messages above.
-pause
+echo [LOI] Build that bai. Xem thong bao phia tren.
+if exist "%STAGE%" rmdir /s /q "%STAGE%" 2>nul
 exit /b 1

@@ -1,0 +1,40 @@
+[package]
+name = "bmtt-panel"
+version = "3.0.0"
+edition = "2021"
+description = "Phần mềm Panel thí nghiệm - Bộ môn Thông tin - Khoa Vô tuyến điện tử"
+build = "build.rs"
+
+[[bin]]
+name = "BMTT-PanelTN"
+path = "src/main.rs"
+
+[dependencies]
+eframe = { version = "0.31.1", default-features = false, features = ["glow", "default_fonts"] }
+egui_extras = { version = "0.31.1", features = ["image"] }
+image = { version = "0.25", default-features = false, features = ["png", "jpeg", "gif", "bmp"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+serialport = { version = "4.7", default-features = false }
+calamine = "0.30"
+zip = { version = "2.6", default-features = false, features = ["deflate"] }
+quick-xml = "0.37"
+rfd = "0.15"
+arboard = { version = "3.4", default-features = false, features = ["image-data"] }
+rust_xlsxwriter = "0.89"
+sha2 = "0.10"
+chrono = { version = "0.4", default-features = false, features = ["clock", "std"] }
+rand = "0.9"
+unicode-normalization = "0.1"
+
+[build-dependencies]
+embed-resource = "3"
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 4
+strip = true
+
+[profile.dev.package."*"]
+opt-level = 2
