@@ -356,6 +356,7 @@ dependencies = [
  "arboard",
  "calamine",
  "chrono",
+ "clipboard-win",
  "eframe",
  "egui_extras",
  "embed-resource",

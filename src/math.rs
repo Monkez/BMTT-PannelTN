@@ -365,6 +365,8 @@ impl<'a> Parser<'a> {
                     ',' | ';' => Class::Punct,
                     '(' | '[' => Class::Open,
                     ')' | ']' => Class::Close,
+                    '×' | '·' | '⋅' | '±' | '∓' | '⊕' | '⊗' | '−' | '∙' | '÷' => Class::Bin,
+                    '≤' | '≥' | '≠' | '≈' | '≡' | '→' | '←' | '⇒' | '⇔' | '∈' | '∝' | '∼' | '↔' | '≪' | '≫' => Class::Rel,
                     _ => Class::Ord,
                 };
                 let t = match c {
@@ -809,8 +811,8 @@ fn layout(cx: &MathCtx, n: &Node, size: f32, script: bool) -> MBox {
         Node::Group(v) => row(cx, v, size, script),
         Node::Frac(a, c, bar) => {
             let s2 = (size * 0.86).max(9.0);
-            let num = layout(cx, a, s2, true);
-            let den = layout(cx, c, s2, true);
+            let num = layout(cx, a, s2, script);
+            let den = layout(cx, c, s2, script);
             let th = (size * 0.055).max(1.0);
             let pad = size * 0.12;
             let w = num.w.max(den.w) + 2.0 * pad;

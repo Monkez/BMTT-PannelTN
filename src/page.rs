@@ -155,6 +155,8 @@ pub fn text_look(size_pt: f32) -> TextLook {
 }
 
 /// Wrapped rich text taking the full available width.
+/// Text containing `<m>` formulas goes through [`flow_layout`] so that fractions, roots and
+/// matrices are drawn in 2D inside the line.
 pub fn rich_text(ui: &mut Ui, src: &str, size_pt: f32, align: Align, color: Option<Color32>, bold: bool) -> egui::Response {
     let mut look = text_look(size_pt);
     if let Some(c) = color {
@@ -162,6 +164,12 @@ pub fn rich_text(ui: &mut Ui, src: &str, size_pt: f32, align: Align, color: Opti
     }
     look.bold = bold;
     let width = ui.available_width().max(40.0);
+    if src.contains("<m>") {
+        let flow = ui.fonts(|f| flow_layout(f, src, &look, width, align));
+        let (rect, resp) = ui.allocate_exact_size(Vec2::new(width, flow.size.y), Sense::hover());
+        paint_flow(ui.painter(), &flow, rect.min, look.color);
+        return resp;
+    }
     let mut job = markup::layout_job(src, &look, width, align_of(align));
     job.justify = align == Align::Justify;
     let galley = ui.fonts(|f| f.layout_job(job));
@@ -180,6 +188,12 @@ pub fn rich_text(ui: &mut Ui, src: &str, size_pt: f32, align: Align, color: Opti
 pub fn rich_inline(ui: &mut Ui, src: &str, size_pt: f32, color: Color32, max_width: f32) -> egui::Response {
     let mut look = text_look(size_pt);
     look.color = color;
+    if src.contains("<m>") {
+        let flow = ui.fonts(|f| flow_layout(f, src, &look, max_width, Align::Left));
+        let (rect, resp) = ui.allocate_exact_size(flow.size, Sense::click());
+        paint_flow(ui.painter(), &flow, rect.min, color);
+        return resp;
+    }
     let job = markup::layout_job(src, &look, max_width, egui::Align::LEFT);
     let galley = ui.fonts(|f| f.layout_job(job));
     let (rect, resp) = ui.allocate_exact_size(galley.size(), Sense::click());
@@ -534,5 +548,172 @@ pub fn show_page(ui: &mut Ui, rc: &mut RenderCtx, page: &Page, st: &mut PageStat
             ui.set_width(ui.available_width());
             rich_text(ui, h, 12.0, Align::Left, Some(Color32::BLACK), false);
         });
+    }
+}
+
+// ---------------------------------------------------------------- text + formula flow layout
+
+enum Piece {
+    /// Galley and the y of its baseline inside the galley.
+    Text(std::sync::Arc<egui::Galley>, f32),
+    Math(math::MBox),
+}
+
+impl Piece {
+    fn width(&self) -> f32 {
+        match self {
+            Piece::Text(g, _) => g.size().x,
+            Piece::Math(b) => b.w,
+        }
+    }
+    fn asc_desc(&self) -> (f32, f32) {
+        match self {
+            Piece::Text(g, b) => (*b, g.size().y - *b),
+            Piece::Math(m) => (m.asc, m.desc),
+        }
+    }
+}
+
+struct FlowLine {
+    pieces: Vec<(f32, Piece)>,
+    asc: f32,
+    desc: f32,
+}
+
+pub struct Flow {
+    lines: Vec<FlowLine>,
+    pub size: Vec2,
+}
+
+/// Baseline of a galley: the glyph with the largest font is normal text (not a script).
+fn galley_baseline(g: &egui::Galley) -> f32 {
+    let mut best = (0.0f32, g.size().y * 0.8);
+    for row in &g.rows {
+        for gl in &row.glyphs {
+            if gl.font_height > best.0 {
+                best = (gl.font_height, row.rect.min.y + gl.pos.y);
+            }
+        }
+    }
+    best.1
+}
+
+fn text_piece(fonts: &egui::text::Fonts, runs: &[(String, markup::Style)], look: &TextLook) -> Option<Piece> {
+    if runs.iter().all(|(t, _)| t.is_empty()) {
+        return None;
+    }
+    let mut job = egui::text::LayoutJob::default();
+    for (t, st) in runs {
+        job.append(t, 0.0, markup::text_format(st, look));
+    }
+    let g = fonts.layout_job(job);
+    let b = galley_baseline(&g);
+    Some(Piece::Text(g, b))
+}
+
+/// Lays out markup that may contain `<m>` formulas: words and formulas are placed on lines,
+/// a line holding only a formula is shown as a centred display formula.
+pub fn flow_layout(fonts: &egui::text::Fonts, src: &str, look: &TextLook, width: f32, align: Align) -> Flow {
+    let line_h = look.line_height.unwrap_or(look.size * 1.25);
+    let mut lines: Vec<FlowLine> = Vec::new();
+    let mut max_w: f32 = 0.0;
+    for raw in src.split('\n') {
+        let spans = markup::parse(raw);
+        let visible: Vec<&markup::Span> = spans.iter().filter(|s| s.style.math || !s.text.trim().is_empty()).collect();
+        if visible.is_empty() {
+            lines.push(FlowLine { pieces: vec![], asc: line_h * 0.8, desc: line_h * 0.2 });
+            continue;
+        }
+        if visible.len() == 1 && visible[0].style.math {
+            let b = math::layout_formula(fonts, &visible[0].text, look.size * 1.15, visible[0].style.color.unwrap_or(look.color));
+            let x = ((width - b.w) / 2.0).max(0.0);
+            max_w = max_w.max(b.w);
+            let (a, d) = (b.asc + 5.0, b.desc + 5.0);
+            lines.push(FlowLine { pieces: vec![(x, Piece::Math(b))], asc: a, desc: d });
+            continue;
+        }
+        // words: (pieces, width); a word is broken only at spaces
+        let mut words: Vec<Vec<Piece>> = Vec::new();
+        let mut cur: Vec<Piece> = Vec::new();
+        let mut runs: Vec<(String, markup::Style)> = Vec::new();
+        for s in &spans {
+            if s.style.math {
+                if let Some(p) = text_piece(fonts, &runs, look) {
+                    cur.push(p);
+                }
+                runs.clear();
+                let b = math::layout_formula(fonts, &s.text, look.size, s.style.color.unwrap_or(look.color));
+                cur.push(Piece::Math(b));
+                continue;
+            }
+            for ch in s.text.chars() {
+                match runs.last_mut() {
+                    Some((t, st)) if *st == s.style => t.push(ch),
+                    _ => runs.push((ch.to_string(), s.style)),
+                }
+                if ch == ' ' || ch == '\t' {
+                    if let Some(p) = text_piece(fonts, &runs, look) {
+                        cur.push(p);
+                    }
+                    runs.clear();
+                    words.push(std::mem::take(&mut cur));
+                }
+            }
+        }
+        if let Some(p) = text_piece(fonts, &runs, look) {
+            cur.push(p);
+        }
+        if !cur.is_empty() {
+            words.push(cur);
+        }
+        // greedy line breaking
+        let mut line: Vec<(f32, Piece)> = Vec::new();
+        let mut x = 0.0;
+        let finish = |line: &mut Vec<(f32, Piece)>, x: f32, lines: &mut Vec<FlowLine>, max_w: &mut f32| {
+            let mut asc = line_h * 0.8;
+            let mut desc = line_h * 0.2;
+            for (_, p) in line.iter() {
+                let (a, d) = p.asc_desc();
+                asc = asc.max(a);
+                desc = desc.max(d);
+            }
+            let shift = match align {
+                Align::Center => ((width - x) / 2.0).max(0.0),
+                Align::Right => (width - x).max(0.0),
+                _ => 0.0,
+            };
+            let pieces = std::mem::take(line).into_iter().map(|(px, p)| (px + shift, p)).collect();
+            *max_w = max_w.max(x);
+            lines.push(FlowLine { pieces, asc, desc });
+        };
+        for w in words {
+            let ww: f32 = w.iter().map(|p| p.width()).sum();
+            if x > 0.0 && x + ww > width {
+                finish(&mut line, x, &mut lines, &mut max_w);
+                x = 0.0;
+            }
+            for p in w {
+                let pw = p.width();
+                line.push((x, p));
+                x += pw;
+            }
+        }
+        finish(&mut line, x, &mut lines, &mut max_w);
+    }
+    let h: f32 = lines.iter().map(|l| l.asc + l.desc).sum();
+    Flow { lines, size: Vec2::new(max_w.min(width).max(1.0), h) }
+}
+
+pub fn paint_flow(painter: &egui::Painter, flow: &Flow, origin: egui::Pos2, color: Color32) {
+    let mut y = origin.y;
+    for l in &flow.lines {
+        let base = y + l.asc;
+        for (x, p) in &l.pieces {
+            match p {
+                Piece::Text(g, b) => painter.galley(egui::pos2(origin.x + x, base - b), g.clone(), color),
+                Piece::Math(m) => math::paint(painter, m, egui::pos2(origin.x + x, base), color),
+            }
+        }
+        y += l.asc + l.desc;
     }
 }

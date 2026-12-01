@@ -6,6 +6,7 @@ mod editor;
 mod legacy;
 mod markup;
 mod math;
+mod mathml;
 mod model;
 mod page;
 mod serial;

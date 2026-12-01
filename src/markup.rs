@@ -299,7 +299,7 @@ fn font_for(style: &Style, base: f32, force_bold: bool) -> FontId {
     FontId::new(size, family)
 }
 
-fn text_format(style: &Style, look: &TextLook) -> TextFormat {
+pub fn text_format(style: &Style, look: &TextLook) -> TextFormat {
     let font_id = font_for(style, look.size, look.bold);
     let mut f = TextFormat {
         font_id,

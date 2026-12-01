@@ -229,6 +229,9 @@ impl Editor {
         }
         self.shortcuts(&ctx, app);
         self.handle_dropped_files(&ctx);
+        if let Some(m) = ctx.data_mut(|d| d.remove_temp::<String>(Id::new("ed_status_msg"))) {
+            self.status = m;
+        }
         if !self.status.is_empty() {
             let msg = std::mem::take(&mut self.status);
             let err = !msg.starts_with("Đã");
@@ -899,14 +902,36 @@ impl Editor {
                 let n_img = l.pages.iter().flat_map(|p| &p.blocks).filter(|b| matches!(b, Block::Image { .. })).count();
                 let n_q = l.pages.iter().filter(|p| p.has_questions()).count();
                 ui.label(egui::RichText::new(format!("{} trang · {} câu hỏi · {} ảnh · {} câu kiểm tra", l.pages.len(), n_q, n_img, l.test.questions.len())).color(theme::ED_MUTED).size(pt(8.5)));
-                ui.add_space(4.0);
-                ui.horizontal(|ui| {
-                    kit::label(ui, "Số câu khi kiểm tra");
-                    kit::help(ui, &format!("Số câu rút ngẫu nhiên từ ngân hàng khi học viên làm bài kiểm tra.\n0 = theo cài đặt của panel ({} câu).", panel.max_test_questions));
-                    ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
-                        ui.add(egui::DragValue::new(&mut l.test.pick).range(0..=200).custom_formatter(|v, _| if v == 0.0 { "Mặc định".into() } else { format!("{v}") }));
+                if bank == Bank::Test {
+                    ui.add_space(8.0);
+                    ui.separator();
+                    kit::section(ui, "Bài kiểm tra");
+                    let bank_n = l.test.questions.len();
+                    ui.horizontal(|ui| {
+                        kit::label(ui, "Số câu mỗi lần kiểm tra");
+                        kit::help(ui, "Mỗi lần học viên làm bài, phần mềm rút ngẫu nhiên số câu này từ ngân hàng câu hỏi bên trái.");
                     });
-                });
+                    let mut custom = l.test.pick > 0;
+                    let def = format!("Theo panel ({})", panel.max_test_questions);
+                    if kit::segmented(ui, &mut custom, &[(false, def.as_str(), "Dùng số câu đặt trong Cài đặt → Panel"), (true, "Tự đặt", "Đặt riêng cho bài này")]) {
+                        l.test.pick = if custom { panel.max_test_questions.min(bank_n.max(1)) } else { 0 };
+                    }
+                    if custom {
+                        ui.horizontal(|ui| {
+                            ui.add(egui::DragValue::new(&mut l.test.pick).range(1..=200).suffix(" câu"));
+                        });
+                    }
+                    let pick = if l.test.pick > 0 { l.test.pick } else { panel.max_test_questions };
+                    let real = pick.min(bank_n);
+                    let note = if bank_n == 0 {
+                        "Ngân hàng chưa có câu hỏi — học viên sẽ không thấy nút Làm bài kiểm tra.".to_string()
+                    } else if pick > bank_n {
+                        format!("Ngân hàng chỉ có {bank_n} câu nên mỗi lần kiểm tra dùng cả {real} câu.")
+                    } else {
+                        format!("Mỗi lần rút {real} trong {bank_n} câu.")
+                    };
+                    ui.label(egui::RichText::new(note).color(theme::ED_MUTED).size(pt(8.5)));
+                }
             }
             if self.draft.is_none() || self.pages().is_empty() {
                 return;
@@ -1283,9 +1308,6 @@ fn block_menu(ui: &mut Ui, clipboard: Option<&Block>) -> Option<Block> {
     if kit::menu_entry(ui, "▣", "Hình ảnh", "Chọn file, dán hoặc kéo thả") {
         out = Some(Block::Image { src: String::new(), width: 0.0, align: Align::Center, caption: String::new() });
     }
-    if kit::menu_entry(ui, "∑", "Công thức", "Công thức toán trên dòng riêng") {
-        out = Some(Block::new_math());
-    }
     if kit::menu_entry(ui, "▦", "Bảng", "Bảng giá trị, bảng tra") {
         out = Some(Block::new_table());
     }
@@ -1425,6 +1447,91 @@ fn remember_sel(ui: &Ui, id: Id, out: &egui::text_edit::TextEditOutput) {
     }
 }
 
+fn in_formula(text: &str, char_pos: usize) -> bool {
+    let b = char_to_byte(text, char_pos);
+    let before = &text[..b];
+    before.matches("<m>").count() > before.matches("</m>").count()
+}
+
+fn set_editor_message(ui: &Ui, msg: &str) {
+    ui.ctx().data_mut(|d| d.insert_temp(Id::new("ed_status_msg"), msg.to_string()));
+}
+
+/// Turns a Ctrl+V of a MathType/Word formula into `<m>…</m>` (MathML on the clipboard, or
+/// pasted text that is MathML).
+fn intercept_formula_paste(ui: &Ui) {
+    let has_paste = ui.input(|i| i.events.iter().any(|e| matches!(e, egui::Event::Paste(_))));
+    if !has_paste {
+        return;
+    }
+    let from_formats = crate::mathml::clipboard_mathml();
+    ui.ctx().input_mut(|i| {
+        for e in i.events.iter_mut() {
+            if let egui::Event::Paste(s) = e {
+                let tex = from_formats.clone().or_else(|| if s.contains("<math") { crate::mathml::to_tex(s) } else { None });
+                if let Some(t) = tex {
+                    *s = format!("<m>{t}</m>");
+                }
+            }
+        }
+    });
+}
+
+/// The "∑" dropdown of the formatting toolbar.
+fn formula_menu(ui: &mut Ui, text: &mut String, sel: Option<(usize, usize)>) -> Option<(usize, usize)> {
+    let mut out = None;
+    let r = ui.menu_button(kit::dd_styled("∑", theme::TEXT, false), |ui| {
+        ui.set_min_width(300.0);
+        if kit::menu_entry(ui, "⎘", "Dán công thức từ MathType", "Copy công thức trong MathType/Word, bấm vào đây (hoặc Ctrl+V)") {
+            match crate::mathml::read_clipboard() {
+                crate::mathml::ClipFormula::Tex(t) => out = Some(insert_at(text, sel, &format!("<m>{t}</m>"))),
+                crate::mathml::ClipFormula::Image => set_editor_message(
+                    ui,
+                    "Clipboard chỉ có ảnh của công thức. Trong MathType chọn Preferences → Cut and Copy Preferences → MathML hoặc LaTeX rồi copy lại.",
+                ),
+                crate::mathml::ClipFormula::Nothing => set_editor_message(ui, "Clipboard chưa có công thức. Hãy copy công thức trong MathType hoặc Word trước."),
+            }
+            ui.close_menu();
+        }
+        if kit::menu_entry(ui, "x²", "Công thức trong dòng", "Nằm trong câu, cùng cỡ chữ") {
+            out = Some(wrap_sel(text, sel, "<m>", "</m>", "x^2"));
+            ui.close_menu();
+        }
+        if kit::menu_entry(ui, "▭", "Công thức riêng một dòng", "Hiển thị lớn hơn, căn giữa") {
+            out = Some(wrap_sel(text, sel, "\n<m>", "</m>\n", r"y = \frac{a}{b}"));
+            ui.close_menu();
+        }
+        ui.separator();
+        ui.label(egui::RichText::new("CHÈN KÝ HIỆU (TeX)").font(FontId::new(pt(7.5), theme::bold())).color(theme::ED_MUTED));
+        ui.horizontal(|ui| {
+            for (title, tip, items) in MATH_GROUPS {
+                ui.menu_button(kit::dd(title), |ui| {
+                    ui.set_min_width(240.0);
+                    egui::Grid::new(("fmg", title)).spacing(Vec2::new(4.0, 4.0)).show(ui, |ui| {
+                        for (k, (label, snippet, name)) in items.iter().enumerate() {
+                            if ui.add(egui::Button::new(egui::RichText::new(*label).size(pt(11.0))).min_size(Vec2::new(44.0, 32.0))).on_hover_text(*name).clicked() {
+                                let pos = sel.map(|(_, b)| b).unwrap_or_else(|| text.chars().count());
+                                let snip = if in_formula(text, pos) { snippet.to_string() } else { format!("<m>{snippet}</m>") };
+                                out = Some(insert_at(text, sel, &snip));
+                                ui.close_menu();
+                            }
+                            if k % 5 == 4 {
+                                ui.end_row();
+                            }
+                        }
+                    });
+                })
+                .response
+                .on_hover_text(*tip);
+            }
+        });
+        ui.add_space(2.0);
+        ui.label(egui::RichText::new("Cú pháp: x^2, a_i, \\frac{a}{b}, \\sqrt{x}, \\alpha …").size(pt(8.0)).color(theme::ED_MUTED));
+    });
+    r.response.on_hover_text("Công thức: dán từ MathType, chèn công thức, ký hiệu");
+    out
+}
+
 const COLORS: [(&str, &str); 7] = [("red", "Đỏ"), ("blue", "Xanh dương"), ("green", "Xanh lá"), ("orange", "Cam"), ("purple", "Tím"), ("magenta", "Hồng tím"), ("gray", "Xám")];
 
 /// Formatting toolbar (grouped icon buttons) + text area. `extra` may add buttons on the
@@ -1459,10 +1566,10 @@ fn markup_editor(
             if kit::glyph_button(ui, egui::RichText::new("x₂").size(pt(11.0)), "Chỉ số dưới, VD: d_min, V_o").clicked() {
                 new_sel = Some(wrap_sel(text, sel, "<sub>", "</sub>", "i"));
             }
-            if kit::glyph_button(ui, egui::RichText::new("∑").size(pt(11.0)), "Công thức trong dòng (cú pháp TeX)").clicked() {
-                new_sel = Some(wrap_sel(text, sel, "<m>", "</m>", "x^2"));
-            }
         });
+        if let Some(s) = formula_menu(ui, text, sel) {
+            new_sel = Some(s);
+        }
         kit::group(ui, |ui| {
             ui.visuals_mut().button_frame = false;
             ui.menu_button(kit::dd_styled("A", Color32::from_rgb(208, 31, 31), true), |ui| {
@@ -1492,6 +1599,9 @@ fn markup_editor(
         }
         settings(ui);
     });
+    if ui.memory(|m| m.has_focus(id)) {
+        intercept_formula_paste(ui);
+    }
     let out = egui::TextEdit::multiline(text)
         .id(id)
         .desired_rows(rows)

@@ -375,6 +375,14 @@ fn yes() -> bool {
 }
 
 impl Block {
+    /// Formula blocks of early v3 files become a paragraph holding a display formula:
+    /// formulas are now written inside text with `<m>…</m>`.
+    pub fn upgrade(&mut self) {
+        if let Block::Math { tex, .. } = self {
+            *self = Block::Text { text: format!("<m>{tex}</m>"), align: Align::Center, size: None };
+        }
+    }
+
     pub fn is_question(&self) -> bool {
         matches!(self, Block::Choice { .. } | Block::Fill { .. })
     }
@@ -399,9 +407,6 @@ impl Block {
     }
     pub fn new_heading() -> Self {
         Block::Heading { text: "Tiêu đề".into(), level: 1, align: Align::Left }
-    }
-    pub fn new_math() -> Self {
-        Block::Math { tex: r"y(t) = A\sin(2\pi f t + \varphi)".into(), align: Align::Center, size: None }
     }
     pub fn new_table() -> Self {
         Block::Table {
@@ -524,6 +529,11 @@ pub fn write_atomic(path: &Path, bytes: &[u8]) -> Result<(), String> {
 pub fn load_lesson(dir: &Path) -> Result<Lesson, String> {
     let mut l: Lesson = read_json(&dir.join("lesson.json"))?;
     l.dir = dir.to_path_buf();
+    for p in l.pages.iter_mut().chain(l.test.questions.iter_mut()) {
+        for b in p.blocks.iter_mut() {
+            b.upgrade();
+        }
+    }
     Ok(l)
 }
 
@@ -632,6 +642,13 @@ mod tests {
     #[test]
     fn slug_vietnamese() {
         assert_eq!(slugify("Bài 1. Điều khiển lỗi bằng mã Hamming."), "bai-1-dieu-khien-loi-bang-ma-hamming");
+    }
+
+    #[test]
+    fn math_block_upgrades_to_text() {
+        let mut b = Block::Math { tex: "x^2".into(), align: Align::Center, size: None };
+        b.upgrade();
+        assert_eq!(b, Block::Text { text: "<m>x^2</m>".into(), align: Align::Center, size: None });
     }
 
     #[test]
